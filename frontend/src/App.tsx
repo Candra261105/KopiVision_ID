@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { explainPrediction, fetchModelInfo, predictImage } from "./api";
 import { CameraPanel } from "./components/CameraPanel";
+import { CommodityModal } from "./components/CommodityModal";
 import { ResultPanel } from "./components/ResultPanel";
 import { StatusBanner } from "./components/StatusBanner";
 import type { AIExplanation, ModelInfo, PredictionResponse } from "./types";
@@ -14,6 +15,7 @@ export default function App() {
   const [aiBusy, setAiBusy] = useState(false);
   const [aiMessage, setAiMessage] = useState<string | null>(null);
   const [aiResult, setAiResult] = useState<AIExplanation | null>(null);
+  const [catalogOpen, setCatalogOpen] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -79,52 +81,36 @@ export default function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="FruitVision ID beranda">
-          <span className="brand-seed" />
-          FruitVision <em>ID</em>
-        </a>
-        <div className="topbar-meta">
-          <span className="offline-tag">lokal · offline</span>
+        <div className="topbar-left">
+          <a className="brand" href="/" aria-label="FruitVision ID beranda">
+            <span className="brand-seed" />
+            <span className="brand-text">FruitVision <em>ID</em></span>
+          </a>
+          <span className="workstation-pill">
+            Workstation Inspeksi Panen
+          </span>
+        </div>
+
+        <div className="topbar-actions">
+          <button
+            type="button"
+            className="commodity-trigger-btn"
+            onClick={() => setCatalogOpen(true)}
+            aria-label="Buka katalog 35 komoditas"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            <span>Target: {model?.classes?.length ?? 35} Komoditas</span>
+            <span className="trigger-badge">Katalog</span>
+          </button>
+
+          <div className="connection-status">
+            <span className="status-indicator-dot" />
+            <span>{model?.model_available ? "Model Siap" : "Offline"}</span>
+          </div>
         </div>
       </header>
-
-      <section className="intro">
-        <div className="intro-content">
-          <p className="eyebrow">Inspeksi tanaman dan hasil panen</p>
-          <h1>Lihat hasil panen lebih jelas.</h1>
-          <p className="intro-copy">
-            Ambil snapshot atau unggah foto. Sistem memperbaiki gambar secara konservatif sebelum mendeteksi buah dan sayur dengan akurat.
-          </p>
-        </div>
-        <div className="class-strip" aria-label="Daftar komoditas target">
-          <span className="class-strip-label">
-            Target ({model?.classes?.length ?? 35} Komoditas):
-          </span>
-          {model?.classes && model.classes.length > 0 ? (
-            <>
-              {model.classes.slice(0, 10).map((cls) => (
-                <span key={cls} className="class-tag">
-                  {cls.replace(/_/g, " ").toLowerCase()}
-                </span>
-              ))}
-              {model.classes.length > 10 && (
-                <span className="class-tag" style={{ opacity: 0.85, fontStyle: "italic" }}>
-                  +{model.classes.length - 10} lainnya
-                </span>
-              )}
-            </>
-          ) : (
-            <>
-              <span className="class-tag">apel</span>
-              <span className="class-tag">pisang</span>
-              <span className="class-tag">jeruk</span>
-              <span className="class-tag">tomat</span>
-              <span className="class-tag">stroberi</span>
-              <span className="class-tag" style={{ opacity: 0.85, fontStyle: "italic" }}>+30 lainnya</span>
-            </>
-          )}
-        </div>
-      </section>
 
       {error && <StatusBanner kind="error">{error}</StatusBanner>}
 
@@ -151,6 +137,12 @@ export default function App() {
         </span>
         <span>Kondisi aktif mengikuti komoditas dan status model yang ditampilkan</span>
       </footer>
+
+      <CommodityModal
+        isOpen={catalogOpen}
+        onClose={() => setCatalogOpen(false)}
+        classes={model?.classes}
+      />
     </main>
   );
 }
