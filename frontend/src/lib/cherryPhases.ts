@@ -12,10 +12,51 @@ export type CherryPhaseMeta = {
   actionKey: HarvestActionKey;
   actionLabel: string;
   colorHex: string;
-  orbGradient: string;
+  imageUrl: string;
+  imageAlt: string;
   description: string;
   harvestNote: string;
 };
+
+export type SamplePhotoItem = {
+  id: string;
+  label: string;
+  hint: string;
+  url: string;
+};
+
+export const CHERRY_SAMPLE_PHOTOS: readonly SamplePhotoItem[] = [
+  {
+    id: "mixed",
+    label: "Dompolan Campur",
+    hint: "26 ceri · merah & hijau",
+    url: "/media/samples/sample-mixed.jpg",
+  },
+  {
+    id: "ripe",
+    label: "Dominan Matang",
+    hint: "21 ceri · siap petik",
+    url: "/media/samples/sample-ripe.jpg",
+  },
+  {
+    id: "panama",
+    label: "Ranting Kontras",
+    hint: "17 ceri · uji Action View",
+    url: "/media/samples/sample-panama.jpg",
+  },
+  {
+    id: "unripe",
+    label: "Gugus Mentah",
+    hint: "6 ceri · tunda panen",
+    url: "/media/samples/sample-unripe.jpg",
+  },
+  {
+    id: "overripe",
+    label: "Lewat Matang",
+    hint: "14 ceri · sortir cacat",
+    url: "/media/samples/sample-overripe.jpg",
+  },
+];
 
 export const CHERRY_PHASES: readonly CherryPhaseMeta[] = [
   {
@@ -26,7 +67,8 @@ export const CHERRY_PHASES: readonly CherryPhaseMeta[] = [
     actionKey: "leave",
     actionLabel: "Biarkan Matang",
     colorHex: "#F97316",
-    orbGradient: "radial-gradient(circle at 34% 28%, #86B049 0%, #3E6B2C 68%, #1D3515 100%)",
+    imageUrl: "/media/phases/unripe.jpg",
+    imageAlt: "Ceri kopi hijau mentah di ranting pohon kopi",
     description:
       "Kulit ceri masih hijau keras dengan kadar sukrosa rendah. Memetik pada fase ini menghasilkan rasa sepat dan astringen pada seduhan.",
     harvestNote: "Tunda panen 14–21 hari hingga pigmen merah mulai terbentuk.",
@@ -39,7 +81,8 @@ export const CHERRY_PHASES: readonly CherryPhaseMeta[] = [
     actionKey: "leave",
     actionLabel: "Biarkan Matang",
     colorHex: "#EAB308",
-    orbGradient: "radial-gradient(circle at 34% 28%, #F4B942 0%, #C86D1F 68%, #632D0C 100%)",
+    imageUrl: "/media/phases/semi_ripe.jpg",
+    imageAlt: "Ceri kopi kuning mengkal pada fase transisi pematangan",
     description:
       "Fase transisi kuning-oranye menjelang puncak pematangan. Gula mukilago mulai meningkat tetapi kompleksitas aroma belum penuh.",
     harvestNote: "Pantau berkala; umumnya siap dipetik dalam 4–7 hari.",
@@ -52,7 +95,8 @@ export const CHERRY_PHASES: readonly CherryPhaseMeta[] = [
     actionKey: "pick_now",
     actionLabel: "Petik Sekarang",
     colorHex: "#22C55E",
-    orbGradient: "radial-gradient(circle at 34% 28%, #E14B4B 0%, #9E1B1E 68%, #47090B 100%)",
+    imageUrl: "/media/phases/ripe.jpg",
+    imageAlt: "Dompolan ceri kopi merah matang siap petik",
     description:
       "Merah ceri merata dengan keseimbangan gula dan asam organik tertinggi. Titik panen ideal untuk mutu specialty.",
     harvestNote: "Prioritas petik selektif pada putaran panen hari ini.",
@@ -65,7 +109,8 @@ export const CHERRY_PHASES: readonly CherryPhaseMeta[] = [
     actionKey: "remove",
     actionLabel: "Buang Segera",
     colorHex: "#EF4444",
-    orbGradient: "radial-gradient(circle at 34% 28%, #9D2B38 0%, #4E111A 68%, #22060A 100%)",
+    imageUrl: "/media/phases/overripe.jpg",
+    imageAlt: "Ceri kopi terlalu matang berwarna merah gelap keriput",
     description:
       "Warna merah sangat gelap hingga keriput kecokelatan. Rentan mengalami fermentasi liar yang memicu cacat rasa busuk atau ferment.",
     harvestNote: "Petik terpisah dan keluarkan dari lot mutu utama.",
@@ -78,7 +123,8 @@ export const CHERRY_PHASES: readonly CherryPhaseMeta[] = [
     actionKey: "remove",
     actionLabel: "Buang Segera",
     colorHex: "#C084FC",
-    orbGradient: "radial-gradient(circle at 34% 28%, #9F6FB8 0%, #4F315B 68%, #201225 100%)",
+    imageUrl: "/media/phases/diseased.jpg",
+    imageAlt: "Ceri kopi dengan bercak penyakit dan kerusakan permukaan di ranting",
     description:
       "Terdapat bercak nekrotik, jamur, atau serangan penggerek buah kopi (PBKo). Berisiko menular ke dompolan ceri sehat di sekitarnya.",
     harvestNote: "Sanitasi ranting segera agar tidak mencemari panen berikutnya.",
@@ -97,16 +143,18 @@ export function getPhaseMeta(className: string): CherryPhaseMeta {
   return {
     id: "unripe",
     index: "00",
-    labelId: normalized
-      .split("_")
-      .filter(Boolean)
-      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join(" ") || "Objek",
+    labelId:
+      normalized
+        .split("_")
+        .filter(Boolean)
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(" ") || "Objek",
     labelEn: normalized.toUpperCase(),
     actionKey: "leave",
     actionLabel: "Tinjau Manual",
-    colorHex: "#C9A24D",
-    orbGradient: "radial-gradient(circle at 34% 28%, #C9A24D 0%, #6E5320 100%)",
+    colorHex: "#E06D2D",
+    imageUrl: "/media/phases/action-view.jpg",
+    imageAlt: "Foto ranting ceri kopi campuran untuk tinjauan manual",
     description: "Kelas terdeteksi di luar daftar lima fase utama CherryPicker.",
     harvestNote: "Periksa secara manual sebelum diproses.",
   };

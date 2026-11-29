@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Detection } from "../types";
 import {
   CHERRY_PHASES,
+  CHERRY_SAMPLE_PHOTOS,
   filterDetectionsByView,
   getPhaseMeta,
   summarizeHarvest,
@@ -81,5 +82,18 @@ describe("cherryPhases", () => {
     const fallback = getPhaseMeta("unknown_class");
     expect(fallback.labelId).toBe("Unknown Class");
     expect(fallback.actionKey).toBe("leave");
+    expect(fallback.imageUrl).toMatch(/^\/media\/phases\//);
+  });
+
+  it("maps every cherry phase to a local real photograph and exposes sample test photos", () => {
+    for (const phase of CHERRY_PHASES) {
+      expect(phase.imageUrl).toBe(`/media/phases/${phase.id}.jpg`);
+      expect(phase.imageAlt.length).toBeGreaterThan(8);
+    }
+    expect(CHERRY_SAMPLE_PHOTOS.length).toBeGreaterThanOrEqual(4);
+    for (const sample of CHERRY_SAMPLE_PHOTOS) {
+      expect(sample.url).toMatch(/^\/media\/samples\/.+\.jpg$/);
+      expect(sample.label.length).toBeGreaterThan(3);
+    }
   });
 });
