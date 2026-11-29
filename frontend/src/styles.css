@@ -367,7 +367,7 @@ a {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 3;
+  z-index: 1;
 }
 
 .bf-item {
@@ -387,7 +387,7 @@ a {
 
 .hero2__grid {
   position: relative;
-  z-index: 4;
+  z-index: 5;
   max-width: 1320px;
   margin: 0 auto;
   display: grid;
@@ -398,6 +398,7 @@ a {
 
 .hero2__copy {
   position: relative;
+  z-index: 2;
 }
 
 .hero2__title {
@@ -633,14 +634,15 @@ a {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  padding-bottom: 28px;
+  padding-top: 98px;
+  padding-bottom: 22px;
 }
 
 .hs__head {
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 20px clamp(18px, 4.5vw, 56px) 12px;
+  padding: 6px clamp(18px, 4.5vw, 56px) 10px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -704,7 +706,7 @@ a {
 
 .perk__img {
   position: relative;
-  height: 220px;
+  height: 190px;
   overflow: hidden;
   border-bottom: 2px solid var(--ink-dark);
 }
@@ -1644,6 +1646,10 @@ a {
     display: none;
   }
 
+  .bf-layer {
+    opacity: 0.45;
+  }
+
   .hero2__stats {
     grid-template-columns: 1fr;
   }
@@ -1660,6 +1666,7 @@ a {
   .hs__pin {
     position: relative;
     min-height: auto;
+    padding-top: 24px;
     padding-bottom: 36px;
   }
 
