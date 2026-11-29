@@ -11,6 +11,7 @@ from app.services.prediction_service import FRUIT_NAMES, split_label
 TARGET_CLASS_PROMPTS = ("cucumber", "tomato", "green beans")
 TARGET_DATASET_NAMES = ("cucumber", "tomato", "green_beans")
 NEW_DATASET_NAMES = ("tomato", "pumpkin", "lemon")
+COFFEE_CHERRY_CLASSES = ("ripe", "semi_ripe", "unripe", "overripe", "diseased")
 
 
 @dataclass(frozen=True)
@@ -105,6 +106,7 @@ def load_runtime(
             class_names=class_names,
         )
 
+    is_coffee_model = set(class_names) == set(COFFEE_CHERRY_CLASSES)
     return ModelRuntime(
         provider=provider,
         model_loaded=True,
@@ -117,7 +119,11 @@ def load_runtime(
             else (
                 "Model YOLO26n sedang dipakai untuk uji coba. Hasilnya belum lolos gate evaluasi."
                 if is_trial_model
-                else "Model custom lolos gate. Kematangan, penyakit, busuk, dan grade tetap belum tersedia."
+                else (
+                    "Model CherryPicker YOLOv8s aktif untuk 5 fase ceri kopi di ranting (mAP@0.5 91,2%). Tidak menilai biji sangrai atau daun."
+                    if is_coffee_model
+                    else "Model custom lolos gate. Kematangan, penyakit, busuk, dan grade tetap belum tersedia."
+                )
             )
         ),
         class_names=class_names,

@@ -29,9 +29,13 @@ def test_model_info_exposes_training_classes() -> None:
     response = client.get("/api/model-info")
 
     assert response.status_code == 200
-    classes = response.json()["classes"]
-    assert "tomato" in classes
+    body = response.json()
+    classes = body["classes"]
     assert len(classes) >= 3
+    if body["name"] == "cherrypicker_coffee.pt":
+        assert set(classes) == {"ripe", "semi_ripe", "unripe", "overripe", "diseased"}
+    else:
+        assert "tomato" in classes
 
 
 def test_invalid_image_returns_422() -> None:

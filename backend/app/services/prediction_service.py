@@ -28,6 +28,14 @@ FRUIT_NAMES = {
     "green_beans": "Buncis",
 }
 NEW_FRUIT_NAMES = {"tomato": "Tomat", "pumpkin": "Labu", "lemon": "Lemon"}
+COFFEE_CHERRY_CLASSES = ("ripe", "semi_ripe", "unripe", "overripe", "diseased")
+COFFEE_CHERRY_NAMES = {
+    "ripe": "Ceri Matang",
+    "semi_ripe": "Setengah Matang",
+    "unripe": "Mentah",
+    "overripe": "Terlalu Matang",
+    "diseased": "Berpenyakit",
+}
 
 PRODUCTION_FRUIT_NAMES = {
     "apple": "Apel",
@@ -74,10 +82,12 @@ STAGE_NAMES = {
     "unripe": "mentah",
     "raw": "mentah",
     "half_ripe": "setengah matang",
+    "semi_ripe": "setengah matang",
     "ripe": "siap",
     "ready": "siap",
     "overripe": "terlalu matang",
     "rotten": "busuk",
+    "diseased": "berpenyakit",
 }
 
 CONDITION_DISPLAY = {
@@ -270,12 +280,17 @@ class PredictionService:
         self.advanced_statuses = advanced_statuses or {}
         self.advanced_models = advanced_models or {}
         self.class_names = class_names or tuple(FRUIT_NAMES)
+        self.is_coffee_model = set(self.class_names) == set(COFFEE_CHERRY_CLASSES)
         self.fruit_names = {
-            name: PRODUCTION_FRUIT_NAMES.get(
-                name.lower(),
-                (NEW_FRUIT_NAMES if name in NEW_FRUIT_NAMES else FRUIT_NAMES).get(
-                    name, name.replace("_", " ").title()
-                ),
+            name: (
+                COFFEE_CHERRY_NAMES.get(name.lower(), name.replace("_", " ").title())
+                if self.is_coffee_model
+                else PRODUCTION_FRUIT_NAMES.get(
+                    name.lower(),
+                    (NEW_FRUIT_NAMES if name in NEW_FRUIT_NAMES else FRUIT_NAMES).get(
+                        name, name.replace("_", " ").title()
+                    ),
+                )
             )
             for name in self.class_names
         }
@@ -325,6 +340,11 @@ class PredictionService:
         return result
 
     def _limitation(self) -> str:
+        if self.is_coffee_model:
+            return (
+                "Deteksi 5 fase ceri kopi menggunakan model CherryPicker YOLOv8s (mAP@0.5 91,2% pada domain dataset sumber). "
+                "Hanya untuk buah kopi di ranting; tidak menilai biji sangrai, green bean, atau penyakit daun."
+            )
         active = [task for task, runtime in self.advanced_models.items() if task in {"maturity", "rot", "disease", "grade"} and runtime.runnable]
         if active:
             fruits = sorted({fruit for task in active for fruit in self.advanced_models[task].fruits})
@@ -432,7 +452,11 @@ class PredictionService:
                 fruit_text = ", ".join(assessed_fruits)
                 message += f" {assessed} objek dinilai kondisi {fruit_text}."
         else:
-            message = "Tidak ada objek dari tiga kelas yang dikenali."
+            message = (
+                "Tidak ada ceri kopi yang terdeteksi pada foto ini."
+                if self.is_coffee_model
+                else "Tidak ada objek yang dikenali pada kelas model aktif."
+            )
         return PredictionResponse(
             model_available=True,
             mode=self.mode if self.mode in {"custom", "demo", "test"} else "demo",

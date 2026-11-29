@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import router
 from app.config import load_settings
-from app.services.model_registry import load_runtime
+from app.services.model_registry import COFFEE_CHERRY_CLASSES, load_runtime
 from app.services.ai_explainer import AIExplainer
 from app.services.rate_limit import SlidingWindowRateLimiter
 from app.services.prediction_service import PredictionService
@@ -28,7 +28,10 @@ def create_app() -> FastAPI:
         mode=runtime.mode,
         threshold=settings.confidence_threshold,
         class_names=runtime.class_names,
-        stable_detection_ids=runtime.class_names == ("tomato", "pumpkin", "lemon"),
+        stable_detection_ids=(
+            runtime.class_names == ("tomato", "pumpkin", "lemon")
+            or set(runtime.class_names) == set(COFFEE_CHERRY_CLASSES)
+        ),
         advanced_models=advanced_models,
     )
     application = FastAPI(title="FruitVision ID", version="0.1.0")

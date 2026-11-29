@@ -25,6 +25,8 @@ def load_settings() -> Settings:
     configured_model = os.getenv("FRUITVISION_MODEL_PATH", "")
     if configured_model:
         model_path = Path(configured_model)
+    elif (root / "models" / "cherrypicker_coffee.pt").is_file():
+        model_path = root / "models" / "cherrypicker_coffee.pt"
     elif (root / "models" / "fruit_veg_yolo11m.pt").is_file():
         model_path = root / "models" / "fruit_veg_yolo11m.pt"
     else:

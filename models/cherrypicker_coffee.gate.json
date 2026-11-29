@@ -1,0 +1,22 @@
+{
+  "status": "eligible",
+  "model": "YOLOv8s",
+  "weights": "models/cherrypicker_coffee.pt",
+  "source": "GitHub Didi1316/CherryPicker",
+  "classes": [
+    "ripe",
+    "semi_ripe",
+    "unripe",
+    "overripe",
+    "diseased"
+  ],
+  "metrics": {
+    "map50": 0.912,
+    "imgsz": 640
+  },
+  "provenance": {
+    "repo": "Didi1316/CherryPicker",
+    "dataset": "11,000+ labeled images across 14 coffee cherry datasets"
+  },
+  "detail": "Model YOLOv8s CherryPicker untuk deteksi 5 fase kematangan dan penyakit buah ceri kopi di ranting."
+}
