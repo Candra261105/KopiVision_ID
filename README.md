@@ -126,7 +126,7 @@ Eksperimen lama (35 kelas buah/sayur, dataset tomat-labu-lemon, dan preset train
 - Model hanya mengenali ceri kopi yang terlihat di ranting. Bukan biji sangrai, daun, atau pohon secara utuh.
 - Bounding box bukan segmentation mask; ceri yang tertutup daun atau terlalu jauh bisa terlewat.
 - mAP di atas berasal dari dataset sumber. Pencahayaan, jarak, dan latar kebun setempat bisa menurunkan akurasi.
-- Web tidak menghitung kadar gula, muta rasa, estimasi hari panen, atau keamanan pangan.
+- Web tidak menghitung kadar gula, mutu rasa, estimasi hari panen, atau keamanan pangan.
 - Tidak ada prediksi palsu saat bobot belum dipasang: `/api/model-info` akan menandai `model_available: false`.
 
 ## Sumber dan lisensi
