@@ -5,6 +5,8 @@ import { HeroParallax } from "./components/HeroParallax";
 import { InspectionStudio } from "./components/InspectionStudio";
 import { MaturitySpectrum } from "./components/MaturitySpectrum";
 import { Navbar } from "./components/Navbar";
+import { ScrollManifesto } from "./components/ScrollManifesto";
+import { WorkflowStory } from "./components/WorkflowStory";
 import type { ModelInfo } from "./types";
 
 export function App() {
@@ -62,7 +64,9 @@ export function App() {
           reducedMotion={reducedMotion}
           modelName={modelInfo?.name}
         />
-        <MaturitySpectrum />
+        <ScrollManifesto reducedMotion={reducedMotion} />
+        <MaturitySpectrum reducedMotion={reducedMotion} />
+        <WorkflowStory />
         <InspectionStudio />
       </main>
       <FieldNotesFooter modelInfo={modelInfo} />
