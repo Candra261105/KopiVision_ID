@@ -15,9 +15,12 @@ memenuhi ambang gate.
 
 | File | Task | Kelas | Cakupan |
 |---|---|---|---|
+| `cherrypicker_coffee.pt` + `cherrypicker_coffee.gate.json` | detector | `ripe`, `semi_ripe`, `unripe`, `overripe`, `diseased` | model web aktif, ceri kopi di ranting (mAP@0.5 91,2% pada data sumber) |
 | `yolov8s-world.pt` | detector | cucumber, tomato, green beans | fallback demo, bukan model custom |
 | `maturity.pt` + `maturity.gate.json` | kematangan | `unripe`, `half_ripe`, `ripe` | tomat |
 | `rot.pt` + `rot.gate.json` | busuk | `not_rotten`, `rotten` | tomat |
+
+`cherrypicker_coffee.pt` tidak ikut Git karena `.gitignore` mengecualikan `*.pt`. Unduh dengan `.venv\Scripts\python.exe research\download_cherrypicker_model.py`. Backend memilih model ini otomatis bila `FRUITVISION_MODEL_PATH` kosong.
 
 `disease` dan `grade` sengaja belum punya bobot karena belum ada dataset berlabel
 yang layak.
