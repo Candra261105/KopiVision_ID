@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { computeParallaxOffset } from "../lib/parallax";
 
 type HeroParallaxProps = {
@@ -6,112 +7,230 @@ type HeroParallaxProps = {
   modelName?: string;
 };
 
+type FloatingBeanSpec = {
+  src: string;
+  left: string;
+  top: string;
+  width: string;
+  rotate: string;
+  variant: "sweep" | "wiggle";
+  delay: string;
+  depth: number;
+};
+
+const FLOATING_BEANS: readonly FloatingBeanSpec[] = [
+  {
+    src: "/media/beans/bean-1.webp",
+    left: "3%",
+    top: "12%",
+    width: "64px",
+    rotate: "-18deg",
+    variant: "wiggle",
+    delay: "0s",
+    depth: 0.14,
+  },
+  {
+    src: "/media/beans/bean-3.webp",
+    left: "44%",
+    top: "8%",
+    width: "58px",
+    rotate: "12deg",
+    variant: "sweep",
+    delay: "-2.4s",
+    depth: 0.22,
+  },
+  {
+    src: "/media/beans/bean-4.webp",
+    left: "48%",
+    top: "76%",
+    width: "54px",
+    rotate: "-10deg",
+    variant: "wiggle",
+    delay: "-1.1s",
+    depth: 0.18,
+  },
+  {
+    src: "/media/beans/bean-5.webp",
+    left: "7%",
+    top: "82%",
+    width: "52px",
+    rotate: "22deg",
+    variant: "sweep",
+    delay: "-5.2s",
+    depth: 0.12,
+  },
+  {
+    src: "/media/beans/bean-2.webp",
+    left: "91%",
+    top: "14%",
+    width: "60px",
+    rotate: "26deg",
+    variant: "wiggle",
+    delay: "-0.7s",
+    depth: 0.25,
+  },
+  {
+    src: "/media/beans/bean-6.webp",
+    left: "88%",
+    top: "78%",
+    width: "56px",
+    rotate: "-28deg",
+    variant: "sweep",
+    delay: "-3.6s",
+    depth: 0.16,
+  },
+];
+
+type HeroPhotoItem = {
+  src: string;
+  alt: string;
+  caption: string;
+};
+
+const COL_UP_PHOTOS: readonly HeroPhotoItem[] = [
+  {
+    src: "/media/hero/hero-2.jpg",
+    alt: "Ceri kopi merah matang siap petik di ranting",
+    caption: "Ripe · Petik Sekarang",
+  },
+  {
+    src: "/media/hero/hero-3.jpg",
+    alt: "Ceri kopi kuning setengah matang pada ranting",
+    caption: "Semi-Ripe · Transisi",
+  },
+  {
+    src: "/media/hero/hero-1.jpg",
+    alt: "Dompolan buah kopi segar di kebun dataran tinggi",
+    caption: "Dompolan Lapangan",
+  },
+  {
+    src: "/media/hero/hero-4.jpg",
+    alt: "Biji kopi sangrai hasil seleksi buah matang",
+    caption: "Hasil Sangrai Bersih",
+  },
+];
+
+const COL_DOWN_PHOTOS: readonly HeroPhotoItem[] = [
+  {
+    src: "/media/hero/hero-5.jpg",
+    alt: "Campuran ceri merah dan hijau pada satu cabang kopi",
+    caption: "Campuran Cabang",
+  },
+  {
+    src: "/media/hero/hero-6.jpg",
+    alt: "Hasil panen ceri kopi pilihan dalam keranjang kebun",
+    caption: "Sortasi Panen",
+  },
+  {
+    src: "/media/hero/hero-7.jpg",
+    alt: "Ceri kopi hijau mentah di ranting pohon kopi",
+    caption: "Unripe · Tunda 14 Hari",
+  },
+  {
+    src: "/media/hero/hero-8.jpg",
+    alt: "Pendinginan biji kopi matang pasca roasting",
+    caption: "Mutu Konsisten",
+  },
+];
+
 export function HeroParallax({ scrollY, reducedMotion, modelName }: HeroParallaxProps) {
-  const auraY = computeParallaxOffset(scrollY, 0.16, reducedMotion);
-  const branchY = computeParallaxOffset(scrollY, 0.34, reducedMotion);
-  const copyY = computeParallaxOffset(scrollY, -0.08, reducedMotion);
+  const copyShift = computeParallaxOffset(scrollY, -0.06, reducedMotion);
+  const labelModel = modelName ? modelName.replace(/\.pt$/i, "").toUpperCase() : "CHERRYPICKER YOLOV8S";
 
   return (
-    <section className="hero-lab" id="hero">
-      <div
-        className="hero-lab__aura"
-        style={{ transform: `translate3d(0, ${auraY}px, 0)` }}
-        aria-hidden="true"
-      />
+    <section className="hero2" id="hero">
+      <div className="bf-layer" aria-hidden="true">
+        {FLOATING_BEANS.map((bean) => {
+          const yOffset = computeParallaxOffset(scrollY, bean.depth, reducedMotion);
+          const itemStyle = {
+            left: bean.left,
+            top: bean.top,
+            "--bw": bean.width,
+            "--br": bean.rotate,
+            transform: `translate3d(0, ${yOffset}px, 0)`,
+          } as CSSProperties;
 
-      <div className="hero-lab__grid-lines" aria-hidden="true">
-        <span className="hero-lab__coord hero-lab__coord--tl">LAT -7.1509 · ELEV 1,450M</span>
-        <span className="hero-lab__coord hero-lab__coord--tr">MAP@0.5 · 91.2%</span>
+          return (
+            <div key={bean.src + bean.left} className="bf-item" style={itemStyle}>
+              <img
+                src={bean.src}
+                alt=""
+                className={bean.variant === "sweep" ? "bf-item--sweep" : "bf-item--wiggle"}
+                style={{ animationDelay: bean.delay }}
+              />
+            </div>
+          );
+        })}
       </div>
 
-      <div
-        className="hero-lab__botanical"
-        style={{ transform: `translate3d(0, ${branchY}px, 0)` }}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="330" cy="310" r="218" stroke="rgba(201,162,77,0.16)" strokeDasharray="4 8" />
-          <circle cx="330" cy="310" r="154" stroke="rgba(251,250,243,0.08)" />
-          <path
-            d="M120 430C215 365 305 295 495 160"
-            stroke="#C9A24D"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M270 330C245 268 202 225 148 214C178 265 218 308 270 330Z"
-            fill="rgba(58, 107, 76, 0.42)"
-            stroke="#5D8C6D"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M358 260C418 240 475 256 520 296C465 308 408 296 358 260Z"
-            fill="rgba(58, 107, 76, 0.34)"
-            stroke="#5D8C6D"
-            strokeWidth="1.5"
-          />
-          <g>
-            <circle cx="242" cy="366" r="34" fill="#9E1B1E" stroke="#FBFAF3" strokeOpacity="0.22" />
-            <circle cx="231" cy="355" r="9" fill="#E14B4B" fillOpacity="0.48" />
-            <circle cx="304" cy="318" r="38" fill="#B91C1C" stroke="#FBFAF3" strokeOpacity="0.24" />
-            <circle cx="292" cy="306" r="10" fill="#F87171" fillOpacity="0.4" />
-            <circle cx="372" cy="288" r="30" fill="#C86D1F" stroke="#FBFAF3" strokeOpacity="0.2" />
-            <circle cx="362" cy="279" r="8" fill="#FBBF24" fillOpacity="0.38" />
-            <circle cx="434" cy="224" r="26" fill="#3E6B2C" stroke="#FBFAF3" strokeOpacity="0.2" />
-            <circle cx="426" cy="216" r="7" fill="#86B049" fillOpacity="0.45" />
-          </g>
-          <rect
-            x="258"
-            y="272"
-            width="92"
-            height="92"
-            rx="12"
-            stroke="#22C55E"
-            strokeWidth="1.5"
-            strokeDasharray="6 4"
-          />
-          <text x="262" y="264" fill="#22C55E" fontSize="11" fontFamily="monospace">
-            RIPE · 0.94
-          </text>
-        </svg>
-      </div>
+      <div className="hero2__grid">
+        <div
+          className="hero2__copy"
+          style={{ transform: `translate3d(0, ${copyShift}px, 0)` }}
+        >
+          <span className="apoc-lbl">
+            LAB PANEN KOPI · {labelModel}
+          </span>
 
-      <div
-        className="hero-lab__content"
-        style={{ transform: `translate3d(0, ${copyY}px, 0)` }}
-      >
-        <p className="hero-lab__eyebrow">
-          LABORATORIUM PANEN KOPI · {modelName ?? "CHERRYPICKER YOLOV8S"}
-        </p>
-        <h1 className="hero-lab__title">
-          Presisi Membaca <em>Kematangan</em> Ceri Kopi.
-        </h1>
-        <p className="hero-lab__subtitle">
-          Inspeksi visual langsung dari ranting untuk memisahkan buah siap petik,
-          fase transisi, buah lewat matang, dan indikasi penyakit dalam satu alur.
-        </p>
+          <h1 className="hero2__title">
+            <span className="hero2__line">
+              <span className="hero2__word hero2__word--d1">BACA KEMATANGAN</span>
+            </span>
+            <span className="hero2__line">
+              <span className="hero2__word hero2__word--d2 hero2__accent">CERI KOPI</span>
+            </span>
+            <span className="hero2__line">
+              <span className="hero2__word hero2__word--d3">LANGSUNG DI RANTING.</span>
+            </span>
+          </h1>
 
-        <div className="hero-lab__actions">
-          <a className="btn-brass" href="#studio">
-            Mulai Inspeksi Foto
-          </a>
-          <a className="btn-ghost" href="#spektrum">
-            Pelajari 5 Fase Ceri
-          </a>
+          <p className="hero2__sub">
+            Deteksi otomatis 5 fase kematangan buah kopi—mentah, mengkal, merah matang,
+            terlalu matang, dan berpenyakit—untuk menjaga kualitas seduhan sejak petikan pertama.
+          </p>
+
+          <div className="hero2__actions">
+            <a className="apoc-btn apoc-btn--orange" href="#studio">
+              Mulai Inspeksi Foto
+            </a>
+            <a className="apoc-btn apoc-btn--cream" href="#spektrum">
+              Lihat 5 Fase Ceri
+            </a>
+          </div>
+
+          <div className="hero2__stats">
+            <div>
+              <span>MODEL DETEKSI</span>
+              <strong>5 KELAS CERI</strong>
+            </div>
+            <div>
+              <span>AKURASI UJI</span>
+              <strong>91,2% mAP@0.5</strong>
+            </div>
+            <div>
+              <span>MODE VISUAL</span>
+              <strong>SEMUA &amp; ACTION VIEW</strong>
+            </div>
+          </div>
         </div>
 
-        <div className="hero-lab__metrics">
-          <div>
-            <span>5 KELAS</span>
-            <strong>Ripe · Semi · Unripe · Over · Diseased</strong>
+        <div className="hero2__marquee-wrap" aria-label="Galeri fotografi ceri dan biji kopi">
+          <div className="hero2__col hero2__col--up">
+            {[...COL_UP_PHOTOS, ...COL_UP_PHOTOS].map((item, idx) => (
+              <figure key={`up-${idx}-${item.src}`} className="hero2__photo-card">
+                <img src={item.src} alt={idx < COL_UP_PHOTOS.length ? item.alt : ""} loading="eager" />
+                <figcaption className="hero2__photo-cap">{item.caption}</figcaption>
+              </figure>
+            ))}
           </div>
-          <div>
-            <span>AKURASI UJI</span>
-            <strong>91,2% mAP@0.5</strong>
-          </div>
-          <div>
-            <span>MODE KEPUTUSAN</span>
-            <strong>Semua Kelas &amp; Action View</strong>
+
+          <div className="hero2__col hero2__col--down">
+            {[...COL_DOWN_PHOTOS, ...COL_DOWN_PHOTOS].map((item, idx) => (
+              <figure key={`dn-${idx}-${item.src}`} className="hero2__photo-card">
+                <img src={item.src} alt={idx < COL_DOWN_PHOTOS.length ? item.alt : ""} loading="eager" />
+                <figcaption className="hero2__photo-cap">{item.caption}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </div>

@@ -12,30 +12,47 @@ export function Navbar({ modelInfo, backendError }: NavbarProps) {
       ? "YOLOv8s Aktif"
       : "Memuat Model";
 
-  const statusTone = backendError
-    ? "status-dot status-dot--error"
+  const dotClass = backendError
+    ? "top-ticker__dot top-ticker__dot--error"
     : modelInfo?.model_available
-      ? "status-dot status-dot--ready"
-      : "status-dot status-dot--pending";
+      ? "top-ticker__dot top-ticker__dot--ready"
+      : "top-ticker__dot";
+
+  const modelTitle = modelInfo?.name
+    ? modelInfo.name.replace(/\.pt$/i, "").toUpperCase()
+    : "CHERRYPICKER YOLOV8S";
 
   return (
-    <header className="lab-nav">
-      <a className="lab-nav__brand" href="#hero">
-        <span className="lab-nav__mark" aria-hidden="true" />
-        <span>CHERRYPICKER · LAB</span>
-      </a>
-
-      <nav className="lab-nav__links" aria-label="Navigasi halaman">
-        <a href="#hero">01 / Lab</a>
-        <a href="#spektrum">02 / Spektrum</a>
-        <a href="#studio">03 / Studio</a>
-        <a href="#catatan">04 / Spesifikasi</a>
-      </nav>
-
-      <div className="lab-nav__status" title={modelInfo?.limitation ?? backendError ?? undefined}>
-        <span className={statusTone} aria-hidden="true" />
-        <span>{statusLabel}</span>
+    <header className="site-header">
+      <div className="top-ticker" title={modelInfo?.limitation ?? backendError ?? undefined}>
+        <span className={dotClass} aria-hidden="true" />
+        <span>
+          {modelTitle} · 5 FASE CERI KOPI · mAP@0.5 91,2% · {statusLabel}
+        </span>
       </div>
+
+      <nav className="lab-nav" aria-label="Navigasi utama">
+        <a className="lab-nav__brand" href="#hero">
+          <img
+            className="lab-nav__logo-img"
+            src="/media/beans/bean-3.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <span>CHERRYPICKER · LAB</span>
+        </a>
+
+        <div className="lab-nav__links">
+          <a href="#manifesto">Prinsip</a>
+          <a href="#spektrum">5 Fase Ceri</a>
+          <a href="#alur">Alur Kebun</a>
+          <a href="#catatan">Spesifikasi</a>
+        </div>
+
+        <a className="apoc-btn apoc-btn--orange apoc-btn--sm" href="#studio">
+          Uji Foto
+        </a>
+      </nav>
     </header>
   );
 }
