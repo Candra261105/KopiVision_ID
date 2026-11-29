@@ -20,9 +20,9 @@ export function DetectionCanvas({
   if (!imageUrl) {
     return (
       <div className="canvas-empty">
-        <span className="canvas-empty__reticle" aria-hidden="true" />
+        <img src="/media/beans/bean-3.webp" alt="" aria-hidden="true" />
         <p>Belum ada foto di kanvas inspeksi.</p>
-        <small>Unggah foto ranting kopi atau ambil gambar dari kamera di atas.</small>
+        <small>Pilih salah satu foto contoh di atas, unggah foto ranting kopi, atau gunakan kamera.</small>
       </div>
     );
   }
