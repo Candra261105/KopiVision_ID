@@ -94,6 +94,15 @@ run_backend.cmd
 Remove-Item Env:FRUITVISION_MODEL_PATH
 ```
 
+## Masalah umum
+
+| Gejala | Penyebab | Perbaikan |
+|---|---|---|
+| `npm.ps1 cannot be loaded` di PowerShell | Kebijakan eksekusi script PowerShell | Pakai `cmd /c npm ...` seperti contoh di atas |
+| `model_available: false` pada `/api/model-info` | Bobot belum ada di folder `models/` | Jalankan `.venv\Scripts\python.exe research\download_cherrypicker_model.py` |
+| Nama model bukan `cherrypicker_coffee.pt` | Environment variable masih mengarah ke model lama | `Remove-Item Env:FRUITVISION_MODEL_PATH`, lalu restart backend |
+| Web menampilkan "Backend tidak terjangkau" | Backend belum jalan atau port 8000 dipakai proses lain | Jalankan `run_all.cmd`, lalu cek `http://127.0.0.1:8000/health` |
+
 ## Pengujian
 
 Perintah yang sudah dijalankan di mesin pengembangan:
