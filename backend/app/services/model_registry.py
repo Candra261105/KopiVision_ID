@@ -35,7 +35,7 @@ def load_runtime(
             provider=None,
             model_loaded=False,
             mode="unavailable",
-            name="FruitVision ID belum memiliki bobot model",
+            name="KopiVision ID belum memiliki bobot model",
             stage_classes=(),
             limitation="Model terlatih belum dipasang. Aplikasi tidak membuat prediksi palsu.",
         )

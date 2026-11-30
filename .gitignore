@@ -6,6 +6,7 @@ __pycache__/
 *.log
 .pytest_cache/
 .ultralytics/
+.playwright-mcp/
 node_modules/
 dist/
 *.pt

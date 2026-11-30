@@ -217,9 +217,11 @@ def _capabilities(
     mode: str,
     advanced_statuses: dict[str, tuple[str, str]] | None = None,
     advanced_models: dict[str, AdvancedModelRuntime] | None = None,
+    class_count: int | None = None,
 ) -> dict[str, CapabilityStatus]:
+    active_scope = f"{class_count} kelas" if class_count is not None else "kelas model aktif"
     detector = (
-        "Detector custom aktif untuk tiga kelas dan sudah melewati gate."
+        f"Detector custom aktif untuk {active_scope} dan sudah melewati gate."
         if model_loaded and mode == "custom"
         else "Detector fallback demo aktif, belum dianggap model custom tervalidasi."
         if model_loaded
@@ -371,7 +373,13 @@ class PredictionService:
                 enhancement_status=enhancement.status,
                 enhancement_steps=enhancement.applied_steps,
                 quality=_report_to_schema(enhancement),
-                capabilities=_capabilities(False, self.mode, self.advanced_statuses, self.advanced_models),
+                capabilities=_capabilities(
+                    False,
+                    self.mode,
+                    self.advanced_statuses,
+                    self.advanced_models,
+                    len(self.class_names),
+                ),
                 recommendations=_recommendations(enhancement),
                 ai=None,
             )
@@ -468,7 +476,13 @@ class PredictionService:
             enhancement_status=enhancement.status,
             enhancement_steps=enhancement.applied_steps,
             quality=_report_to_schema(enhancement),
-            capabilities=_capabilities(True, self.mode, self.advanced_statuses, self.advanced_models),
+            capabilities=_capabilities(
+                True,
+                self.mode,
+                self.advanced_statuses,
+                self.advanced_models,
+                len(self.class_names),
+            ),
             recommendations=_recommendations(enhancement),
             ai=None,
         )

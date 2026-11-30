@@ -34,7 +34,7 @@ def create_app() -> FastAPI:
         ),
         advanced_models=advanced_models,
     )
-    application = FastAPI(title="FruitVision ID", version="0.1.0")
+    application = FastAPI(title="KopiVision ID", version="0.1.0")
     application.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.cors_origins),

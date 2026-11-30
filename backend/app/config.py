@@ -20,9 +20,17 @@ class Settings:
     allow_unapproved_custom: bool
 
 
+def _env(primary: str, legacy: str, default: str) -> str:
+    value = os.getenv(primary)
+    if value is not None:
+        return value
+    legacy_value = os.getenv(legacy)
+    return legacy_value if legacy_value is not None else default
+
+
 def load_settings() -> Settings:
     root = Path(__file__).resolve().parents[2]
-    configured_model = os.getenv("FRUITVISION_MODEL_PATH", "")
+    configured_model = _env("KOPIVISION_MODEL_PATH", "FRUITVISION_MODEL_PATH", "")
     if configured_model:
         model_path = Path(configured_model)
     elif (root / "models" / "cherrypicker_coffee.pt").is_file():
@@ -33,17 +41,32 @@ def load_settings() -> Settings:
         model_path = root / "models" / "yolov8s-world.pt"
     if not model_path.is_absolute():
         model_path = root / model_path
-    origins = os.getenv("FRUITVISION_CORS_ORIGINS", "http://127.0.0.1:5173,http://localhost:5173")
+    origins = _env(
+        "KOPIVISION_CORS_ORIGINS",
+        "FRUITVISION_CORS_ORIGINS",
+        "http://127.0.0.1:5173,http://localhost:5173",
+    )
     return Settings(
         model_path=model_path,
-        confidence_threshold=float(os.getenv("FRUITVISION_CONFIDENCE", "0.45")),
-        max_upload_bytes=int(os.getenv("FRUITVISION_MAX_UPLOAD_BYTES", str(10 * 1024 * 1024))),
-        max_image_pixels=int(os.getenv("FRUITVISION_MAX_IMAGE_PIXELS", str(16_777_216))),
-        max_image_dimension=int(os.getenv("FRUITVISION_MAX_IMAGE_DIMENSION", "8192")),
-        max_concurrent_inferences=int(os.getenv("FRUITVISION_MAX_CONCURRENT_INFERENCES", "1")),
+        confidence_threshold=float(_env("KOPIVISION_CONFIDENCE", "FRUITVISION_CONFIDENCE", "0.45")),
+        max_upload_bytes=int(
+            _env("KOPIVISION_MAX_UPLOAD_BYTES", "FRUITVISION_MAX_UPLOAD_BYTES", str(10 * 1024 * 1024))
+        ),
+        max_image_pixels=int(
+            _env("KOPIVISION_MAX_IMAGE_PIXELS", "FRUITVISION_MAX_IMAGE_PIXELS", str(16_777_216))
+        ),
+        max_image_dimension=int(_env("KOPIVISION_MAX_IMAGE_DIMENSION", "FRUITVISION_MAX_IMAGE_DIMENSION", "8192")),
+        max_concurrent_inferences=int(
+            _env("KOPIVISION_MAX_CONCURRENT_INFERENCES", "FRUITVISION_MAX_CONCURRENT_INFERENCES", "1")
+        ),
         cors_origins=tuple(item.strip() for item in origins.split(",") if item.strip()),
-        ai_enabled=os.getenv("FRUITVISION_AI_ENABLED", "false").lower() == "true",
-        ai_max_concurrent=int(os.getenv("FRUITVISION_AI_MAX_CONCURRENT", "1")),
-        ai_max_requests_per_minute=int(os.getenv("FRUITVISION_AI_MAX_REQUESTS_PER_MINUTE", "10")),
-        allow_unapproved_custom=os.getenv("FRUITVISION_ALLOW_UNAPPROVED_CUSTOM", "false").lower() == "true",
+        ai_enabled=_env("KOPIVISION_AI_ENABLED", "FRUITVISION_AI_ENABLED", "false").lower() == "true",
+        ai_max_concurrent=int(_env("KOPIVISION_AI_MAX_CONCURRENT", "FRUITVISION_AI_MAX_CONCURRENT", "1")),
+        ai_max_requests_per_minute=int(
+            _env("KOPIVISION_AI_MAX_REQUESTS_PER_MINUTE", "FRUITVISION_AI_MAX_REQUESTS_PER_MINUTE", "10")
+        ),
+        allow_unapproved_custom=(
+            _env("KOPIVISION_ALLOW_UNAPPROVED_CUSTOM", "FRUITVISION_ALLOW_UNAPPROVED_CUSTOM", "false").lower()
+            == "true"
+        ),
     )

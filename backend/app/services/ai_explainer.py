@@ -31,7 +31,10 @@ class AIExplainer:
         model: str | None = None,
         transport: Callable[[str, dict[str, str], bytes], bytes] | None = None,
     ) -> None:
-        self.provider = (provider or os.getenv("FRUITVISION_AI_PROVIDER", "openrouter")).lower()
+        env_provider = os.getenv("KOPIVISION_AI_PROVIDER")
+        if env_provider is None:
+            env_provider = os.getenv("FRUITVISION_AI_PROVIDER", "openrouter")
+        self.provider = (provider or env_provider).lower()
         self.api_key = api_key if api_key is not None else self._key_from_environment()
         self.model = model or self._model_from_environment()
         self.transport = transport or self._default_transport
@@ -85,7 +88,7 @@ class AIExplainer:
                     {
                         "role": "system",
                         "content": (
-                            "Anda adalah asisten penjelas inspeksi hasil panen. "
+                            "Anda adalah asisten penjelas inspeksi ceri kopi. "
                             "Gunakan hanya bukti CV yang diberikan. Jangan mendiagnosis penyakit, "
                             "kematangan, busuk, ukuran, atau grade jika data itu tidak tersedia. "
                             "Balas JSON dengan summary, recommendations, uncertainties."
