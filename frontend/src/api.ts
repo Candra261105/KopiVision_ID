@@ -1,8 +1,8 @@
-import type { AIExplanation, ModelInfo, PredictionResponse } from "./types";
+import type { InfoModel, PenjelasanAI, ResponsPrediksi } from "./tipe";
 
-const API_URL = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+const URL_API = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
 
-async function parseError(response: Response): Promise<never> {
+async function bacaGalat(response: Response): Promise<never> {
   try {
     const body = (await response.json()) as { detail?: string };
     throw new Error(body.detail ?? `Permintaan gagal (${response.status}).`);
@@ -12,31 +12,34 @@ async function parseError(response: Response): Promise<never> {
   }
 }
 
-export async function fetchModelInfo(signal?: AbortSignal): Promise<ModelInfo> {
-  const response = await fetch(`${API_URL}/api/model-info`, { signal });
-  if (!response.ok) await parseError(response);
-  return (await response.json()) as ModelInfo;
+export async function ambilInfoModel(signal?: AbortSignal): Promise<InfoModel> {
+  const response = await fetch(`${URL_API}/api/model-info`, { signal });
+  if (!response.ok) await bacaGalat(response);
+  return (await response.json()) as InfoModel;
 }
 
-export async function predictImage(file: Blob, signal?: AbortSignal): Promise<PredictionResponse> {
+export async function deteksiGambar(file: Blob, signal?: AbortSignal): Promise<ResponsPrediksi> {
   const form = new FormData();
   form.append("file", file, "snapshot.jpg");
-  const response = await fetch(`${API_URL}/api/predict/image`, {
+  const response = await fetch(`${URL_API}/api/predict/image`, {
     method: "POST",
     body: form,
     signal,
   });
-  if (!response.ok) await parseError(response);
-  return (await response.json()) as PredictionResponse;
+  if (!response.ok) await bacaGalat(response);
+  return (await response.json()) as ResponsPrediksi;
 }
 
-export async function explainPrediction(prediction: PredictionResponse, signal?: AbortSignal): Promise<AIExplanation> {
-  const response = await fetch(`${API_URL}/api/explain`, {
+export async function mintaPenjelasanAI(
+  prediksi: ResponsPrediksi,
+  signal?: AbortSignal,
+): Promise<PenjelasanAI> {
+  const response = await fetch(`${URL_API}/api/explain`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ inspection_id: prediction.inspection_id }),
+    body: JSON.stringify({ inspection_id: prediksi.inspection_id }),
     signal,
   });
-  if (!response.ok) await parseError(response);
-  return (await response.json()) as AIExplanation;
+  if (!response.ok) await bacaGalat(response);
+  return (await response.json()) as PenjelasanAI;
 }
