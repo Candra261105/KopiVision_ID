@@ -1,42 +1,42 @@
 import { useEffect, useRef, useState } from "react";
-import { explainPrediction, predictImage } from "../api";
+import { deteksiGambar, mintaPenjelasanAI } from "../api";
 import {
-  CHERRY_SAMPLE_PHOTOS,
-  filterDetectionsByView,
-  getPhaseMeta,
-  summarizeHarvest,
-  type InspectionViewMode,
-} from "../lib/cherryPhases";
-import type { AIExplanation, Detection, PredictionResponse } from "../types";
-import { DetectionCanvas } from "./DetectionCanvas";
+  FOTO_CONTOH,
+  ambilInfoFase,
+  ringkasPanen,
+  saringDeteksi,
+  type ModeTampilan,
+} from "../lib/faseCeri";
+import type { HasilDeteksi, PenjelasanAI, ResponsPrediksi } from "../tipe";
+import { KanvasDeteksi } from "./KanvasDeteksi";
 
-type InputMode = "upload" | "camera";
+type ModeInput = "unggah" | "kamera";
 
-export function InspectionStudio() {
-  const [inputMode, setInputMode] = useState<InputMode>("upload");
-  const [viewMode, setViewMode] = useState<InspectionViewMode>("all");
-  const [imageVariant, setImageVariant] = useState<"enhanced" | "original">("enhanced");
-  const [isDragging, setIsDragging] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [activeSampleId, setActiveSampleId] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [prediction, setPrediction] = useState<PredictionResponse | null>(null);
-  const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [aiExplanation, setAiExplanation] = useState<AIExplanation | null>(null);
-  const [aiBusy, setAiBusy] = useState(false);
+export function StudioDeteksi() {
+  const [modeInput, setModeInput] = useState<ModeInput>("unggah");
+  const [modeTampilan, setModeTampilan] = useState<ModeTampilan>("semua");
+  const [varianGambar, setVarianGambar] = useState<"terkoreksi" | "asli">("terkoreksi");
+  const [sedangSeret, setSedangSeret] = useState(false);
+  const [sibuk, setSibuk] = useState(false);
+  const [idContohAktif, setIdContohAktif] = useState<string | null>(null);
+  const [galat, setGalat] = useState<string | null>(null);
+  const [prediksi, setPrediksi] = useState<ResponsPrediksi | null>(null);
+  const [idDipilih, setIdDipilih] = useState<number | null>(null);
+  const [penjelasanAI, setPenjelasanAI] = useState<PenjelasanAI | null>(null);
+  const [sibukAI, setSibukAI] = useState(false);
 
-  const [cameraActive, setCameraActive] = useState(false);
-  const [cameraError, setCameraError] = useState<string | null>(null);
+  const [kameraAktif, setKameraAktif] = useState(false);
+  const [galatKamera, setGalatKamera] = useState<string | null>(null);
 
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const inputBerkasRef = useRef<HTMLInputElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const abortRef = useRef<AbortController | null>(null);
-  const sampleAbortRef = useRef<AbortController | null>(null);
+  const contohAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     return () => {
-      sampleAbortRef.current?.abort();
+      contohAbortRef.current?.abort();
       abortRef.current?.abort();
       if (streamRef.current) {
         streamRef.current.getTracks().forEach((track) => track.stop());
@@ -44,7 +44,7 @@ export function InspectionStudio() {
     };
   }, []);
 
-  const stopCamera = () => {
+  const hentikanKamera = () => {
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
@@ -52,13 +52,13 @@ export function InspectionStudio() {
     if (videoRef.current) {
       videoRef.current.srcObject = null;
     }
-    setCameraActive(false);
+    setKameraAktif(false);
   };
 
-  const startCamera = async () => {
-    setCameraError(null);
+  const mulaiKamera = async () => {
+    setGalatKamera(null);
     if (!navigator.mediaDevices?.getUserMedia) {
-      setCameraError("Browser ini tidak mendukung akses kamera.");
+      setGalatKamera("Browser ini tidak mendukung akses kamera.");
       return;
     }
     try {
@@ -67,77 +67,77 @@ export function InspectionStudio() {
         audio: false,
       });
       streamRef.current = stream;
-      setCameraActive(true);
+      setKameraAktif(true);
       requestAnimationFrame(() => {
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
         }
       });
     } catch {
-      setCameraError("Izin kamera ditolak atau perangkat kamera tidak ditemukan.");
+      setGalatKamera("Izin kamera ditolak atau perangkat kamera tidak ditemukan.");
     }
   };
 
-  const runInspection = async (blob: Blob) => {
+  const jalankanDeteksi = async (blob: Blob) => {
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
 
-    setBusy(true);
-    setError(null);
-    setAiExplanation(null);
+    setSibuk(true);
+    setGalat(null);
+    setPenjelasanAI(null);
 
     try {
-      const data = await predictImage(blob, controller.signal);
-      setPrediction(data);
-      setSelectedId(data.detections[0]?.id ?? null);
+      const data = await deteksiGambar(blob, controller.signal);
+      setPrediksi(data);
+      setIdDipilih(data.detections[0]?.id ?? null);
     } catch (err) {
       if (err instanceof Error && err.name === "AbortError") return;
-      setError(err instanceof Error ? err.message : "Gagal memproses gambar.");
+      setGalat(err instanceof Error ? err.message : "Gagal memproses gambar.");
     } finally {
       if (abortRef.current === controller) {
-        setBusy(false);
+        setSibuk(false);
       }
     }
   };
 
-  const handleLoadSample = async (sampleId: string, sampleUrl: string) => {
-    sampleAbortRef.current?.abort();
-    const sampleController = new AbortController();
-    sampleAbortRef.current = sampleController;
+  const muatFotoContoh = async (idContoh: string, urlContoh: string) => {
+    contohAbortRef.current?.abort();
+    const controllerContoh = new AbortController();
+    contohAbortRef.current = controllerContoh;
 
-    stopCamera();
-    setInputMode("upload");
-    setActiveSampleId(sampleId);
-    setBusy(true);
-    setError(null);
+    hentikanKamera();
+    setModeInput("unggah");
+    setIdContohAktif(idContoh);
+    setSibuk(true);
+    setGalat(null);
 
     try {
-      const res = await fetch(sampleUrl, { signal: sampleController.signal });
+      const res = await fetch(urlContoh, { signal: controllerContoh.signal });
       if (!res.ok) {
         throw new Error(`Gagal memuat foto contoh (${res.status}).`);
       }
       const blob = await res.blob();
-      await runInspection(blob);
+      await jalankanDeteksi(blob);
     } catch (err) {
       if (err instanceof Error && err.name === "AbortError") return;
-      setBusy(false);
-      setError(err instanceof Error ? err.message : "Gagal memuat foto contoh.");
+      setSibuk(false);
+      setGalat(err instanceof Error ? err.message : "Gagal memuat foto contoh.");
     }
   };
 
-  const handleFiles = (files: FileList | null) => {
+  const tanganiBerkas = (files: FileList | null) => {
     const file = files?.[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      setError("Pilih file gambar (JPG, PNG, atau WEBP).");
+      setGalat("Pilih file gambar (JPG, PNG, atau WEBP).");
       return;
     }
-    setActiveSampleId(null);
-    void runInspection(file);
+    setIdContohAktif(null);
+    void jalankanDeteksi(file);
   };
 
-  const captureFromCamera = () => {
+  const tangkapDariKamera = () => {
     const video = videoRef.current;
     if (!video || !video.videoWidth || !video.videoHeight) return;
     const canvas = document.createElement("canvas");
@@ -149,8 +149,8 @@ export function InspectionStudio() {
     canvas.toBlob(
       (blob) => {
         if (blob) {
-          setActiveSampleId(null);
-          void runInspection(blob);
+          setIdContohAktif(null);
+          void jalankanDeteksi(blob);
         }
       },
       "image/jpeg",
@@ -158,71 +158,71 @@ export function InspectionStudio() {
     );
   };
 
-  const handleExplain = async () => {
-    if (!prediction?.inspection_id) return;
-    setAiBusy(true);
+  const tanganiPenjelasanAI = async () => {
+    if (!prediksi?.inspection_id) return;
+    setSibukAI(true);
     try {
-      const explanation = await explainPrediction(prediction);
-      setAiExplanation(explanation);
+      const hasil = await mintaPenjelasanAI(prediksi);
+      setPenjelasanAI(hasil);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal meminta penjelasan AI.");
+      setGalat(err instanceof Error ? err.message : "Gagal meminta penjelasan AI.");
     } finally {
-      setAiBusy(false);
+      setSibukAI(false);
     }
   };
 
-  const allDetections = prediction?.detections ?? [];
-  const visibleDetections = filterDetectionsByView(allDetections, viewMode);
-  const summary = summarizeHarvest(allDetections);
-  const activeDetection: Detection | null =
-    visibleDetections.find((item) => item.id === selectedId) ??
-    visibleDetections[0] ??
+  const semuaDeteksi = prediksi?.detections ?? [];
+  const deteksiTampil = saringDeteksi(semuaDeteksi, modeTampilan);
+  const ringkasan = ringkasPanen(semuaDeteksi);
+  const deteksiAktif: HasilDeteksi | null =
+    deteksiTampil.find((item) => item.id === idDipilih) ??
+    deteksiTampil[0] ??
     null;
 
-  const displayedImage = prediction
-    ? imageVariant === "enhanced"
-      ? prediction.enhanced_image ?? prediction.original_image
-      : prediction.original_image ?? prediction.enhanced_image
+  const gambarTampil = prediksi
+    ? varianGambar === "terkoreksi"
+      ? prediksi.enhanced_image ?? prediksi.original_image
+      : prediksi.original_image ?? prediksi.enhanced_image
     : null;
 
   return (
-    <section className="studio-section" id="studio">
-      <div className="studio-shell">
-        <div className="studio-header">
+    <section className="studio" id="studio">
+      <div className="studio__wadah">
+        <div className="studio__kepala">
           <div>
-            <span className="apoc-lbl">04 / STUDIO INSPEKSI CHERRYPICKER</span>
+            <span className="label-bagian">04 / STUDIO INSPEKSI KOPIVISION</span>
             <h2>UJI FOTO RANTING KOPI SECARA LANGSUNG.</h2>
           </div>
-          <span className="mono-badge">YOLOV8S · 640PX · LOKAL</span>
+          <span className="lencana-kode">YOLOV8S · 640PX · LOKAL</span>
         </div>
 
-        <div className="sample-strip" role="group" aria-label="Coba foto contoh ceri kopi">
-          <span className="sample-strip__label">COBA FOTO CONTOH:</span>
-          {CHERRY_SAMPLE_PHOTOS.map((sample) => (
+        <div className="daftar-contoh" role="group" aria-label="Coba foto contoh ceri kopi">
+          <span className="daftar-contoh__label">COBA FOTO CONTOH:</span>
+          {FOTO_CONTOH.map((contoh) => (
             <button
-              key={sample.id}
+              key={contoh.id}
               type="button"
-              className={`sample-chip ${activeSampleId === sample.id ? "sample-chip--active" : ""}`}
-              disabled={busy}
-              onClick={() => void handleLoadSample(sample.id, sample.url)}
+              className={`tombol-contoh ${idContohAktif === contoh.id ? "tombol-contoh--aktif" : ""}`}
+              disabled={sibuk}
+              onClick={() => void muatFotoContoh(contoh.id, contoh.url)}
             >
-              <img src={sample.url} alt="" aria-hidden="true" />
-              <span>{sample.label}</span>
-              <small>{sample.hint}</small>
+              <img src={contoh.url} alt="" aria-hidden="true" />
+              <span>{contoh.label}</span>
+              <small>{contoh.hint}</small>
             </button>
           ))}
         </div>
 
-        <div className="studio-toolbar">
-          <div className="segmented" role="tablist" aria-label="Sumber gambar">
+        <div className="bilah-alat">
+          <div className="pilihan-grup" role="tablist" aria-label="Sumber gambar">
             <button
               type="button"
               role="tab"
-              aria-selected={inputMode === "upload"}
-              className={inputMode === "upload" ? "is-active" : ""}
+              aria-selected={modeInput === "unggah"}
+              className={modeInput === "unggah" ? "aktif" : ""}
               onClick={() => {
-                stopCamera();
-                setInputMode("upload");
+                hentikanKamera();
+                setModeInput("unggah");
               }}
             >
               Unggah Foto
@@ -230,83 +230,85 @@ export function InspectionStudio() {
             <button
               type="button"
               role="tab"
-              aria-selected={inputMode === "camera"}
-              className={inputMode === "camera" ? "is-active" : ""}
+              aria-selected={modeInput === "kamera"}
+              className={modeInput === "kamera" ? "aktif" : ""}
               onClick={() => {
-                setInputMode("camera");
-                void startCamera();
+                setModeInput("kamera");
+                void mulaiKamera();
               }}
             >
               Kamera Live
             </button>
           </div>
 
-          <div className="segmented" role="group" aria-label="Mode tampilan deteksi">
+          <div className="pilihan-grup" role="group" aria-label="Mode tampilan deteksi">
             <button
               type="button"
-              className={viewMode === "all" ? "is-active" : ""}
-              onClick={() => setViewMode("all")}
+              className={modeTampilan === "semua" ? "aktif" : ""}
+              onClick={() => setModeTampilan("semua")}
             >
               Semua Kelas (5)
             </button>
             <button
               type="button"
-              className={viewMode === "action" ? "is-active" : ""}
-              onClick={() => setViewMode("action")}
+              className={modeTampilan === "panen" ? "aktif" : ""}
+              onClick={() => setModeTampilan("panen")}
             >
-              Action View (Panen)
+              Mode Panen
             </button>
           </div>
         </div>
 
-        {inputMode === "upload" ? (
+        {modeInput === "unggah" ? (
           <div
-            className={`dropzone ${isDragging ? "dropzone--active" : ""}`}
+            className={`area-unggah ${sedangSeret ? "area-unggah--aktif" : ""}`}
             onDragOver={(event) => {
               event.preventDefault();
-              setIsDragging(true);
+              setSedangSeret(true);
             }}
-            onDragLeave={() => setIsDragging(false)}
+            onDragLeave={() => setSedangSeret(false)}
             onDrop={(event) => {
               event.preventDefault();
-              setIsDragging(false);
-              handleFiles(event.dataTransfer.files);
+              setSedangSeret(false);
+              tanganiBerkas(event.dataTransfer.files);
             }}
           >
             <input
-              ref={fileInputRef}
+              ref={inputBerkasRef}
+              id="unggah-gambar"
+              aria-label="Unggah gambar"
               type="file"
               accept="image/*"
               hidden
-              onChange={(event) => handleFiles(event.target.files)}
+              onChange={(event) => tanganiBerkas(event.target.files)}
             />
             <p>
               Seret foto dompolan kopi ke sini (JPG, PNG, atau WEBP maks. 10 MB) atau pilih foto contoh di atas.
             </p>
             <button
               type="button"
-              className="dropzone__btn"
-              disabled={busy}
-              onClick={() => fileInputRef.current?.click()}
+              className="area-unggah__tombol"
+              disabled={sibuk}
+              onClick={() => inputBerkasRef.current?.click()}
             >
-              {busy ? "Menganalisis..." : "Pilih Foto dari Perangkat"}
+              {sibuk ? "Menganalisis..." : "Pilih Foto dari Perangkat"}
             </button>
           </div>
         ) : (
-          <div className="camera-box">
-            {cameraActive ? (
+          <div className="kotak-kamera">
+            {kameraAktif ? (
               <video ref={videoRef} autoPlay playsInline muted />
             ) : (
-              <div className="canvas-empty">
-                <p>{cameraError ?? "Kamera siap diaktifkan."}</p>
+              <div className="kanvas-kosong">
+                <p>{galatKamera ?? "Kamera siap diaktifkan."}</p>
               </div>
             )}
-            <div className="camera-box__controls">
-              {!cameraActive ? (
+            <div className="kotak-kamera__kontrol">
+              {!kameraAktif ? (
                 <button
                   type="button"
-                  className="apoc-btn apoc-btn--orange apoc-btn--sm"
-                  onClick={() => void startCamera()}
+                  className="tombol tombol--oranye tombol--kecil"
+                  onClick={() => void mulaiKamera()}
                 >
                   Aktifkan Kamera
                 </button>
@@ -314,16 +316,16 @@ export function InspectionStudio() {
                 <>
                   <button
                     type="button"
-                    className="apoc-btn apoc-btn--orange apoc-btn--sm"
-                    disabled={busy}
-                    onClick={captureFromCamera}
+                    className="tombol tombol--oranye tombol--kecil"
+                    disabled={sibuk}
+                    onClick={tangkapDariKamera}
                   >
-                    {busy ? "Menganalisis..." : "Jepret & Deteksi"}
+                    {sibuk ? "Menganalisis..." : "Jepret & Deteksi"}
                   </button>
                   <button
                     type="button"
-                    className="apoc-btn apoc-btn--dark-outline apoc-btn--sm"
-                    onClick={stopCamera}
+                    className="tombol tombol--garis-gelap tombol--kecil"
+                    onClick={hentikanKamera}
                   >
                     Hentikan Kamera
                   </button>
@@ -333,29 +335,29 @@ export function InspectionStudio() {
           </div>
         )}
 
-        {error && (
-          <div className="status-banner status-banner--error" role="alert">
-            {error}
+        {galat && (
+          <div className="spanduk-status spanduk-status--galat" role="alert">
+            {galat}
           </div>
         )}
 
-        <div className="studio-grid">
-          <div className="studio-panel">
-            <div className="panel-head">
-              <span>KANVAS DETEKSI · {viewMode === "action" ? "ACTION VIEW" : "SEMUA KELAS"}</span>
-              {prediction && (
-                <div className="variant-toggle">
+        <div className="kisi-studio">
+          <div className="panel-studio">
+            <div className="kepala-panel">
+              <span>KANVAS DETEKSI · {modeTampilan === "panen" ? "MODE PANEN" : "SEMUA KELAS"}</span>
+              {prediksi && (
+                <div className="sakelar-gambar">
                   <button
                     type="button"
-                    className={imageVariant === "enhanced" ? "is-active" : ""}
-                    onClick={() => setImageVariant("enhanced")}
+                    className={varianGambar === "terkoreksi" ? "aktif" : ""}
+                    onClick={() => setVarianGambar("terkoreksi")}
                   >
                     Cahaya Terkoreksi
                   </button>
                   <button
                     type="button"
-                    className={imageVariant === "original" ? "is-active" : ""}
-                    onClick={() => setImageVariant("original")}
+                    className={varianGambar === "asli" ? "aktif" : ""}
+                    onClick={() => setVarianGambar("asli")}
                   >
                     Foto Asli
                   </button>
@@ -363,146 +365,146 @@ export function InspectionStudio() {
               )}
             </div>
 
-            <DetectionCanvas
-              imageUrl={displayedImage}
-              detections={visibleDetections}
-              viewMode={viewMode}
-              selectedId={activeDetection?.id ?? null}
-              onSelectDetection={(id) => setSelectedId(id)}
+            <KanvasDeteksi
+              urlGambar={gambarTampil}
+              deteksi={deteksiTampil}
+              modeTampilan={modeTampilan}
+              idDipilih={deteksiAktif?.id ?? null}
+              saatPilihDeteksi={(id) => setIdDipilih(id)}
             />
 
-            {prediction && (
-              <p className="panel-foot-note">
-                {prediction.message}{" "}
-                {viewMode === "action" && summary.leaveAlone > 0
-                  ? `(${summary.leaveAlone} ceri mentah/setengah matang disembunyikan pada Action View.)`
+            {prediksi && (
+              <p className="catatan-panel">
+                {prediksi.message}{" "}
+                {modeTampilan === "panen" && ringkasan.biarkan > 0
+                  ? `(${ringkasan.biarkan} ceri mentah/setengah matang disembunyikan pada Mode Panen.)`
                   : ""}
               </p>
             )}
           </div>
 
-          <aside className="studio-panel studio-panel--side">
-            <div className="panel-head">
+          <aside className="panel-studio panel-studio--samping">
+            <div className="kepala-panel">
               <span>RINGKASAN KEPUTUSAN PANEN</span>
-              <span className="mono-badge">{summary.total} CERI</span>
+              <span className="lencana-kode">{ringkasan.total} CERI</span>
             </div>
 
-            <div className="action-kpis">
-              <div className="action-kpi action-kpi--pick">
+            <div className="ringkasan-panen">
+              <div className="kartu-panen kartu-panen--petik">
                 <span>PETIK</span>
-                <strong>{summary.pickNow}</strong>
+                <strong>{ringkasan.petikSekarang}</strong>
                 <small>Ripe</small>
               </div>
-              <div className="action-kpi action-kpi--leave">
+              <div className="kartu-panen kartu-panen--biarkan">
                 <span>BIARKAN</span>
-                <strong>{summary.leaveAlone}</strong>
+                <strong>{ringkasan.biarkan}</strong>
                 <small>Semi + Unripe</small>
               </div>
-              <div className="action-kpi action-kpi--remove">
+              <div className="kartu-panen kartu-panen--buang">
                 <span>BUANG</span>
-                <strong>{summary.removeNow}</strong>
+                <strong>{ringkasan.buang}</strong>
                 <small>Over + Diseased</small>
               </div>
             </div>
 
-            {activeDetection ? (
-              <div className="detection-detail">
-                <div className="inspector-card__head">
+            {deteksiAktif ? (
+              <div className="detail-deteksi">
+                <div className="kartu-objek__kepala">
                   <div>
-                    <span className="mono-badge">OBJ #{activeDetection.id}</span>
-                    <h3>{getPhaseMeta(activeDetection.class_name).labelId}</h3>
+                    <span className="lencana-kode">OBJ #{deteksiAktif.id}</span>
+                    <h3>{ambilInfoFase(deteksiAktif.class_name).labelId}</h3>
                   </div>
                   <span
-                    className="action-pill"
+                    className="pil-aksi"
                     style={{
-                      borderColor: getPhaseMeta(activeDetection.class_name).colorHex,
-                      color: getPhaseMeta(activeDetection.class_name).colorHex,
+                      borderColor: ambilInfoFase(deteksiAktif.class_name).warna,
+                      color: ambilInfoFase(deteksiAktif.class_name).warna,
                     }}
                   >
-                    {getPhaseMeta(activeDetection.class_name).actionLabel}
+                    {ambilInfoFase(deteksiAktif.class_name).labelAksi}
                   </span>
                 </div>
 
-                <div className="inspector-card__body">
-                  {activeDetection.crop_image && (
+                <div className="kartu-objek__isi">
+                  {deteksiAktif.crop_image && (
                     <img
-                      className="inspector-crop"
-                      src={activeDetection.crop_image}
-                      alt={`Crop ${activeDetection.fruit}`}
+                      className="potongan-objek"
+                      src={deteksiAktif.crop_image}
+                      alt={`Potongan ${deteksiAktif.fruit}`}
                     />
                   )}
-                  <div className="inspector-meta">
+                  <div className="meta-objek">
                     <p>
                       Keyakinan model:{" "}
-                      <strong>{(activeDetection.confidence * 100).toFixed(1)}%</strong>
+                      <strong>{(deteksiAktif.confidence * 100).toFixed(1)}%</strong>
                     </p>
                     <p>
                       Status tinjau:{" "}
                       <strong>
-                        {activeDetection.review_status === "accepted" ? "Lolos" : "Perlu Tinjau"}
+                        {deteksiAktif.review_status === "accepted" ? "Lolos" : "Perlu Tinjau"}
                       </strong>
                     </p>
-                    {activeDetection.warnings.length > 0 && (
-                      <p className="warning-line">
-                        Catatan: {activeDetection.warnings.join(", ")}
+                    {deteksiAktif.warnings.length > 0 && (
+                      <p className="teks-peringatan">
+                        Catatan: {deteksiAktif.warnings.join(", ")}
                       </p>
                     )}
                   </div>
                 </div>
 
-                {activeDetection.color_indicator && (
-                  <div className="hsv-bars">
-                    <span className="hsv-bars__label">PROPORSI WARNA HSV</span>
-                    <div className="hsv-bars__track">
+                {deteksiAktif.color_indicator && (
+                  <div className="batang-hsv">
+                    <span className="batang-hsv__label">PROPORSI WARNA HSV</span>
+                    <div className="batang-hsv__jalur">
                       <span
                         style={{
-                          width: `${activeDetection.color_indicator.hue_segments.merah ?? 0}%`,
+                          width: `${deteksiAktif.color_indicator.hue_segments.merah ?? 0}%`,
                           background: "#DC2626",
                         }}
-                        title={`Merah ${activeDetection.color_indicator.hue_segments.merah ?? 0}%`}
+                        title={`Merah ${deteksiAktif.color_indicator.hue_segments.merah ?? 0}%`}
                       />
                       <span
                         style={{
-                          width: `${activeDetection.color_indicator.hue_segments.kuning ?? 0}%`,
+                          width: `${deteksiAktif.color_indicator.hue_segments.kuning ?? 0}%`,
                           background: "#EAB308",
                         }}
-                        title={`Kuning ${activeDetection.color_indicator.hue_segments.kuning ?? 0}%`}
+                        title={`Kuning ${deteksiAktif.color_indicator.hue_segments.kuning ?? 0}%`}
                       />
                       <span
                         style={{
-                          width: `${activeDetection.color_indicator.hue_segments.hijau ?? 0}%`,
+                          width: `${deteksiAktif.color_indicator.hue_segments.hijau ?? 0}%`,
                           background: "#22C55E",
                         }}
-                        title={`Hijau ${activeDetection.color_indicator.hue_segments.hijau ?? 0}%`}
+                        title={`Hijau ${deteksiAktif.color_indicator.hue_segments.hijau ?? 0}%`}
                       />
                     </div>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="detection-detail">
+              <div className="detail-deteksi">
                 <p>Belum ada objek dipilih. Pilih foto contoh atau unggah foto ranting kopi untuk melihat detail per buah.</p>
               </div>
             )}
 
-            {visibleDetections.length > 0 && (
-              <div className="detection-list" aria-label="Daftar objek terdeteksi">
-                {visibleDetections.map((item) => {
-                  const meta = getPhaseMeta(item.class_name);
-                  const isSelected = activeDetection?.id === item.id;
+            {deteksiTampil.length > 0 && (
+              <div className="daftar-deteksi" aria-label="Daftar objek terdeteksi">
+                {deteksiTampil.map((item) => {
+                  const info = ambilInfoFase(item.class_name);
+                  const dipilih = deteksiAktif?.id === item.id;
                   return (
                     <button
                       key={item.id}
                       type="button"
-                      className={`detection-list__item ${isSelected ? "detection-list__item--selected" : ""}`}
-                      onClick={() => setSelectedId(item.id)}
+                      className={`daftar-deteksi__item ${dipilih ? "daftar-deteksi__item--dipilih" : ""}`}
+                      onClick={() => setIdDipilih(item.id)}
                     >
-                      <span className="detection-row__left">
-                        <span className="dot" style={{ backgroundColor: meta.colorHex }} />
-                        <span>{meta.labelId}</span>
+                      <span className="baris-deteksi__kiri">
+                        <span className="titik-warna" style={{ backgroundColor: info.warna }} />
+                        <span>{info.labelId}</span>
                       </span>
-                      <span className="detection-row__right">
-                        <small>{meta.actionLabel}</small>
+                      <span className="baris-deteksi__kanan">
+                        <small>{info.labelAksi}</small>
                         <strong>{(item.confidence * 100).toFixed(0)}%</strong>
                       </span>
                     </button>
@@ -511,29 +513,29 @@ export function InspectionStudio() {
               </div>
             )}
 
-            {prediction?.quality && (
-              <div className="quality-strip">
-                <span>CAHAYA {Math.round(prediction.quality.brightness)}/255</span>
-                <span>BLUR {Math.round(prediction.quality.blur_score)}</span>
+            {prediksi?.quality && (
+              <div className="strip-kualitas">
+                <span>CAHAYA {Math.round(prediksi.quality.brightness)}/255</span>
+                <span>BLUR {Math.round(prediksi.quality.blur_score)}</span>
                 <span>
-                  {prediction.quality.width}×{prediction.quality.height}px
+                  {prediksi.quality.width}×{prediksi.quality.height}px
                 </span>
               </div>
             )}
 
-            {prediction?.inspection_id && (
-              <div className="ai-explain-box">
+            {prediksi?.inspection_id && (
+              <div className="kotak-penjelasan-ai">
                 <button
                   type="button"
-                  className="apoc-btn apoc-btn--dark-outline apoc-btn--sm"
+                  className="tombol tombol--garis-gelap tombol--kecil"
                   style={{ width: "100%" }}
-                  disabled={aiBusy}
-                  onClick={() => void handleExplain()}
+                  disabled={sibukAI}
+                  onClick={() => void tanganiPenjelasanAI()}
                 >
-                  {aiBusy ? "Menghubungi Asisten..." : "Minta Ringkasan Catatan AI"}
+                  {sibukAI ? "Menghubungi Asisten..." : "Minta Ringkasan Catatan AI"}
                 </button>
-                {aiExplanation && (
-                  <p>{aiExplanation.summary || aiExplanation.detail}</p>
+                {penjelasanAI && (
+                  <p>{penjelasanAI.summary || penjelasanAI.detail}</p>
                 )}
               </div>
             )}

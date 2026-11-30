@@ -1,86 +1,86 @@
 import { useEffect, useRef, useState } from "react";
-import { computeManifestoLitCount, computeSectionProgress } from "../lib/scrollMotion";
+import { hitungKataMenyala, hitungProgresBagian } from "../lib/gerakScroll";
 
-type ScrollManifestoProps = {
+type PropsBagianPrinsip = {
   reducedMotion: boolean;
 };
 
-type ManifestoToken = {
-  text: string;
-  accent?: boolean;
+type KataPrinsip = {
+  teks: string;
+  sorot?: boolean;
 };
 
-const MANIFESTO_TOKENS: readonly ManifestoToken[] = [
-  { text: "PETIK" },
-  { text: "MERAH", accent: true },
-  { text: "YANG" },
-  { text: "TEPAT" },
-  { text: "MENJAGA" },
-  { text: "MANIS" },
-  { text: "SEDARI" },
-  { text: "RANTING." },
-  { text: "SATU" },
-  { text: "CERI" },
-  { text: "MENTAH", accent: true },
-  { text: "ATAU" },
-  { text: "BERPENYAKIT", accent: true },
-  { text: "CUKUP" },
-  { text: "MERUSAK" },
-  { text: "KARAKTER" },
-  { text: "SATU" },
-  { text: "LOT" },
-  { text: "PANEN." },
+const KATA_PRINSIP: readonly KataPrinsip[] = [
+  { teks: "PETIK" },
+  { teks: "MERAH", sorot: true },
+  { teks: "YANG" },
+  { teks: "TEPAT" },
+  { teks: "MENJAGA" },
+  { teks: "MANIS" },
+  { teks: "SEDARI" },
+  { teks: "RANTING." },
+  { teks: "SATU" },
+  { teks: "CERI" },
+  { teks: "MENTAH", sorot: true },
+  { teks: "ATAU" },
+  { teks: "BERPENYAKIT", sorot: true },
+  { teks: "CUKUP" },
+  { teks: "MERUSAK" },
+  { teks: "KARAKTER" },
+  { teks: "SATU" },
+  { teks: "LOT" },
+  { teks: "PANEN." },
 ];
 
-export function ScrollManifesto({ reducedMotion }: ScrollManifestoProps) {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [litCount, setLitCount] = useState<number>(() =>
-    reducedMotion ? MANIFESTO_TOKENS.length : 4,
+export function BagianPrinsip({ reducedMotion }: PropsBagianPrinsip) {
+  const bagianRef = useRef<HTMLElement | null>(null);
+  const [jumlahMenyala, setJumlahMenyala] = useState<number>(() =>
+    reducedMotion ? KATA_PRINSIP.length : 4,
   );
-  const [progress, setProgress] = useState<number>(() => (reducedMotion ? 1 : 0.2));
+  const [progres, setProgres] = useState<number>(() => (reducedMotion ? 1 : 0.2));
 
   useEffect(() => {
     if (reducedMotion) {
-      setLitCount(MANIFESTO_TOKENS.length);
-      setProgress(1);
+      setJumlahMenyala(KATA_PRINSIP.length);
+      setProgres(1);
       return;
     }
 
     let rafId = 0;
 
-    const update = () => {
+    const perbarui = () => {
       rafId = 0;
-      const el = sectionRef.current;
+      const el = bagianRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const p = computeSectionProgress(rect.top, rect.height, window.innerHeight, false);
-      // Light first few words immediately as section enters, then sweep cleanly to 100%
-      const adjusted = Math.min(1, Math.max(0.16, p * 1.05 + 0.12));
-      setProgress(p);
-      setLitCount(computeManifestoLitCount(adjusted, MANIFESTO_TOKENS.length, false));
+      const p = hitungProgresBagian(rect.top, rect.height, window.innerHeight, false);
+      // Nyalakan beberapa kata awal segera saat bagian masuk viewport, lalu sapu ke 100%
+      const disesuaikan = Math.min(1, Math.max(0.16, p * 1.05 + 0.12));
+      setProgres(p);
+      setJumlahMenyala(hitungKataMenyala(disesuaikan, KATA_PRINSIP.length, false));
     };
 
-    const onScroll = () => {
+    const saatScroll = () => {
       if (rafId) return;
-      rafId = window.requestAnimationFrame(update);
+      rafId = window.requestAnimationFrame(perbarui);
     };
 
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    perbarui();
+    window.addEventListener("scroll", saatScroll, { passive: true });
+    window.addEventListener("resize", saatScroll);
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", saatScroll);
+      window.removeEventListener("resize", saatScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [reducedMotion]);
 
   return (
-    <section ref={sectionRef} className="mani" id="manifesto">
+    <section ref={bagianRef} className="prinsip" id="prinsip">
       <div
-        className="tear-divider"
-        style={{ background: "var(--paper-cream)", margin: "-1px 0 0", position: "absolute", top: 0, left: 0 }}
+        className="pembatas-sobekan"
+        style={{ background: "var(--krem-kertas)", margin: "-1px 0 0", position: "absolute", top: 0, left: 0 }}
         aria-hidden="true"
       >
         <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
@@ -91,40 +91,40 @@ export function ScrollManifesto({ reducedMotion }: ScrollManifestoProps) {
         </svg>
       </div>
 
-      <div className="mani__pin">
-        <div className="mani__eyebrow">
-          <span className="apoc-lbl">01 / PRINSIP SELEKSI PANEN</span>
+      <div className="prinsip__tahan">
+        <div className="prinsip__label">
+          <span className="label-bagian">01 / PRINSIP SELEKSI PANEN</span>
         </div>
 
-        <p className="mani__text">
-          {MANIFESTO_TOKENS.map((token, idx) => {
-            const isLit = idx < litCount;
-            const classes = [
-              "mani-word",
-              token.accent ? "mani-word--accent" : "",
-              isLit ? "is-lit" : "",
+        <p className="prinsip__teks">
+          {KATA_PRINSIP.map((kata, idx) => {
+            const menyala = idx < jumlahMenyala;
+            const kelas = [
+              "kata-prinsip",
+              kata.sorot ? "kata-prinsip--sorot" : "",
+              menyala ? "menyala" : "",
             ]
               .filter(Boolean)
               .join(" ");
 
             return (
-              <span key={`${token.text}-${idx}`} className={classes}>
-                {token.text}
+              <span key={`${kata.teks}-${idx}`} className={kelas}>
+                {kata.teks}
               </span>
             );
           })}
         </p>
 
-        <div className="mani__meter" aria-hidden="true">
+        <div className="prinsip__pengukur" aria-hidden="true">
           <span>GULIR UNTUK MEMBACA</span>
-          <div className="mani__bar">
+          <div className="prinsip__bilah">
             <div
-              className="mani__bar-fill"
-              style={{ width: `${Math.round(progress * 100)}%` }}
+              className="prinsip__isi-bilah"
+              style={{ width: `${Math.round(progres * 100)}%` }}
             />
           </div>
           <span>
-            {litCount}/{MANIFESTO_TOKENS.length} KATA
+            {jumlahMenyala}/{KATA_PRINSIP.length} KATA
           </span>
         </div>
       </div>

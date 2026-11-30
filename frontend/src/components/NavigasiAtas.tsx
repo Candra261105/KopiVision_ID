@@ -1,55 +1,55 @@
-import type { ModelInfo } from "../types";
+import type { InfoModel } from "../tipe";
 
-type NavbarProps = {
-  modelInfo: ModelInfo | null;
-  backendError: string | null;
+type PropsNavigasiAtas = {
+  infoModel: InfoModel | null;
+  galatBackend: string | null;
 };
 
-export function Navbar({ modelInfo, backendError }: NavbarProps) {
-  const statusLabel = backendError
+export function NavigasiAtas({ infoModel, galatBackend }: PropsNavigasiAtas) {
+  const teksStatus = galatBackend
     ? "Server Offline"
-    : modelInfo?.model_available
+    : infoModel?.model_available
       ? "YOLOv8s Aktif"
       : "Memuat Model";
 
-  const dotClass = backendError
-    ? "top-ticker__dot top-ticker__dot--error"
-    : modelInfo?.model_available
-      ? "top-ticker__dot top-ticker__dot--ready"
-      : "top-ticker__dot";
+  const kelasTitik = galatBackend
+    ? "titik-status titik-status--galat"
+    : infoModel?.model_available
+      ? "titik-status titik-status--siap"
+      : "titik-status";
 
-  const modelTitle = modelInfo?.name
-    ? modelInfo.name.replace(/\.pt$/i, "").toUpperCase()
-    : "CHERRYPICKER YOLOV8S";
+  const judulModel = infoModel?.name
+    ? infoModel.name.replace(/\.pt$/i, "").toUpperCase()
+    : "KOPIVISION YOLOV8S";
 
   return (
-    <header className="site-header">
-      <div className="top-ticker" title={modelInfo?.limitation ?? backendError ?? undefined}>
-        <span className={dotClass} aria-hidden="true" />
+    <header className="kepala-situs">
+      <div className="pita-status" title={infoModel?.limitation ?? galatBackend ?? undefined}>
+        <span className={kelasTitik} aria-hidden="true" />
         <span>
-          {modelTitle} · 5 FASE CERI KOPI · mAP@0.5 91,2% · {statusLabel}
+          {judulModel} · 5 FASE CERI KOPI · mAP@0.5 91,2% · {teksStatus}
         </span>
       </div>
 
-      <nav className="lab-nav" aria-label="Navigasi utama">
-        <a className="lab-nav__brand" href="#hero">
+      <nav className="navigasi" aria-label="Navigasi utama">
+        <a className="navigasi__merek" href="#hero">
           <img
-            className="lab-nav__logo-img"
+            className="navigasi__logo"
             src="/media/beans/bean-3.webp"
             alt=""
             aria-hidden="true"
           />
-          <span>CHERRYPICKER · LAB</span>
+          <span>KOPIVISION · ID</span>
         </a>
 
-        <div className="lab-nav__links">
-          <a href="#manifesto">Prinsip</a>
+        <div className="navigasi__tautan">
+          <a href="#prinsip">Prinsip</a>
           <a href="#spektrum">5 Fase Ceri</a>
           <a href="#alur">Alur Kebun</a>
           <a href="#catatan">Spesifikasi</a>
         </div>
 
-        <a className="apoc-btn apoc-btn--orange apoc-btn--sm" href="#studio">
+        <a className="tombol tombol--oranye tombol--kecil" href="#studio">
           Uji Foto
         </a>
       </nav>

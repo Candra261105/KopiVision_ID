@@ -1,33 +1,33 @@
 import type { CSSProperties } from "react";
-import { computeParallaxOffset } from "../lib/parallax";
+import { hitungGeserParalaks } from "../lib/gerakScroll";
 
-type HeroParallaxProps = {
+type PropsBagianHero = {
   scrollY: number;
   reducedMotion: boolean;
-  modelName?: string;
+  namaModel?: string;
 };
 
-type FloatingBeanSpec = {
+type BijiMelayang = {
   src: string;
   left: string;
   top: string;
   width: string;
   rotate: string;
-  variant: "sweep" | "wiggle";
+  varian: "sapuan" | "goyang";
   delay: string;
-  depth: number;
+  kedalaman: number;
 };
 
-const FLOATING_BEANS: readonly FloatingBeanSpec[] = [
+const BIJI_MELAYANG: readonly BijiMelayang[] = [
   {
     src: "/media/beans/bean-1.webp",
     left: "1.5%",
     top: "3%",
     width: "54px",
     rotate: "-18deg",
-    variant: "wiggle",
+    varian: "goyang",
     delay: "0s",
-    depth: 0.14,
+    kedalaman: 0.14,
   },
   {
     src: "/media/beans/bean-3.webp",
@@ -35,9 +35,9 @@ const FLOATING_BEANS: readonly FloatingBeanSpec[] = [
     top: "4%",
     width: "54px",
     rotate: "12deg",
-    variant: "sweep",
+    varian: "sapuan",
     delay: "-2.4s",
-    depth: 0.22,
+    kedalaman: 0.22,
   },
   {
     src: "/media/beans/bean-4.webp",
@@ -45,9 +45,9 @@ const FLOATING_BEANS: readonly FloatingBeanSpec[] = [
     top: "83%",
     width: "50px",
     rotate: "-10deg",
-    variant: "wiggle",
+    varian: "goyang",
     delay: "-1.1s",
-    depth: 0.18,
+    kedalaman: 0.18,
   },
   {
     src: "/media/beans/bean-5.webp",
@@ -55,9 +55,9 @@ const FLOATING_BEANS: readonly FloatingBeanSpec[] = [
     top: "88%",
     width: "48px",
     rotate: "22deg",
-    variant: "sweep",
+    varian: "sapuan",
     delay: "-5.2s",
-    depth: 0.12,
+    kedalaman: 0.12,
   },
   {
     src: "/media/beans/bean-2.webp",
@@ -65,9 +65,9 @@ const FLOATING_BEANS: readonly FloatingBeanSpec[] = [
     top: "12%",
     width: "56px",
     rotate: "26deg",
-    variant: "wiggle",
+    varian: "goyang",
     delay: "-0.7s",
-    depth: 0.25,
+    kedalaman: 0.25,
   },
   {
     src: "/media/beans/bean-6.webp",
@@ -75,130 +75,132 @@ const FLOATING_BEANS: readonly FloatingBeanSpec[] = [
     top: "82%",
     width: "52px",
     rotate: "-28deg",
-    variant: "sweep",
+    varian: "sapuan",
     delay: "-3.6s",
-    depth: 0.16,
+    kedalaman: 0.16,
   },
 ];
 
-type HeroPhotoItem = {
+type FotoHero = {
   src: string;
   alt: string;
-  caption: string;
+  keterangan: string;
 };
 
-const COL_UP_PHOTOS: readonly HeroPhotoItem[] = [
+const FOTO_LAJUR_NAIK: readonly FotoHero[] = [
   {
     src: "/media/hero/hero-2.jpg",
     alt: "Ceri kopi merah matang siap petik di ranting",
-    caption: "Ripe · Petik Sekarang",
+    keterangan: "Matang · Petik Sekarang",
   },
   {
     src: "/media/hero/hero-3.jpg",
     alt: "Ceri kopi kuning setengah matang pada ranting",
-    caption: "Semi-Ripe · Transisi",
+    keterangan: "Setengah Matang · Transisi",
   },
   {
     src: "/media/hero/hero-1.jpg",
     alt: "Dompolan buah kopi segar di kebun dataran tinggi",
-    caption: "Dompolan Lapangan",
+    keterangan: "Dompolan Lapangan",
   },
   {
     src: "/media/hero/hero-4.jpg",
     alt: "Biji kopi sangrai hasil seleksi buah matang",
-    caption: "Hasil Sangrai Bersih",
+    keterangan: "Hasil Sangrai Bersih",
   },
 ];
 
-const COL_DOWN_PHOTOS: readonly HeroPhotoItem[] = [
+const FOTO_LAJUR_TURUN: readonly FotoHero[] = [
   {
     src: "/media/hero/hero-5.jpg",
     alt: "Campuran ceri merah dan hijau pada satu cabang kopi",
-    caption: "Campuran Cabang",
+    keterangan: "Campuran Cabang",
   },
   {
     src: "/media/hero/hero-6.jpg",
     alt: "Hasil panen ceri kopi pilihan dalam keranjang kebun",
-    caption: "Sortasi Panen",
+    keterangan: "Sortasi Panen",
   },
   {
     src: "/media/hero/hero-7.jpg",
     alt: "Ceri kopi hijau mentah di ranting pohon kopi",
-    caption: "Unripe · Tunda 14 Hari",
+    keterangan: "Mentah · Tunda 14 Hari",
   },
   {
     src: "/media/hero/hero-8.jpg",
     alt: "Pendinginan biji kopi matang pasca roasting",
-    caption: "Mutu Konsisten",
+    keterangan: "Mutu Konsisten",
   },
 ];
 
-export function HeroParallax({ scrollY, reducedMotion, modelName }: HeroParallaxProps) {
-  const copyShift = computeParallaxOffset(scrollY, -0.06, reducedMotion);
-  const labelModel = modelName ? modelName.replace(/\.pt$/i, "").toUpperCase() : "CHERRYPICKER YOLOV8S";
+export function BagianHero({ scrollY, reducedMotion, namaModel }: PropsBagianHero) {
+  const geserTeks = hitungGeserParalaks(scrollY, -0.06, reducedMotion);
+  const labelModel = namaModel ? namaModel.replace(/\.pt$/i, "").toUpperCase() : "KOPIVISION YOLOV8S";
 
   return (
-    <section className="hero2" id="hero">
-      <div className="bf-layer" aria-hidden="true">
-        {FLOATING_BEANS.map((bean) => {
-          const yOffset = computeParallaxOffset(scrollY, bean.depth, reducedMotion);
-          const itemStyle = {
-            left: bean.left,
-            top: bean.top,
-            "--bw": bean.width,
-            "--br": bean.rotate,
-            transform: `translate3d(0, ${yOffset}px, 0)`,
+    <section className="hero" id="hero">
+      <div className="lapisan-biji" aria-hidden="true">
+        {BIJI_MELAYANG.map((biji) => {
+          const geserY = hitungGeserParalaks(scrollY, biji.kedalaman, reducedMotion);
+          const gaya = {
+            left: biji.left,
+            top: biji.top,
+            "--bw": biji.width,
+            "--br": biji.rotate,
+            transform: `translate3d(0, ${geserY}px, 0)`,
           } as CSSProperties;
 
           return (
-            <div key={bean.src + bean.left} className="bf-item" style={itemStyle}>
+            <div key={biji.src + biji.left} className="biji-melayang" style={gaya}>
               <img
-                src={bean.src}
+                src={biji.src}
                 alt=""
-                className={bean.variant === "sweep" ? "bf-item--sweep" : "bf-item--wiggle"}
-                style={{ animationDelay: bean.delay }}
+                className={
+                  biji.varian === "sapuan" ? "biji-melayang--sapuan" : "biji-melayang--goyang"
+                }
+                style={{ animationDelay: biji.delay }}
               />
             </div>
           );
         })}
       </div>
 
-      <div className="hero2__grid">
+      <div className="hero__kisi">
         <div
-          className="hero2__copy"
-          style={{ transform: `translate3d(0, ${copyShift}px, 0)` }}
+          className="hero__teks"
+          style={{ transform: `translate3d(0, ${geserTeks}px, 0)` }}
         >
-          <span className="apoc-lbl">
+          <span className="label-bagian">
             LAB PANEN KOPI · {labelModel}
           </span>
 
-          <h1 className="hero2__title">
-            <span className="hero2__line">
-              <span className="hero2__word hero2__word--d1">BACA KEMATANGAN</span>
+          <h1 className="hero__judul">
+            <span className="hero__baris">
+              <span className="hero__kata hero__kata--d1">BACA KEMATANGAN</span>
             </span>
-            <span className="hero2__line">
-              <span className="hero2__word hero2__word--d2 hero2__accent">CERI KOPI</span>
+            <span className="hero__baris">
+              <span className="hero__kata hero__kata--d2 hero__sorot">CERI KOPI</span>
             </span>
-            <span className="hero2__line">
-              <span className="hero2__word hero2__word--d3">LANGSUNG DI RANTING.</span>
+            <span className="hero__baris">
+              <span className="hero__kata hero__kata--d3">LANGSUNG DI RANTING.</span>
             </span>
           </h1>
 
-          <p className="hero2__sub">
+          <p className="hero__subjudul">
             Deteksi otomatis 5 fase kematangan buah kopi—mentah, mengkal, merah matang,
             terlalu matang, dan berpenyakit—untuk menjaga kualitas seduhan sejak petikan pertama.
           </p>
 
-          <div className="hero2__actions">
-            <a className="apoc-btn apoc-btn--orange" href="#studio">
+          <div className="hero__aksi">
+            <a className="tombol tombol--oranye" href="#studio">
               Mulai Inspeksi Foto
             </a>
-            <a className="apoc-btn apoc-btn--cream" href="#spektrum">
+            <a className="tombol tombol--krem" href="#spektrum">
               Lihat 5 Fase Ceri
             </a>
           </div>
 
-          <div className="hero2__stats">
+          <div className="hero__statistik">
             <div>
               <span>MODEL DETEKSI</span>
               <strong>5 KELAS CERI</strong>
@@ -209,26 +211,26 @@ export function HeroParallax({ scrollY, reducedMotion, modelName }: HeroParallax
             </div>
             <div>
               <span>MODE VISUAL</span>
-              <strong>SEMUA &amp; ACTION VIEW</strong>
+              <strong>SEMUA &amp; MODE PANEN</strong>
             </div>
           </div>
         </div>
 
-        <div className="hero2__marquee-wrap" aria-label="Galeri fotografi ceri dan biji kopi">
-          <div className="hero2__col hero2__col--up">
-            {[...COL_UP_PHOTOS, ...COL_UP_PHOTOS].map((item, idx) => (
-              <figure key={`up-${idx}-${item.src}`} className="hero2__photo-card">
-                <img src={item.src} alt={idx < COL_UP_PHOTOS.length ? item.alt : ""} loading="eager" />
-                <figcaption className="hero2__photo-cap">{item.caption}</figcaption>
+        <div className="hero__galeri" aria-label="Galeri fotografi ceri dan biji kopi">
+          <div className="hero__lajur hero__lajur--naik">
+            {[...FOTO_LAJUR_NAIK, ...FOTO_LAJUR_NAIK].map((item, idx) => (
+              <figure key={`up-${idx}-${item.src}`} className="hero__kartu-foto">
+                <img src={item.src} alt={idx < FOTO_LAJUR_NAIK.length ? item.alt : ""} loading="eager" />
+                <figcaption className="hero__keterangan-foto">{item.keterangan}</figcaption>
               </figure>
             ))}
           </div>
 
-          <div className="hero2__col hero2__col--down">
-            {[...COL_DOWN_PHOTOS, ...COL_DOWN_PHOTOS].map((item, idx) => (
-              <figure key={`dn-${idx}-${item.src}`} className="hero2__photo-card">
-                <img src={item.src} alt={idx < COL_DOWN_PHOTOS.length ? item.alt : ""} loading="eager" />
-                <figcaption className="hero2__photo-cap">{item.caption}</figcaption>
+          <div className="hero__lajur hero__lajur--turun">
+            {[...FOTO_LAJUR_TURUN, ...FOTO_LAJUR_TURUN].map((item, idx) => (
+              <figure key={`dn-${idx}-${item.src}`} className="hero__kartu-foto">
+                <img src={item.src} alt={idx < FOTO_LAJUR_TURUN.length ? item.alt : ""} loading="eager" />
+                <figcaption className="hero__keterangan-foto">{item.keterangan}</figcaption>
               </figure>
             ))}
           </div>

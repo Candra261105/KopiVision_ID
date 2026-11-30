@@ -1,124 +1,125 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CHERRY_PHASES } from "../lib/cherryPhases";
+import { FASE_CERI } from "../lib/faseCeri";
 import {
-  computeCardTilt,
-  computeHorizontalTrack,
-  computeSectionProgress,
-} from "../lib/scrollMotion";
+  hitungJalurHorizontal,
+  hitungMiringKartu,
+  hitungProgresBagian,
+} from "../lib/gerakScroll";
 
-type MaturitySpectrumProps = {
+type PropsSpektrumFase = {
   reducedMotion: boolean;
 };
 
-type PhaseCardItem = {
+type KartuFaseItem = {
   id: string;
   index: string;
   labelId: string;
-  labelEn: string;
-  actionLabel: string;
-  colorHex: string;
-  imageUrl: string;
-  imageAlt: string;
-  description: string;
-  harvestNote: string;
+  labelKode: string;
+  labelAksi: string;
+  warna: string;
+  urlGambar: string;
+  altGambar: string;
+  deskripsi: string;
+  catatanPanen: string;
 };
 
-const ACTION_VIEW_CARD: PhaseCardItem = {
-  id: "action_view",
+const KARTU_MODE_PANEN: KartuFaseItem = {
+  id: "mode_panen",
   index: "06",
-  labelId: "Filter Action View",
-  labelEn: "ACTION VIEW",
-  actionLabel: "Fokus Petik & Sanitasi",
-  colorHex: "#22C55E",
-  imageUrl: "/media/phases/action-view.jpg",
-  imageAlt: "Dompolan ceri kopi merah siap petik di antara cabang pohon",
-  description:
+  labelId: "Filter Mode Panen",
+  labelKode: "MODE PANEN",
+  labelAksi: "Fokus Petik & Sanitasi",
+  warna: "#22C55E",
+  urlGambar: "/media/phases/action-view.jpg",
+  altGambar: "Dompolan ceri kopi merah siap petik di antara cabang pohon",
+  deskripsi:
     "Mode kerja lapangan yang menyembunyikan buah mentah dan mengkal agar pemetik langsung melihat ceri siap petik dan buah cacat yang harus dibuang.",
-  harvestNote: "Aktifkan di Studio Inspeksi untuk menyaring kotak deteksi secara cepat.",
+  catatanPanen: "Aktifkan di Studio Inspeksi untuk menyaring kotak deteksi secara cepat.",
 };
 
-export function MaturitySpectrum({ reducedMotion }: MaturitySpectrumProps) {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const [selectedIndex, setSelectedIndex] = useState(2);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [translateX, setTranslateX] = useState(0);
-  const [sectionHeightPx, setSectionHeightPx] = useState<number | null>(null);
+export function SpektrumFase({ reducedMotion }: PropsSpektrumFase) {
+  const bagianRef = useRef<HTMLElement | null>(null);
+  const jalurRef = useRef<HTMLDivElement | null>(null);
+  const [indeksAktif, setIndeksAktif] = useState(2);
+  const [progresScroll, setProgresScroll] = useState(0);
+  const [geserX, setGeserX] = useState(0);
+  const [tinggiBagianPx, setTinggiBagianPx] = useState<number | null>(null);
 
-  const cards = useMemo<readonly PhaseCardItem[]>(
-    () => [...CHERRY_PHASES, ACTION_VIEW_CARD],
+  const kartu = useMemo<readonly KartuFaseItem[]>(
+    () => [...FASE_CERI, KARTU_MODE_PANEN],
     [],
   );
 
   useEffect(() => {
     if (reducedMotion) {
-      setScrollProgress(0);
-      setTranslateX(0);
-      setSectionHeightPx(null);
+      setProgresScroll(0);
+      setGeserX(0);
+      setTinggiBagianPx(null);
       return;
     }
 
     let rafId = 0;
 
-    const measureAndSync = () => {
+    const ukurDanSinkronkan = () => {
       rafId = 0;
-      const section = sectionRef.current;
-      const track = trackRef.current;
-      if (!section || !track) return;
+      const bagian = bagianRef.current;
+      const jalur = jalurRef.current;
+      if (!bagian || !jalur) return;
 
       const vw = window.innerWidth;
       const vh = window.innerHeight;
+      // Pada layar kecil, biarkan jalur gulir horizontal menjadi geser sentuh normal
       if (vw <= 768) {
-        setSectionHeightPx(null);
-        setTranslateX(0);
-        setScrollProgress(0);
+        setTinggiBagianPx(null);
+        setGeserX(0);
+        setProgresScroll(0);
         return;
       }
 
-      const trackWidth = track.scrollWidth;
-      const maxShift = Math.max(0, trackWidth - vw);
-      const targetHeight = Math.round(vh + maxShift * 1.08);
-      setSectionHeightPx((prev) => (prev === targetHeight ? prev : targetHeight));
+      const lebarJalur = jalur.scrollWidth;
+      const geserMaks = Math.max(0, lebarJalur - vw);
+      const tinggiTarget = Math.round(vh + geserMaks * 1.08);
+      setTinggiBagianPx((prev) => (prev === tinggiTarget ? prev : tinggiTarget));
 
-      const rect = section.getBoundingClientRect();
-      const progress = computeSectionProgress(rect.top, targetHeight, vh, false);
-      const next = computeHorizontalTrack(progress, trackWidth, vw, false);
-      setScrollProgress(next.progress);
-      setTranslateX(next.translateX);
+      const rect = bagian.getBoundingClientRect();
+      const progres = hitungProgresBagian(rect.top, tinggiTarget, vh, false);
+      const lanjut = hitungJalurHorizontal(progres, lebarJalur, vw, false);
+      setProgresScroll(lanjut.progress);
+      setGeserX(lanjut.translateX);
     };
 
-    const schedule = () => {
+    const jadwalkan = () => {
       if (rafId) return;
-      rafId = window.requestAnimationFrame(measureAndSync);
+      rafId = window.requestAnimationFrame(ukurDanSinkronkan);
     };
 
-    measureAndSync();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    ukurDanSinkronkan();
+    window.addEventListener("scroll", jadwalkan, { passive: true });
+    window.addEventListener("resize", jadwalkan);
 
     return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", jadwalkan);
+      window.removeEventListener("resize", jadwalkan);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [reducedMotion]);
 
-  const activeCard = cards[selectedIndex] ?? cards[2];
+  const kartuSorotan = kartu[indeksAktif] ?? kartu[2];
 
   return (
     <section
-      ref={sectionRef}
-      className="hs apart"
+      ref={bagianRef}
+      className="spektrum"
       id="spektrum"
       style={
-        !reducedMotion && sectionHeightPx !== null
-          ? { height: `${sectionHeightPx}px` }
+        !reducedMotion && tinggiBagianPx !== null
+          ? { height: `${tinggiBagianPx}px` }
           : undefined
       }
     >
       <div
-        className="tear-divider"
-        style={{ background: "var(--charcoal-deep)" }}
+        className="pembatas-sobekan"
+        style={{ background: "var(--hitam-arang)" }}
         aria-hidden="true"
       >
         <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
@@ -129,88 +130,88 @@ export function MaturitySpectrum({ reducedMotion }: MaturitySpectrumProps) {
         </svg>
       </div>
 
-      <div className="hs__pin">
-        <div className="hs__head">
+      <div className="spektrum__tahan">
+        <div className="spektrum__kepala">
           <div>
-            <span className="apoc-lbl apoc-lbl--dark">
-              02 / SPEKTRUM 5 FASE + ACTION VIEW
+            <span className="label-bagian label-bagian--gelap">
+              02 / SPEKTRUM 5 FASE + MODE PANEN
             </span>
-            <h2 className="hs__ttl">LIMA FASE CERI, TIGA AKSI KEBUN.</h2>
+            <h2 className="spektrum__judul">LIMA FASE CERI, TIGA AKSI KEBUN.</h2>
           </div>
-          <span className="hs__hint">
-            GULIR ATAU KLIK KARTU · {Math.round(scrollProgress * 100)}%
+          <span className="spektrum__petunjuk">
+            GULIR ATAU KLIK KARTU · {Math.round(progresScroll * 100)}%
           </span>
         </div>
 
         <div
-          ref={trackRef}
-          className="hs__track"
+          ref={jalurRef}
+          className="spektrum__jalur"
           style={
             reducedMotion
               ? undefined
-              : { transform: `translate3d(${translateX}px, 0, 0)` }
+              : { transform: `translate3d(${geserX}px, 0, 0)` }
           }
         >
-          {cards.map((card, index) => {
-            const isActive = index === selectedIndex;
-            const tilt = computeCardTilt(index, scrollProgress, 1.8, reducedMotion);
+          {kartu.map((item, index) => {
+            const aktif = index === indeksAktif;
+            const miring = hitungMiringKartu(index, progresScroll, 1.8, reducedMotion);
 
             return (
               <button
-                key={card.id}
+                key={item.id}
                 type="button"
-                className={`perk ${isActive ? "perk--active" : ""}`}
+                className={`kartu-fase ${aktif ? "kartu-fase--aktif" : ""}`}
                 style={
                   reducedMotion
                     ? undefined
                     : {
-                        transform: `translate3d(0, ${tilt.offsetY}px, 0) rotate(${tilt.rotateDeg}deg)`,
+                        transform: `translate3d(0, ${miring.offsetY}px, 0) rotate(${miring.rotateDeg}deg)`,
                       }
                 }
-                onClick={() => setSelectedIndex(index)}
-                onMouseEnter={() => setSelectedIndex(index)}
+                onClick={() => setIndeksAktif(index)}
+                onMouseEnter={() => setIndeksAktif(index)}
               >
-                <div className="perk__img">
-                  <img src={card.imageUrl} alt={card.imageAlt} loading="lazy" />
+                <div className="kartu-fase__gambar">
+                  <img src={item.urlGambar} alt={item.altGambar} loading="lazy" />
                 </div>
 
-                <div className="perk__card">
-                  <div className="perk__top">
-                    <span className="perk__chip">
-                      <i style={{ backgroundColor: card.colorHex }} aria-hidden="true" />
-                      {card.actionLabel}
+                <div className="kartu-fase__isi">
+                  <div className="kartu-fase__atas">
+                    <span className="kartu-fase__lencana">
+                      <i style={{ backgroundColor: item.warna }} aria-hidden="true" />
+                      {item.labelAksi}
                     </span>
-                    <span className="perk__num">
-                      {card.index} / {card.labelEn}
+                    <span className="kartu-fase__nomor">
+                      {item.index} / {item.labelKode}
                     </span>
                   </div>
 
-                  <h3 className="perk__title">{card.labelId}</h3>
-                  <p className="perk__desc">{card.description}</p>
-                  <span className="perk__note">{card.harvestNote}</span>
+                  <h3 className="kartu-fase__judul">{item.labelId}</h3>
+                  <p className="kartu-fase__deskripsi">{item.deskripsi}</p>
+                  <span className="kartu-fase__catatan">{item.catatanPanen}</span>
                 </div>
               </button>
             );
           })}
         </div>
 
-        <div className="phase-spotlight">
-          <div key={activeCard.id} className="phase-spotlight__box">
-            <div className="phase-spotlight__meta">
+        <div className="sorotan-fase">
+          <div key={kartuSorotan.id} className="sorotan-fase__kotak">
+            <div className="sorotan-fase__info">
               <img
-                className="phase-spotlight__thumb"
-                src={activeCard.imageUrl}
-                alt={activeCard.imageAlt}
+                className="sorotan-fase__foto-kecil"
+                src={kartuSorotan.urlGambar}
+                alt={kartuSorotan.altGambar}
               />
               <div>
                 <strong>
-                  {activeCard.index} · {activeCard.labelId} ({activeCard.actionLabel})
+                  {kartuSorotan.index} · {kartuSorotan.labelId} ({kartuSorotan.labelAksi})
                 </strong>
-                <p>{activeCard.harvestNote}</p>
+                <p>{kartuSorotan.catatanPanen}</p>
               </div>
             </div>
 
-            <a className="apoc-btn apoc-btn--orange apoc-btn--sm" href="#studio">
+            <a className="tombol tombol--oranye tombol--kecil" href="#studio">
               Uji Kelas Ini di Studio
             </a>
           </div>

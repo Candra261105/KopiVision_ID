@@ -1,15 +1,15 @@
-import type { ModelInfo } from "../types";
+import type { InfoModel } from "../tipe";
 
-type FieldNotesFooterProps = {
-  modelInfo: ModelInfo | null;
+type PropsCatatanKaki = {
+  infoModel: InfoModel | null;
 };
 
-export function FieldNotesFooter({ modelInfo }: FieldNotesFooterProps) {
+export function CatatanKaki({ infoModel }: PropsCatatanKaki) {
   return (
-    <footer className="site-footer" id="catatan">
+    <footer className="kaki-situs" id="catatan">
       <div
-        className="tear-divider"
-        style={{ background: "var(--charcoal-deep)" }}
+        className="pembatas-sobekan"
+        style={{ background: "var(--hitam-arang)" }}
         aria-hidden="true"
       >
         <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
@@ -20,36 +20,36 @@ export function FieldNotesFooter({ modelInfo }: FieldNotesFooterProps) {
         </svg>
       </div>
 
-      <div className="site-footer__inner">
-        <div className="site-footer__head">
-          <span className="apoc-lbl">05 / SPESIFIKASI &amp; BATASAN LAPANGAN</span>
+      <div className="kaki-situs__dalam">
+        <div className="kaki-situs__kepala">
+          <span className="label-bagian">05 / SPESIFIKASI &amp; BATASAN LAPANGAN</span>
           <h2>TRANSPARANSI MODEL SEBELUM DIBAWA KE KEBUN.</h2>
         </div>
 
-        <div className="spec-grid">
-          <div className="spec-card">
+        <div className="kisi-spesifikasi">
+          <div className="kartu-spesifikasi">
             <span>ARSITEKTUR</span>
             <strong>YOLOv8s (CherryPicker)</strong>
             <p>
-              Bobot {modelInfo?.name ?? "cherrypicker_coffee.pt"} ukuran 21,47 MB dengan resolusi input 640px.
+              Bobot {infoModel?.name ?? "cherrypicker_coffee.pt"} ukuran 21,47 MB dengan resolusi input 640px.
             </p>
           </div>
-          <div className="spec-card">
+          <div className="kartu-spesifikasi">
             <span>PERFORMA UJI</span>
             <strong>91,2% mAP@0.5</strong>
             <p>
               Dilatih pada 11.000+ citra berlabel dari 14 dataset buah kopi dengan 5 kelas kematangan.
             </p>
           </div>
-          <div className="spec-card">
+          <div className="kartu-spesifikasi">
             <span>CAKUPAN &amp; BATAS</span>
             <strong>Khusus Buah di Ranting</strong>
             <p>
-              {modelInfo?.limitation ??
+              {infoModel?.limitation ??
                 "Hanya mendeteksi 5 fase buah ceri kopi; tidak digunakan untuk menilai green bean, tingkat sangrai, atau penyakit daun."}
             </p>
           </div>
-          <div className="spec-card">
+          <div className="kartu-spesifikasi">
             <span>TIPS PENGAMBILAN FOTO</span>
             <strong>Cahaya Merata &amp; 30–60 cm</strong>
             <p>
@@ -58,8 +58,8 @@ export function FieldNotesFooter({ modelInfo }: FieldNotesFooterProps) {
           </div>
         </div>
 
-        <div className="site-footer__bottom">
-          <span>CHERRYPICKER · ROASTER LAB</span>
+        <div className="kaki-situs__bawah">
+          <span>KOPIVISION · ID</span>
           <span>FastAPI + Ultralytics YOLOv8s · Inferensi Lokal</span>
         </div>
       </div>

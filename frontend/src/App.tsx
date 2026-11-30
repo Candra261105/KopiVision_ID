@@ -1,30 +1,30 @@
 import { useEffect, useState } from "react";
-import { fetchModelInfo } from "./api";
-import { FieldNotesFooter } from "./components/FieldNotesFooter";
-import { HeroParallax } from "./components/HeroParallax";
-import { InspectionStudio } from "./components/InspectionStudio";
-import { MaturitySpectrum } from "./components/MaturitySpectrum";
-import { Navbar } from "./components/Navbar";
-import { ScrollManifesto } from "./components/ScrollManifesto";
-import { WorkflowStory } from "./components/WorkflowStory";
-import type { ModelInfo } from "./types";
+import { ambilInfoModel } from "./api";
+import { AlurKebun } from "./components/AlurKebun";
+import { BagianHero } from "./components/BagianHero";
+import { BagianPrinsip } from "./components/BagianPrinsip";
+import { CatatanKaki } from "./components/CatatanKaki";
+import { NavigasiAtas } from "./components/NavigasiAtas";
+import { SpektrumFase } from "./components/SpektrumFase";
+import { StudioDeteksi } from "./components/StudioDeteksi";
+import type { InfoModel } from "./tipe";
 
 export function App() {
-  const [modelInfo, setModelInfo] = useState<ModelInfo | null>(null);
-  const [backendError, setBackendError] = useState<string | null>(null);
+  const [infoModel, setInfoModel] = useState<InfoModel | null>(null);
+  const [galatBackend, setGalatBackend] = useState<string | null>(null);
   const [scrollY, setScrollY] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchModelInfo(controller.signal)
+    ambilInfoModel(controller.signal)
       .then((info) => {
-        setModelInfo(info);
-        setBackendError(null);
+        setInfoModel(info);
+        setGalatBackend(null);
       })
       .catch((error) => {
         if (error instanceof Error && error.name === "AbortError") return;
-        setBackendError(error instanceof Error ? error.message : "Backend tidak terjangkau.");
+        setGalatBackend(error instanceof Error ? error.message : "Backend tidak terjangkau.");
       });
     return () => controller.abort();
   }, []);
@@ -33,13 +33,13 @@ export function App() {
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     setReducedMotion(Boolean(media?.matches));
 
-    const handleMotionChange = (event: MediaQueryListEvent) => {
+    const saatGerakBerubah = (event: MediaQueryListEvent) => {
       setReducedMotion(event.matches);
     };
-    media?.addEventListener?.("change", handleMotionChange);
+    media?.addEventListener?.("change", saatGerakBerubah);
 
     let rafId = 0;
-    const onScroll = () => {
+    const saatScroll = () => {
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
         setScrollY(window.scrollY || 0);
@@ -47,29 +47,29 @@ export function App() {
       });
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", saatScroll, { passive: true });
     return () => {
-      media?.removeEventListener?.("change", handleMotionChange);
-      window.removeEventListener("scroll", onScroll);
+      media?.removeEventListener?.("change", saatGerakBerubah);
+      window.removeEventListener("scroll", saatScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
   return (
-    <div className="roaster-app">
-      <Navbar modelInfo={modelInfo} backendError={backendError} />
+    <div className="wadah-aplikasi">
+      <NavigasiAtas infoModel={infoModel} galatBackend={galatBackend} />
       <main>
-        <HeroParallax
+        <BagianHero
           scrollY={scrollY}
           reducedMotion={reducedMotion}
-          modelName={modelInfo?.name}
+          namaModel={infoModel?.name}
         />
-        <ScrollManifesto reducedMotion={reducedMotion} />
-        <MaturitySpectrum reducedMotion={reducedMotion} />
-        <WorkflowStory />
-        <InspectionStudio />
+        <BagianPrinsip reducedMotion={reducedMotion} />
+        <SpektrumFase reducedMotion={reducedMotion} />
+        <AlurKebun />
+        <StudioDeteksi />
       </main>
-      <FieldNotesFooter modelInfo={modelInfo} />
+      <CatatanKaki infoModel={infoModel} />
     </div>
   );
 }

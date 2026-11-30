@@ -1,70 +1,70 @@
-type StoryStep = {
-  step: string;
-  title: string;
-  description: string;
-  imageUrl: string;
-  imageAlt: string;
+type LangkahAlur = {
+  langkah: string;
+  judul: string;
+  deskripsi: string;
+  urlGambar: string;
+  altGambar: string;
 };
 
-const STORY_STEPS: readonly StoryStep[] = [
+const LANGKAH_ALUR: readonly LangkahAlur[] = [
   {
-    step: "01 / PEMOTRETAN",
-    title: "Bidik Dompolan Jelas",
-    description:
+    langkah: "01 / PEMOTRETAN",
+    judul: "Bidik Dompolan Jelas",
+    deskripsi:
       "Ambil foto cabang kopi dari jarak 20–40 cm dengan cahaya merata agar warna kulit ceri terbaca tanpa bayangan pekat.",
-    imageUrl: "/media/story/step-1.jpg",
-    imageAlt: "Petani kopi memeriksa dompolan ceri di kebun",
+    urlGambar: "/media/story/step-1.jpg",
+    altGambar: "Petani kopi memeriksa dompolan ceri di kebun",
   },
   {
-    step: "02 / DETEKSI YOLOV8S",
-    title: "Pindai Lima Fase Ceri",
-    description:
+    langkah: "02 / DETEKSI YOLOV8S",
+    judul: "Pindai Lima Fase Ceri",
+    deskripsi:
       "Model CherryPicker YOLOv8s menandai ceri mentah, mengkal, matang, lewat matang, dan berpenyakit pada resolusi 640px.",
-    imageUrl: "/media/story/step-2.jpg",
-    imageAlt: "Buah ceri kopi di cabang pohon siap dianalisis",
+    urlGambar: "/media/story/step-2.jpg",
+    altGambar: "Buah ceri kopi di cabang pohon siap dianalisis",
   },
   {
-    step: "03 / ACTION VIEW",
-    title: "Sortir Cepat di Ranting",
-    description:
-      "Aktifkan Action View untuk menyembunyikan buah mentah sehingga hanya target petik dan buah cacat yang disorot.",
-    imageUrl: "/media/story/step-3.jpg",
-    imageAlt: "Keranjang hasil panen ceri kopi pilihan yang sudah disortir",
+    langkah: "03 / MODE PANEN",
+    judul: "Sortir Cepat di Ranting",
+    deskripsi:
+      "Aktifkan Mode Panen untuk menyembunyikan buah mentah sehingga hanya target petik dan buah cacat yang disorot.",
+    urlGambar: "/media/story/step-3.jpg",
+    altGambar: "Keranjang hasil panen ceri kopi pilihan yang sudah disortir",
   },
   {
-    step: "04 / BATAS JUJUR",
-    title: "Khusus Buah di Ranting",
-    description:
+    langkah: "04 / BATAS JUJUR",
+    judul: "Khusus Buah di Ranting",
+    deskripsi:
       "Dilatih pada 11.000+ citra cabang kopi; bukan untuk menilai biji hijau kering, gabah, atau hasil sangrai di drum.",
-    imageUrl: "/media/story/step-4.jpg",
-    imageAlt: "Mesin roaster biji kopi di ruang sangrai",
+    urlGambar: "/media/story/step-4.jpg",
+    altGambar: "Mesin roaster biji kopi di ruang sangrai",
   },
 ];
 
-export function WorkflowStory() {
+export function AlurKebun() {
   return (
-    <section className="workflow-story" id="alur">
-      <div className="workflow-story__inner">
-        <div className="workflow-story__head">
+    <section className="alur-kebun" id="alur">
+      <div className="alur-kebun__dalam">
+        <div className="alur-kebun__kepala">
           <div>
-            <span className="apoc-lbl">03 / ALUR KERJA LAPANGAN</span>
+            <span className="label-bagian">03 / ALUR KERJA LAPANGAN</span>
             <h2>DARI RANTING KEBUN KE KEPUTUSAN PETIK.</h2>
           </div>
-          <a className="apoc-btn apoc-btn--cream apoc-btn--sm" href="#studio">
+          <a className="tombol tombol--krem tombol--kecil" href="#studio">
             Buka Studio Inspeksi
           </a>
         </div>
 
-        <div className="workflow-story__grid">
-          {STORY_STEPS.map((item) => (
-            <article key={item.step} className="tl-card">
-              <div className="tl-card__img">
-                <img src={item.imageUrl} alt={item.imageAlt} loading="lazy" />
+        <div className="alur-kebun__kisi">
+          {LANGKAH_ALUR.map((item) => (
+            <article key={item.langkah} className="kartu-alur">
+              <div className="kartu-alur__gambar">
+                <img src={item.urlGambar} alt={item.altGambar} loading="lazy" />
               </div>
-              <div className="tl-card__body">
-                <span className="tl-card__step">{item.step}</span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
+              <div className="kartu-alur__isi">
+                <span className="kartu-alur__langkah">{item.langkah}</span>
+                <h3>{item.judul}</h3>
+                <p>{item.deskripsi}</p>
               </div>
             </article>
           ))}
