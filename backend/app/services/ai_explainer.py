@@ -32,9 +32,12 @@ class AIExplainer:
         transport: Callable[[str, dict[str, str], bytes], bytes] | None = None,
     ) -> None:
         env_provider = os.getenv("KOPIVISION_AI_PROVIDER")
-        if env_provider is None:
-            env_provider = os.getenv("FRUITVISION_AI_PROVIDER", "openrouter")
-        self.provider = (provider or env_provider).lower()
+        if not env_provider or not env_provider.strip():
+            env_provider = os.getenv("FRUITVISION_AI_PROVIDER")
+        if not env_provider or not env_provider.strip():
+            env_provider = "openrouter"
+        chosen_provider = provider if provider and provider.strip() else env_provider
+        self.provider = chosen_provider.strip().lower()
         self.api_key = api_key if api_key is not None else self._key_from_environment()
         self.model = model or self._model_from_environment()
         self.transport = transport or self._default_transport

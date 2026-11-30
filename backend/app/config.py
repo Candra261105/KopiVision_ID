@@ -22,10 +22,12 @@ class Settings:
 
 def _env(primary: str, legacy: str, default: str) -> str:
     value = os.getenv(primary)
-    if value is not None:
-        return value
+    if value is not None and value.strip():
+        return value.strip()
     legacy_value = os.getenv(legacy)
-    return legacy_value if legacy_value is not None else default
+    if legacy_value is not None and legacy_value.strip():
+        return legacy_value.strip()
+    return default
 
 
 def load_settings() -> Settings:

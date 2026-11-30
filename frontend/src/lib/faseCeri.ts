@@ -155,7 +155,7 @@ export function ambilInfoFase(className: string): InfoFase {
     warna: "#E06D2D",
     urlGambar: "/media/phases/action-view.jpg",
     altGambar: "Foto ranting ceri kopi campuran untuk tinjauan manual",
-    deskripsi: "Kelas terdeteksi di luar daftar lima fase utama CherryPicker.",
+    deskripsi: "Kelas terdeteksi di luar daftar lima fase utama ceri kopi.",
     catatanPanen: "Periksa secara manual sebelum diproses.",
   };
 }

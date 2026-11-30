@@ -20,6 +20,7 @@ def test_load_runtime_with_cherrypicker_model() -> None:
 
 
 def test_load_settings_prefers_cherrypicker_by_default(monkeypatch) -> None:
+    monkeypatch.delenv("KOPIVISION_MODEL_PATH", raising=False)
     monkeypatch.delenv("FRUITVISION_MODEL_PATH", raising=False)
     settings = load_settings()
     assert settings.model_path.name == "cherrypicker_coffee.pt"
