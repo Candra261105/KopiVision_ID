@@ -13,6 +13,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+ROOT = Path(__file__).resolve().parents[1]
 CLASS_NAMES = ("tomato", "pumpkin", "lemon")
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 
@@ -192,7 +193,7 @@ def main() -> int:
 
     # 1. Bangladesh YOLO Dataset
     # Mapping in bangladesh: 14: lemon -> 2, 16: pumpkin -> 1, 20: tomato -> 0
-    bg_dir = Path(r"C:\Users\dragon\Downloads\FruitVision_ID\data\processed\bangladesh")
+    bg_dir = ROOT / "data" / "processed" / "bangladesh"
     if bg_dir.exists():
         print(f"[*] Harvesting from Bangladesh dataset: {bg_dir}")
         bg_records = harvest_from_yolo(
@@ -209,7 +210,7 @@ def main() -> int:
         all_records.extend(bg_records)
 
     # 2. Existing Tomato Crops (ParsaVictor / CC-BY 4.0)
-    tomato_crop_dir = Path(r"C:\Users\dragon\Downloads\FruitVision_ID\data\advanced\source\crops\cls_tomato")
+    tomato_crop_dir = ROOT / "data" / "advanced" / "source" / "crops" / "cls_tomato"
     if tomato_crop_dir.exists():
         print(f"[*] Ingesting pre-cropped tomatoes from: {tomato_crop_dir}")
         t_records = ingest_existing_crops(
@@ -224,7 +225,7 @@ def main() -> int:
         all_records.extend(t_records)
 
     # 3. Massive Tomato Ripeness Crops Archive
-    ripeness_zip = Path(r"C:\Users\dragon\Downloads\FruitVision_ID\data\advanced\source\tomato_ripeness_crops.zip")
+    ripeness_zip = ROOT / "data" / "advanced" / "source" / "tomato_ripeness_crops.zip"
     if ripeness_zip.is_file():
         from research.ai_refine_crops import extract_tomato_ripeness_crops
         print(f"[*] Ingesting tomato crops from archive: {ripeness_zip}")

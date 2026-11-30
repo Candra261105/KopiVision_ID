@@ -1,6 +1,6 @@
-# FruitVision ID
+# KopiVision ID
 
-Aplikasi web lokal untuk membaca kematangan ceri kopi di ranting dari foto atau kamera. Backend memakai model **CherryPicker** (YOLOv8s, 5 kelas), frontend React dengan tampilan editorial bergaya Apocalypse Coffee.
+Aplikasi web lokal untuk membaca kematangan ceri kopi di ranting dari foto atau kamera. Backend memakai model **CherryPicker** (YOLOv8s, 5 kelas), frontend React dengan tampilan editorial bertema kebun kopi.
 
 Model aktif: `models/cherrypicker_coffee.pt` (21,5 MB), sumber [Didi1316/CherryPicker](https://github.com/Didi1316/CherryPicker), dilatih pada 11.000+ gambar dari 14 dataset. mAP@0.5 keseluruhan `91,2%` **pada data validasi sumber**, bukan hasil uji ulang di kebun lokal.
 
@@ -54,10 +54,10 @@ Dua jendela Command Prompt akan terbuka. Biarkan keduanya tetap jalan selama web
 
 ## Memakai web
 
-- **Hero, manifesto, dan spektrum fase:** Scroll untuk menyalakan teks manifesto dan menggeser 5 kartu fase. Di layar mobile, kartu bisa digeser manual tanpa efek sticky.
+- **Hero, prinsip, dan spektrum fase:** Scroll untuk menyalakan teks prinsip dan menggeser 5 kartu fase. Di layar mobile, kartu bisa digeser manual tanpa efek sticky.
 - **Coba Foto Contoh:** Di `#studio`, pilih salah satu dari lima foto ceri kopi lokal. Tidak perlu mencari file sendiri.
-- **Unggah / kamera:** Pakai foto dari disk atau kamera browser. Klik bounding box untuk menyorot hasilnya.
-- **Semua Kelas vs Action View (Panen):** Action View menyembunyikan `unripe` dan `semi_ripe`, menyisakan yang perlu dipetik atau dibuang.
+- **Unggah / kamera:** Pakai foto dari disk atau kamera browser. Klik kotak deteksi untuk menyorot hasilnya.
+- **Semua Kelas (5) vs Mode Panen:** Mode Panen menyembunyikan `unripe` dan `semi_ripe`, menyisakan yang perlu dipetik atau dibuang.
 
 Bobot `.pt` sengaja tidak masuk Git (lihat `.gitignore`). Skrip `research/download_cherrypicker_model.py` mengambil `models/best.pt` dari repo sumber dan menyimpannya sebagai `models/cherrypicker_coffee.pt`. Deskriptor gate ada di `models/cherrypicker_coffee.gate.json` dengan status `eligible` dan `imgsz` 640.
 
@@ -73,25 +73,25 @@ Respons berisi `detections` dengan `class_name`, `fruit` (label Indonesia), `con
 
 ## Konfigurasi
 
-Backend membaca environment variable berikut. Nilai di sini adalah default yang dipakai saat ini.
+Backend membaca environment variable berikut (otomatis fallback ke `FRUITVISION_*` jika variabel `KOPIVISION_*` kosong). Nilai di sini adalah default yang dipakai saat ini.
 
 | Variable | Default | Fungsi |
 |---|---|---|
-| `FRUITVISION_MODEL_PATH` | kosong | Paksa model lain. Kosongkan agar CherryPicker yang dipilih. |
-| `FRUITVISION_CONFIDENCE` | `0.45` | Ambang skor minimum deteksi |
-| `FRUITVISION_MAX_UPLOAD_BYTES` | `10485760` | Batas ukuran upload (10 MB) |
-| `FRUITVISION_MAX_IMAGE_PIXELS` | `16777216` | Batas total piksel gambar |
-| `FRUITVISION_CORS_ORIGINS` | `http://127.0.0.1:5173,http://localhost:5173` | Asal yang boleh memanggil API |
-| `FRUITVISION_AI_ENABLED` | `false` | Aktifkan penjelas AI opsional |
+| `KOPIVISION_MODEL_PATH` | kosong | Paksa model lain (fallback `FRUITVISION_MODEL_PATH`). Kosongkan agar CherryPicker yang dipilih. |
+| `KOPIVISION_CONFIDENCE` | `0.45` | Ambang skor minimum deteksi |
+| `KOPIVISION_MAX_UPLOAD_BYTES` | `10485760` | Batas ukuran upload (10 MB) |
+| `KOPIVISION_MAX_IMAGE_PIXELS` | `16777216` | Batas total piksel gambar |
+| `KOPIVISION_CORS_ORIGINS` | `http://127.0.0.1:5173,http://localhost:5173` | Asal yang boleh memanggil API |
+| `KOPIVISION_AI_ENABLED` | `false` | Aktifkan penjelas AI opsional |
 
-Urutan pemilihan model saat `FRUITVISION_MODEL_PATH` kosong: `cherrypicker_coffee.pt`, lalu `fruit_veg_yolo11m.pt`, lalu `yolov8s-world.pt` sebagai fallback demo. Model custom tanpa gate `eligible` ditolak kecuali `FRUITVISION_ALLOW_UNAPPROVED_CUSTOM=true`.
+Urutan pemilihan model saat `KOPIVISION_MODEL_PATH` kosong: `cherrypicker_coffee.pt`, lalu `fruit_veg_yolo11m.pt`, lalu `yolov8s-world.pt` sebagai fallback demo. Model custom tanpa gate `eligible` ditolak kecuali `KOPIVISION_ALLOW_UNAPPROVED_CUSTOM=true`.
 
 Contoh memakai model lain untuk perbandingan:
 
 ```powershell
-$env:FRUITVISION_MODEL_PATH = 'models\fruit_veg_yolo11m.pt'
+$env:KOPIVISION_MODEL_PATH = 'models\fruit_veg_yolo11m.pt'
 run_backend.cmd
-Remove-Item Env:FRUITVISION_MODEL_PATH
+Remove-Item Env:KOPIVISION_MODEL_PATH
 ```
 
 ## Masalah umum
@@ -100,27 +100,25 @@ Remove-Item Env:FRUITVISION_MODEL_PATH
 |---|---|---|
 | `npm.ps1 cannot be loaded` di PowerShell | Kebijakan eksekusi script PowerShell | Pakai `cmd /c npm ...` seperti contoh di atas |
 | `model_available: false` pada `/api/model-info` | Bobot belum ada di folder `models/` | Jalankan `.venv\Scripts\python.exe research\download_cherrypicker_model.py` |
-| Nama model bukan `cherrypicker_coffee.pt` | Environment variable masih mengarah ke model lama | `Remove-Item Env:FRUITVISION_MODEL_PATH`, lalu restart backend |
+| Nama model bukan `cherrypicker_coffee.pt` | Environment variable masih mengarah ke model lama | `Remove-Item Env:KOPIVISION_MODEL_PATH` (dan `FRUITVISION_MODEL_PATH` jika ada), lalu restart backend |
 | Web menampilkan "Backend tidak terjangkau" | Backend belum jalan atau port 8000 dipakai proses lain | Jalankan `run_all.cmd`, lalu cek `http://127.0.0.1:8000/health` |
 
 ## Pengujian
 
-Perintah yang sudah dijalankan di mesin pengembangan:
+Perintah yang dapat dijalankan di mesin pengembangan:
 
 ```powershell
-$env:PYTHONPATH="."; uv run pytest backend/tests/ -q
+$env:PYTHONPATH="."; .venv\Scripts\python.exe -m pytest backend/tests/ -q
 cmd /c npm --prefix frontend test
 cmd /c npm --prefix frontend run build
 ```
-
-Hasil terakhir: 154 tes backend lulus, 17 tes frontend lulus, typecheck dan build Vite lulus.
 
 ## Struktur folder
 
 ```text
 backend/                       API FastAPI, registry model, dan service prediksi
-frontend/src/components/       Navbar, Hero, Manifesto, Spektrum, Studio, Footer
-frontend/src/lib/              cherryPhases.ts, scrollMotion.ts, boxes.ts
+frontend/src/components/       NavigasiAtas, BagianHero, BagianPrinsip, SpektrumFase, AlurKebun, StudioDeteksi, KanvasDeteksi, CatatanKaki
+frontend/src/lib/              faseCeri.ts, gerakScroll.ts, kotakDeteksi.ts
 frontend/public/media/         Foto kopi lokal, cutout transparan, ATTRIBUTION.md
 models/                        Bobot lokal (diabaikan Git) dan file gate JSON
 research/download_cherrypicker_model.py   Pengunduh bobot CherryPicker

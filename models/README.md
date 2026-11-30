@@ -1,4 +1,4 @@
-# Model kondisi FruitVision ID
+# Model kondisi KopiVision ID
 
 Folder ini menyimpan bobot detector dan model kondisi lanjutan. Backend hanya memakai
 model kondisi jika ada pasangan:
@@ -20,7 +20,7 @@ memenuhi ambang gate.
 | `maturity.pt` + `maturity.gate.json` | kematangan | `unripe`, `half_ripe`, `ripe` | tomat |
 | `rot.pt` + `rot.gate.json` | busuk | `not_rotten`, `rotten` | tomat |
 
-`cherrypicker_coffee.pt` tidak ikut Git karena `.gitignore` mengecualikan `*.pt`. Unduh dengan `.venv\Scripts\python.exe research\download_cherrypicker_model.py`. Backend memilih model ini otomatis bila `FRUITVISION_MODEL_PATH` kosong.
+`cherrypicker_coffee.pt` tidak ikut Git karena `.gitignore` mengecualikan `*.pt`. Unduh dengan `.venv\Scripts\python.exe research\download_cherrypicker_model.py`. Backend memilih model ini otomatis bila `KOPIVISION_MODEL_PATH` (dan fallback `FRUITVISION_MODEL_PATH`) kosong.
 
 `disease` dan `grade` sengaja belum punya bobot karena belum ada dataset berlabel
 yang layak.

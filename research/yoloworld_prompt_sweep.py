@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ultralytics import YOLO
 
-ROOT = Path(r"C:\Users\dragon\Downloads\FruitVision_ID")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed" / "combined-top3-final" / "data.yaml"
 
 PROMPT_SETS = {

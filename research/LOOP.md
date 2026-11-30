@@ -1,4 +1,4 @@
-# Loop otomatis FruitVision
+# Loop otomatis KopiVision
 
 `research/fruitvision_loop.py` menjalankan siklus latih → evaluasi → gate → ulangi
 untuk semua target, tanpa menunggu interaksi manusia. Setiap langkah dicatat di

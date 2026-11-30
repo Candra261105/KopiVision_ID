@@ -1,6 +1,6 @@
 # Panduan Menjalankan Training Expanded (YOLO11m Rekomendasi @ 800px) di Google Colab T4
 
-Panduan ini berisi langkah-langkah untuk melatih model deteksi buah **FruitVision ID (Tomato, Pumpkin, Lemon)** menggunakan paket dataset yang telah diperkaya (`tomato-pumpkin-lemon-expanded.zip`) dengan arsitektur optimal YOLO11m untuk mencapai akurasi tertinggi di GPU Tesla T4 Google Colab.
+Panduan ini berisi langkah-langkah untuk melatih model deteksi buah **KopiVision ID (Tomato, Pumpkin, Lemon)** menggunakan paket dataset yang telah diperkaya (`tomato-pumpkin-lemon-expanded.zip`) dengan arsitektur optimal YOLO11m untuk mencapai akurasi tertinggi di GPU Tesla T4 Google Colab.
 
 ---
 
@@ -18,7 +18,7 @@ Panduan ini berisi langkah-langkah untuk melatih model deteksi buah **FruitVisio
   * Peningkatan kuantitas objek: **Lemon 6.781**, **Tomato 9.995**, **Pumpkin 3.650**.
 - **Multi-Tier Safe Download**:
   * Menangani otomatis keterbatasan subshell Colab tanpa error `AttributeError: NoneType kernel`.
-  * Secara otomatis membuat bundel zip siap ambil: `/content/fruitvision_yolo11m_best_artifacts.zip`.
+  * Secara otomatis membuat bundel zip siap ambil: `/content/kopivision_yolo11m_best_artifacts.zip`.
 - **Benchmark Terkunci (100% Jujur)**: Data pengujian `val` (300 gambar) dan `test` (300 gambar) tetap menggunakan data asli yang sama persis tanpa bocor satu objek pun.
 
 ---
@@ -36,7 +36,7 @@ Panduan ini berisi langkah-langkah untuk melatih model deteksi buah **FruitVisio
 ### Langkah 2: Unggah Dataset ke Colab
 1. Di panel kiri Google Colab, klik ikon **Folder** (File).
 2. Seret (*drag-and-drop*) file dari laptop Anda:
-   `C:\Users\dragon\Downloads\FruitVision_ID\data\tomato-pumpkin-lemon-expanded.zip`
+   `C:\Users\dragon\Downloads\KopiVision_ID\data\tomato-pumpkin-lemon-expanded.zip`
    ke panel folder Colab (`/content/`).
 3. Tunggu hingga proses unggah selesai (lingkaran proses di bawah nama file selesai berputar).
 
@@ -63,14 +63,14 @@ Buat satu sel kode di Colab, tempelkan seluruh kode di bawah ini, lalu jalankan 
 Setelah pelatihan mencapai performa puncak (dihentikan otomatis oleh early stopping `patience=50`):
 1. Skrip mencoba mengunduh bundel otomatis ke browser.
 2. Jika browser Anda memblokir unduhan pop-up, seluruh artefak terbaik telah dikemas rapi di:
-   `/content/fruitvision_yolo11m_best_artifacts.zip`
-   *(Cukup buka panel folder di sebelah kiri Colab, klik kanan file `fruitvision_yolo11m_best_artifacts.zip` lalu klik **Download**)*.
+   `/content/kopivision_yolo11m_best_artifacts.zip`
+   *(Cukup buka panel folder di sebelah kiri Colab, klik kanan file `kopivision_yolo11m_best_artifacts.zip` lalu klik **Download**)*.
 3. Di dalam file zip tersebut terdapat:
    - `best.pt` (Bobot model terbaik untuk deteksi).
    - `results.png` (Kurva kenaikan mAP dan penurunan loss).
    - `confusion_matrix.png` (Tingkat akurasi deteksi per kelas buah).
 4. Ekstrak `best.pt` dan letakkan di:
-   `C:\Users\dragon\Downloads\FruitVision_ID\models\best.pt`
+   `C:\Users\dragon\Downloads\KopiVision_ID\models\best.pt`
 workspace_dir = Path("/content/tomato-pumpkin-lemon-expanded")
 if not workspace_dir.exists():
     print("[*] Mengekstrak dataset expanded...")
@@ -158,8 +158,8 @@ except Exception as err:
 
 ---
 
-## 3. Memasang Model Baru ke Aplikasi FruitVision Lokal
+## 3. Memasang Model Baru ke Aplikasi KopiVision Lokal
 Setelah file `best.pt` terunduh ke folder `Downloads` di laptop:
 1. Pindahkan dan ganti nama file tersebut menjadi:
-   `FruitVision_ID\.worktrees\tomato-pumpkin-lemon\models\tomato-pumpkin-lemon.pt`
-2. Backend aplikasi FruitVision yang sedang berjalan akan otomatis memuat model baru berakurasi tinggi ini.
+   `C:\Users\dragon\Downloads\KopiVision_ID\models\tomato-pumpkin-lemon.pt`
+2. Backend aplikasi KopiVision yang sedang berjalan akan otomatis memuat model baru berakurasi tinggi ini.

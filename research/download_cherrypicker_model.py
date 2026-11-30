@@ -26,7 +26,7 @@ def ensure_cherrypicker_model(destination: Path | None = None) -> Path:
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_suffix(".pt.part")
     print(f"[*] Mengunduh bobot CherryPicker dari GitHub ({MODEL_REPO})...")
-    req = urllib.request.Request(MODEL_URL, headers={"User-Agent": "FruitVisionID/1.0"})
+    req = urllib.request.Request(MODEL_URL, headers={"User-Agent": "KopiVisionID/1.0"})
     try:
         with urllib.request.urlopen(req) as resp, temporary.open("wb") as output:
             while chunk := resp.read(1024 * 512):
@@ -43,7 +43,7 @@ def ensure_cherrypicker_model(destination: Path | None = None) -> Path:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Unduh bobot CherryPicker untuk FruitVision ID")
+    parser = argparse.ArgumentParser(description="Unduh bobot CherryPicker untuk KopiVision ID")
     parser.add_argument(
         "--output",
         type=Path,

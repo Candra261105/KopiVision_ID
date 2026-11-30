@@ -1,10 +1,10 @@
-# Dataset FruitVision ID
+# Dataset KopiVision ID
 
-Folder ini menjelaskan dataset yang dipakai detector YOLO26n. Gambar dan label dataset tidak disimpan di GitHub karena ukurannya besar.
+Folder ini menjelaskan dataset yang dipakai detector pada riset dan eksperimen. Gambar dan label dataset tidak disimpan di GitHub karena ukurannya besar.
 
 ## Status Rilis & Dataset Siap Pakai
 
-Aplikasi FruitVision ID versi rilis ini telah selesai dan menggunakan model produksi pre-trained **YOLO11m** (35 kelas buah dan sayur, bobot 38,7 MB). Bobot model dapat diunduh otomatis via:
+Aplikasi KopiVision ID versi rilis web memakai model CherryPicker YOLOv8s (5 kelas ceri kopi). Untuk eksperimen buah/sayur versi sebelumnya (YOLO11m 35 kelas), bobot model dapat diunduh via:
 
 ```powershell
 py research\download_production_model.py
@@ -149,9 +149,9 @@ Pembagian sumber ini:
 Untuk menjalankan aplikasi web, tidak perlu menyalin folder data karena model produksi sudah mandiri.
 
 Jika Anda ingin melanjutkan eksperimen detector berbasis folder lokal:
-- Dataset experiment: `FruitVision_ID/data/processed/combined-top3-cc0-experiment`
-- Dataset targeted: `FruitVision_ID/data/processed/combined-top3-cc0-targeted`
-- Dataset tomato-pumpkin-lemon: `FruitVision_ID/data/processed/tomato-pumpkin-lemon`
+- Dataset experiment: `KopiVision_ID/data/processed/combined-top3-cc0-experiment`
+- Dataset targeted: `KopiVision_ID/data/processed/combined-top3-cc0-targeted`
+- Dataset tomato-pumpkin-lemon: `KopiVision_ID/data/processed/tomato-pumpkin-lemon`
 
 `data.yaml` sudah memakai path relatif:
 
