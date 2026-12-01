@@ -60,7 +60,7 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
     judul: "Kering / Cacat (Dry)",
     deskripsi:
       "Buah kopi berwarna cokelat tua hingga hitam kusam dengan permukaan berkerut menandakan biji telah mengering di pohon atau cacat pascapanen sehingga perlu dipisahkan saat sortasi.",
-    gambar: "/media/contoh_pct/contoh_4.jpg",
+    gambar: "/media/samples/sample-overripe.jpg",
     posisiTeks: "kanan",
   },
 ];
