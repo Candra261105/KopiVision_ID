@@ -1,84 +1,79 @@
-export type Kotak = { x1: number; y1: number; x2: number; y2: number };
+export type KodeKelasKematangan = "unripe" | "semi_ripe" | "ripe" | "overripe" | "dry";
 
-export type PenilaianKondisi = {
-  task: "maturity" | "rot" | "disease" | "grade";
-  status: "available" | "review";
-  label: string | null;
-  label_display: string | null;
-  confidence: number | null;
-  detail: string;
-};
+export type RuangWarna = "RGB" | "HSV" | "CIELAB";
 
-export type IndikatorWarna = {
-  hue_segments: Record<string, number>;
-  saturation: number;
-  value: number;
-  status: "available" | "review";
-  detail: string;
-};
+export type JenisTampilanCitra = "citra_perbaikan" | "citra_asli" | "citra_grayscale";
 
-export type HasilDeteksi = {
-  id: number;
-  class_name: string;
-  fruit: string;
-  confidence: number;
-  box: Kotak;
-  stage: string | null;
-  stage_available: boolean;
-  review_status: "accepted" | "review";
-  warnings: string[];
-  conditions: Record<string, PenilaianKondisi>;
-  crop_image: string | null;
-  color_indicator: IndikatorWarna | null;
-};
+export type MetodeDenoise = "median" | "gaussian" | "none";
 
-export type LaporanKualitas = {
+export interface DiagnosisCitra {
+  kecerahan: number;
+  kontras: number;
+  ketajaman: number;
+  status: string;
+}
+
+export interface HasilRuangWarna {
+  persentase: Record<KodeKelasKematangan, number>;
+  kategori_akhir: string;
+  kelas_kode: KodeKelasKematangan;
+}
+
+export interface TigaRuangWarna {
+  RGB: HasilRuangWarna;
+  HSV: HasilRuangWarna;
+  CIELAB: HasilRuangWarna;
+}
+
+export interface UkuranCitra {
   width: number;
   height: number;
-  brightness: number;
-  contrast: number;
-  noise: number;
-  glare_ratio: number;
-  blur_score: number;
-  warnings: string[];
-};
+}
 
-export type StatusKemampuan = {
-  status: "available" | "unavailable" | "review_required" | "rejected" | "blocked";
-  detail: string;
-};
+export interface ObjekKopi {
+  id: number;
+  objek: string;
+  confidence_pct: number;
+  hasil_deteksi: TigaRuangWarna;
+  keterangan_objek: string[];
+  verifikasi_pengguna: string;
+  ukuran_citra: UkuranCitra;
+  poligon: [number, number][];
+}
 
-export type PenjelasanAI = {
-  status: "available" | "unavailable" | "error";
-  detail: string;
-  summary: string;
-  recommendations: string[];
-  uncertainties: string[];
-  disclaimer: string;
-};
+export interface ResponsDeteksi {
+  diagnosis: DiagnosisCitra;
+  citra_asli: string;
+  citra_grayscale: string;
+  citra_perbaikan: string;
+  daftar_objek: ObjekKopi[];
+}
 
-export type ResponsPrediksi = {
-  model_available: boolean;
-  mode: "custom" | "demo" | "test" | "unavailable";
-  detections: HasilDeteksi[];
-  message: string;
-  limitation: string;
-  original_image: string | null;
-  enhanced_image: string | null;
-  enhancement_status: "enhanced" | "unchanged";
-  enhancement_steps: string[];
-  quality: LaporanKualitas | null;
-  capabilities: Record<string, StatusKemampuan>;
-  recommendations: string[];
-  ai: PenjelasanAI | null;
-  inspection_id: string | null;
-};
+export interface InfoModel {
+  nama_model: string;
+  ukuran_citra: number;
+  ambang_confidence: number;
+  daftar_kelas: KodeKelasKematangan[];
+  label_kelas: Record<KodeKelasKematangan, string>;
+}
 
-export type InfoModel = {
-  name: string;
-  mode: string;
-  model_available: boolean;
-  classes: string[];
-  stage_classes: string[];
-  limitation: string;
-};
+export interface ItemInfoModal {
+  kunci: string;
+  judul: string;
+  subjudul: string;
+  paragraf: string[];
+  poin: string[];
+}
+
+export interface DataFaseKopi {
+  kode: KodeKelasKematangan;
+  judul: string;
+  deskripsi: string;
+  gambar: string;
+  posisiTeks: "kanan" | "kiri";
+}
+
+export interface DataAnggota {
+  nama: string;
+  npm: string;
+}

@@ -1,45 +1,80 @@
-import type { InfoModel, PenjelasanAI, ResponsPrediksi } from "./tipe";
+import type {
+  KodeKelasKematangan,
+  MetodeDenoise,
+  ResponsDeteksi,
+} from "./tipe";
 
-const URL_API = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+const URL_API = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
-async function bacaGalat(response: Response): Promise<never> {
+export const WARNA_KELAS: Record<KodeKelasKematangan, string> = {
+  unripe: "rgb(46, 204, 113)",
+  semi_ripe: "rgb(241, 196, 15)",
+  ripe: "rgb(231, 76, 60)",
+  overripe: "rgb(142, 68, 173)",
+  dry: "rgb(90, 90, 90)",
+};
+
+export const LABEL_SINGKAT_KELAS: Record<KodeKelasKematangan, string> = {
+  unripe: "Mentah",
+  semi_ripe: "Setengah Matang",
+  ripe: "Matang",
+  overripe: "Lewat Matang",
+  dry: "Kering / Cacat",
+};
+
+export function ambilLabelSingkat(kode: KodeKelasKematangan): string {
+  return LABEL_SINGKAT_KELAS[kode];
+}
+
+async function bacaGalat(respons: Response): Promise<never> {
   try {
-    const body = (await response.json()) as { detail?: string };
-    throw new Error(body.detail ?? `Permintaan gagal (${response.status}).`);
-  } catch (error) {
-    if (error instanceof Error) throw error;
-    throw new Error(`Permintaan gagal (${response.status}).`);
+    const isi = (await respons.json()) as { detail?: string };
+    throw new Error(isi.detail || `Permintaan gagal (${respons.status}).`);
+  } catch (err) {
+    if (err instanceof Error && err.message) {
+      throw err;
+    }
+    throw new Error(`Permintaan gagal (${respons.status}).`);
   }
 }
 
-export async function ambilInfoModel(signal?: AbortSignal): Promise<InfoModel> {
-  const response = await fetch(`${URL_API}/api/model-info`, { signal });
-  if (!response.ok) await bacaGalat(response);
-  return (await response.json()) as InfoModel;
-}
-
-export async function deteksiGambar(file: Blob, signal?: AbortSignal): Promise<ResponsPrediksi> {
-  const form = new FormData();
-  form.append("file", file, "snapshot.jpg");
-  const response = await fetch(`${URL_API}/api/predict/image`, {
-    method: "POST",
-    body: form,
-    signal,
-  });
-  if (!response.ok) await bacaGalat(response);
-  return (await response.json()) as ResponsPrediksi;
-}
-
-export async function mintaPenjelasanAI(
-  prediksi: ResponsPrediksi,
+export async function deteksiGambar(
+  berkas: Blob,
+  metodeDenoise: MetodeDenoise = "median",
+  namaBerkas = "buah-kopi.jpg",
   signal?: AbortSignal,
-): Promise<PenjelasanAI> {
-  const response = await fetch(`${URL_API}/api/explain`, {
+): Promise<ResponsDeteksi> {
+  const formulir = new FormData();
+  const nama = berkas instanceof File && berkas.name ? berkas.name : namaBerkas;
+  formulir.append("gambar", berkas, nama);
+  formulir.append("metode_denoise", metodeDenoise);
+
+  const respons = await fetch(`${URL_API}/api/deteksi-gambar`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ inspection_id: prediksi.inspection_id }),
+    body: formulir,
     signal,
   });
-  if (!response.ok) await bacaGalat(response);
-  return (await response.json()) as PenjelasanAI;
+
+  if (!respons.ok) {
+    await bacaGalat(respons);
+  }
+
+  return (await respons.json()) as ResponsDeteksi;
+}
+
+export async function deteksiDariUrlContoh(
+  urlGambar: string,
+  namaBerkas: string,
+  metodeDenoise: MetodeDenoise = "median",
+  signal?: AbortSignal,
+): Promise<ResponsDeteksi> {
+  const responsGambar = await fetch(urlGambar, { signal });
+  if (!responsGambar.ok) {
+    throw new Error(`Gagal memuat foto contoh (${responsGambar.status}).`);
+  }
+  const blob = await responsGambar.blob();
+  const berkas = new File([blob], namaBerkas, {
+    type: blob.type || "image/jpeg",
+  });
+  return deteksiGambar(berkas, metodeDenoise, namaBerkas, signal);
 }

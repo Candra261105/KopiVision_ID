@@ -1,0 +1,194 @@
+import type { DataAnggota, DataFaseKopi, ItemInfoModal } from "../tipe";
+
+export interface TautanNavigasi {
+  id: "beranda" | "jenis-buah" | "deteksi" | "kelompok" | "tentang-kami";
+  label: string;
+}
+
+export const DAFTAR_NAVIGASI: TautanNavigasi[] = [
+  { id: "beranda", label: "Beranda" },
+  { id: "jenis-buah", label: "Jenis Buah" },
+  { id: "deteksi", label: "Deteksi" },
+  { id: "kelompok", label: "Kelompok" },
+  { id: "tentang-kami", label: "Tentang Kami" },
+];
+
+export const KEUNGGULAN_HERO = [
+  { id: "area", baris1: "Deteksi area", baris2: "pada buah" },
+  { id: "akurasi", baris1: "Tingkat akurasi", baris2: "tinggi" },
+  { id: "info", baris1: "Informasi", baris2: "lengkap" },
+] as const;
+
+export const DESKRIPSI_KOPI_ARABIKA =
+  "Kopi arabika (Coffea arabica) adalah spesies tanaman kopi pertama yang dibudidayakan dan mencakup sekitar 60% produksi kopi global. Tanaman ini tumbuh optimal di dataran tinggi (sekitar 600–2.000 mdpl) dengan suhu sejuk, menghasilkan biji kopi beraroma kompleks, rasa cenderung asam dan manis, serta kadar kafein lebih rendah dibanding robusta.";
+
+export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
+  {
+    kode: "ripe",
+    judul: "Matang (Ripe)",
+    deskripsi:
+      "Puncak kematangan optimal ditandai oleh warna merah cerah hingga merah tua yang siap dipanen karena memiliki keseimbangan gula, keasaman, dan aroma terbaik.",
+    gambar: "/media/phases/ripe.jpg",
+    posisiTeks: "kanan",
+  },
+  {
+    kode: "semi_ripe",
+    judul: "Setengah Matang (Semi-Ripe)",
+    deskripsi:
+      "Selanjutnya, warna berubah menjadi kuning hingga jingga kemerahan pada fase setengah matang saat akumulasi gula dan aroma mulai terbentuk.",
+    gambar: "/media/phases/semi_ripe.jpg",
+    posisiTeks: "kanan",
+  },
+  {
+    kode: "overripe",
+    judul: "Lewat Matang (Overripe)",
+    deskripsi:
+      "Jika dibiarkan melewati masa panen, buah akan berubah menjadi merah gelap kehitaman hingga hitam (overripe), menandakan buah mulai mengering atau mengalami fermentasi berlebih sehingga mutu rasanya menurun.",
+    gambar: "/media/phases/overripe.jpg",
+    posisiTeks: "kanan",
+  },
+  {
+    kode: "unripe",
+    judul: "Mentah (Unripe)",
+    deskripsi:
+      "Pada fase awal, buah berwarna hijau yang menandakan buah masih muda atau belum matang dengan kadar gula rendah dan rasa yang cenderung sepat.",
+    gambar: "/media/phases/unripe.jpg",
+    posisiTeks: "kiri",
+  },
+  {
+    kode: "dry",
+    judul: "Kering / Cacat (Dry)",
+    deskripsi:
+      "Buah kopi berwarna cokelat tua hingga hitam kusam dengan permukaan berkerut menandakan biji telah mengering di pohon atau cacat pascapanen sehingga perlu dipisahkan saat sortasi.",
+    gambar: "/media/contoh_pct/contoh_4.jpg",
+    posisiTeks: "kanan",
+  },
+];
+
+export const FOTO_CONTOH_PCT = [
+  {
+    id: "contoh-1",
+    label: "Contoh 1",
+    namaBerkas: "contoh_1.jpg",
+    url: "/media/contoh_pct/contoh_1.jpg",
+  },
+  {
+    id: "contoh-2",
+    label: "Contoh 2",
+    namaBerkas: "contoh_2.jpg",
+    url: "/media/contoh_pct/contoh_2.jpg",
+  },
+  {
+    id: "contoh-3",
+    label: "Contoh 3",
+    namaBerkas: "contoh_3.jpg",
+    url: "/media/contoh_pct/contoh_3.jpg",
+  },
+  {
+    id: "contoh-4",
+    label: "Contoh 4",
+    namaBerkas: "contoh_4.jpg",
+    url: "/media/contoh_pct/contoh_4.jpg",
+  },
+] as const;
+
+export const DAFTAR_ANGGOTA: DataAnggota[] = [
+  { nama: "NAMA", npm: "NPM" },
+  { nama: "NAMA", npm: "NPM" },
+  { nama: "NAMA", npm: "NPM" },
+  { nama: "NAMA", npm: "NPM" },
+];
+
+export const KAMUS_MODAL_INFORMASI: Record<string, ItemInfoModal> = {
+  "selengkapnya-arabika": {
+    kunci: "selengkapnya-arabika",
+    judul: "Karakteristik Kopi Arabika",
+    subjudul: "Mengapa pemilahan kematangan buah kopi arabika krusial",
+    paragraf: [
+      "Kopi arabika tumbuh baik pada ketinggian 600–2.000 mdpl dan menghasilkan profil rasa paling bersih ketika dipetik pada fase merah matang sempurna.",
+      "Pemetikan buah mentah atau lewat matang secara bersamaan dapat menurunkan konsistensi cita rasa serta memperbanyak cacat seduhan.",
+    ],
+    poin: [
+      "Deteksi dini membantu petani memilah buah hijau, kuning-jingga, merah matang, hingga kering.",
+      "Segmentasi poligon memisahkan tiap buah di ranting meskipun posisinya saling berdekatan.",
+      "Pengukuran warna memakai 3 ruang warna (RGB, HSV, CIELAB) agar konsisten terhadap perubahan pencahayaan.",
+    ],
+  },
+  "tentang-fruitscan": {
+    kunci: "tentang-fruitscan",
+    judul: "Tentang FruitScan",
+    subjudul: "Aplikasi Pengolahan Citra Digital untuk buah kopi",
+    paragraf: [
+      "FRUITSCAN menggabungkan segmentasi instance YOLO26n-seg dengan perbaikan kualitas citra berbasis OpenCV dan analisis tiga ruang warna.",
+      "Setiap buah kopi yang terdeteksi dievaluasi pikselnya satu per satu untuk menghasilkan rasio fase kematangan dan catatan kondisi fisik objek.",
+    ],
+    poin: [
+      "Model terlatih pada dataset buah kopi dengan ukuran masukan 640 piksel dan ambang kepercayaan 0.45.",
+      "Erosi masker 1 piksel mencegah warna daun atau latar belakang memengaruhi pembacaan warna kulit buah.",
+    ],
+  },
+  "tujuan-website": {
+    kunci: "tujuan-website",
+    judul: "Tujuan Website",
+    subjudul: "Mendukung identifikasi visual panen kopi secara objektif",
+    paragraf: [
+      "Website ini dirancang untuk membantu pengguna mengenali tingkat kematangan buah kopi dari foto lapangan secara cepat tanpa alat laboratorium mahal.",
+    ],
+    poin: [
+      "Menampilkan diagnosis kualitas foto (kecerahan, kontras, ketajaman) sebelum analisis warna dijalankan.",
+      "Membandingkan hasil klasifikasi RGB, HSV, dan CIELAB secara transparan untuk setiap buah.",
+    ],
+  },
+  "manfaat-sistem": {
+    kunci: "manfaat-sistem",
+    judul: "Manfaat Sistem",
+    subjudul: "Sortasi lebih konsisten dan terdokumentasi",
+    paragraf: [
+      "Sistem menandai buah yang menyentuh tepi bingkai, berukuran terlalu kecil, atau saling bertumpuk agar pengguna tahu buah mana yang perlu dicek ulang.",
+    ],
+    poin: [
+      "Mengurangi subjektivitas pengamatan mata terhadap warna merah, kuning, atau ungu gelap.",
+      "Dapat diuji langsung lewat unggah berkas, kamera perangkat, maupun foto contoh bawaan.",
+    ],
+  },
+  "deteksi-jenis-buah": {
+    kunci: "deteksi-jenis-buah",
+    judul: "Deteksi Jenis Buah",
+    subjudul: "Segmentasi instance YOLO26n-seg",
+    paragraf: [
+      "Tahap pertama mendeteksi dan melokalisasi setiap buah kopi pada foto dengan poligon segmentasi yang mengikuti kontur asli buah.",
+    ],
+    poin: [
+      "Mendeteksi banyak buah dalam satu ranting sekaligus beserta nilai keyakinan masing-masing.",
+      "Menyaring latar daun dan ranting sebelum piksel kulit buah dihitung.",
+    ],
+  },
+  "deteksi-warna-buah": {
+    kunci: "deteksi-warna-buah",
+    judul: "Deteksi Warna Buah",
+    subjudul: "Perbandingan ruang warna RGB, HSV, dan CIELAB",
+    paragraf: [
+      "Sebelum warna diekstrak, citra melewati denoiser 3x3 serta koreksi adaptif Gamma, CLAHE pada kanal L*, dan Sharpen bila foto terlalu gelap, datar, atau buram.",
+    ],
+    poin: [
+      "RGB membaca komposisi kanal merah, hijau, dan biru secara langsung.",
+      "HSV memisahkan rona warna (Hue) dari intensitas cahaya sehingga lebih stabil terhadap bayangan.",
+      "CIELAB mengevaluasi sumbu L* (terang), a* (hijau–merah), dan b* (biru–kuning) mendekati persepsi mata manusia.",
+    ],
+  },
+  "tingkat-kematangan": {
+    kunci: "tingkat-kematangan",
+    judul: "Tingkat Kematangan",
+    subjudul: "5 kategori fase buah kopi",
+    paragraf: [
+      "Setiap buah diklasifikasikan ke salah satu dari 5 kelas kematangan berdasarkan aturan persentase piksel berimbang dari notebook riset PCT.",
+    ],
+    poin: [
+      "Mentah (Unripe): dominan hijau.",
+      "Setengah Matang (Semi-Ripe): kuning hingga jingga kemerahan.",
+      "Matang (Ripe): merah cerah hingga merah tua siap panen.",
+      "Lewat Matang (Overripe): merah gelap keunguan hingga kehitaman.",
+      "Kering / Cacat (Dry): gelap kusam dan berkerut.",
+    ],
+  },
+};

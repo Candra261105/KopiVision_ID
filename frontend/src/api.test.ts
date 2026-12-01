@@ -1,48 +1,88 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ambilInfoModel, deteksiGambar, mintaPenjelasanAI } from "./api";
-import type { ResponsPrediksi } from "./tipe";
+import {
+  WARNA_KELAS,
+  ambilLabelSingkat,
+  deteksiDariUrlContoh,
+  deteksiGambar,
+} from "./api";
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("api KopiVision", () => {
-  it("mengambil info model dari /api/model-info", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ name: "cherrypicker_coffee.pt", mode: "custom", model_available: true, classes: [], stage_classes: [], limitation: "" }), { status: 200 }),
-    );
-    vi.stubGlobal("fetch", fetchMock);
+describe("api FRUITSCAN", () => {
+  it("memetakan warna kelas dan label singkat sesuai notebook PCT", () => {
+    expect(WARNA_KELAS.unripe).toBe("rgb(46, 204, 113)");
+    expect(WARNA_KELAS.semi_ripe).toBe("rgb(241, 196, 15)");
+    expect(WARNA_KELAS.ripe).toBe("rgb(231, 76, 60)");
+    expect(WARNA_KELAS.overripe).toBe("rgb(142, 68, 173)");
+    expect(WARNA_KELAS.dry).toBe("rgb(90, 90, 90)");
 
-    const hasil = await ambilInfoModel();
-    expect(hasil.name).toBe("cherrypicker_coffee.pt");
-    expect(fetchMock).toHaveBeenCalledWith("http://127.0.0.1:8000/api/model-info", { signal: undefined });
+    expect(ambilLabelSingkat("unripe")).toBe("Mentah");
+    expect(ambilLabelSingkat("semi_ripe")).toBe("Setengah Matang");
+    expect(ambilLabelSingkat("ripe")).toBe("Matang");
+    expect(ambilLabelSingkat("overripe")).toBe("Lewat Matang");
+    expect(ambilLabelSingkat("dry")).toBe("Kering / Cacat");
   });
 
-  it("mengirim FormData file snapshot.jpg ke /api/predict/image", async () => {
+  it("mengirim FormData dengan field gambar dan metode_denoise ke /api/deteksi-gambar", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ model_available: true, mode: "custom", detections: [], message: "", limitation: "", original_image: null, enhanced_image: null, enhancement_status: "unchanged", enhancement_steps: [], quality: null, capabilities: {}, recommendations: [], ai: null, inspection_id: "id-1" }), { status: 200 }),
+      new Response(
+        JSON.stringify({
+          diagnosis: { kecerahan: 110, kontras: 38.2, ketajaman: 25.1, status: "Baik" },
+          citra_asli: "data:image/jpeg;base64,a",
+          citra_grayscale: "data:image/jpeg;base64,b",
+          citra_perbaikan: "data:image/jpeg;base64,c",
+          daftar_objek: [],
+        }),
+        { status: 200 },
+      ),
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    await deteksiGambar(new Blob(["img"], { type: "image/jpeg" }));
+    const berkas = new File(["isi"], "kopi.jpg", { type: "image/jpeg" });
+    await deteksiGambar(berkas, "gaussian");
+
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("http://127.0.0.1:8000/api/predict/image");
+    expect(url).toBe("/api/deteksi-gambar");
     expect(init.method).toBe("POST");
     const form = init.body as FormData;
-    const dikirim = form.get("file") as File;
-    expect(dikirim.name).toBe("snapshot.jpg");
+    const dikirim = form.get("gambar") as File;
+    expect(dikirim.name).toBe("kopi.jpg");
+    expect(form.get("metode_denoise")).toBe("gaussian");
   });
 
-  it("mengirim inspection_id ke /api/explain", async () => {
+  it("melempar pesan error Bahasa Indonesia saat server menolak permintaan", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ status: "unavailable", detail: "", summary: "", recommendations: [], uncertainties: [], disclaimer: "" }), { status: 200 }),
+      new Response(JSON.stringify({ detail: "Berkas gambar kosong." }), { status: 400 }),
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    const prediksi = { inspection_id: "insp-123" } as ResponsPrediksi;
-    await mintaPenjelasanAI(prediksi);
-    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("http://127.0.0.1:8000/api/explain");
-    expect(init.body).toBe(JSON.stringify({ inspection_id: "insp-123" }));
+    const berkas = new File(["isi"], "kopi.jpg", { type: "image/jpeg" });
+    await expect(deteksiGambar(berkas)).rejects.toThrow("Berkas gambar kosong.");
+  });
+
+  it("mengambil foto contoh lokal dan mengirimkannya ke endpoint deteksi", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(new Blob(["contoh"], { type: "image/jpeg" }), { status: 200 }))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            diagnosis: { kecerahan: 110, kontras: 38.2, ketajaman: 25.1, status: "Baik" },
+            citra_asli: "data:image/jpeg;base64,a",
+            citra_grayscale: "data:image/jpeg;base64,b",
+            citra_perbaikan: "data:image/jpeg;base64,c",
+            daftar_objek: [],
+          }),
+          { status: 200 },
+        ),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await deteksiDariUrlContoh("/media/contoh_pct/contoh_1.jpg", "contoh_1.jpg", "median");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[0][0]).toBe("/media/contoh_pct/contoh_1.jpg");
+    expect(fetchMock.mock.calls[1][0]).toBe("/api/deteksi-gambar");
   });
 });
