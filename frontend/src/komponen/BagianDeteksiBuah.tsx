@@ -1,0 +1,552 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import {
+  WARNA_KELAS,
+  ambilLabelSingkat,
+  deteksiDariUrlContoh,
+  deteksiGambar,
+} from "../api";
+import { FOTO_CONTOH_PCT } from "../data/kontenFruitscan";
+import { hitungRingkasanKelas } from "../lib/bantuDeteksi";
+import type {
+  JenisTampilanCitra,
+  KodeKelasKematangan,
+  MetodeDenoise,
+  ResponsDeteksi,
+  RuangWarna,
+} from "../tipe";
+import { IkonKamera, IkonUnggah } from "./IkonVektor";
+import { KanvasSegmentasi } from "./KanvasSegmentasi";
+
+const DAFTAR_RUANG_WARNA: RuangWarna[] = ["RGB", "HSV", "CIELAB"];
+
+const DAFTAR_TAMPILAN: { kunci: JenisTampilanCitra; label: string }[] = [
+  { kunci: "citra_perbaikan", label: "Hasil Perbaikan" },
+  { kunci: "citra_asli", label: "Gambar Asli" },
+  { kunci: "citra_grayscale", label: "Grayscale" },
+];
+
+const DAFTAR_DENOISE: { nilai: MetodeDenoise; label: string }[] = [
+  { nilai: "median", label: "Median" },
+  { nilai: "gaussian", label: "Gaussian" },
+  { nilai: "none", label: "Tanpa Denoise" },
+];
+
+const URUTAN_KELAS: KodeKelasKematangan[] = [
+  "unripe",
+  "semi_ripe",
+  "ripe",
+  "overripe",
+  "dry",
+];
+
+export function BagianDeteksiBuah() {
+  const inputFileRef = useRef<HTMLInputElement | null>(null);
+  const inputKameraRef = useRef<HTMLInputElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  const [sedangProses, setSedangProses] = useState(false);
+  const [pesanGalat, setPesanGalat] = useState<string | null>(null);
+  const [kameraAktif, setKameraAktif] = useState(false);
+  const [metodeDenoise, setMetodeDenoise] = useState<MetodeDenoise>("median");
+  const [tampilanCitra, setTampilanCitra] = useState<JenisTampilanCitra>("citra_perbaikan");
+  const [ruangWarna, setRuangWarna] = useState<RuangWarna>("RGB");
+  const [hasilDeteksi, setHasilDeteksi] = useState<ResponsDeteksi | null>(null);
+  const [idObjekTerpilih, setIdObjekTerpilih] = useState<number | null>(null);
+  const [labelSumber, setLabelSumber] = useState<string>("");
+
+  const hentikanKamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+    setKameraAktif(false);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (kameraAktif && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+    }
+  }, [kameraAktif]);
+
+  async function jalankanDeteksiBerkas(berkas: File) {
+    setSedangProses(true);
+    setPesanGalat(null);
+    try {
+      const hasil = await deteksiGambar(berkas, metodeDenoise, berkas.name);
+      setHasilDeteksi(hasil);
+      setTampilanCitra("citra_perbaikan");
+      setIdObjekTerpilih(hasil.daftar_objek[0]?.id ?? null);
+      setLabelSumber(berkas.name);
+      hentikanKamera();
+    } catch (err) {
+      setPesanGalat(err instanceof Error ? err.message : "Deteksi gambar gagal dijalankan.");
+    } finally {
+      setSedangProses(false);
+    }
+  }
+
+  async function tanganiPilihContoh(url: string, namaBerkas: string) {
+    setSedangProses(true);
+    setPesanGalat(null);
+    try {
+      const hasil = await deteksiDariUrlContoh(url, namaBerkas, metodeDenoise);
+      setHasilDeteksi(hasil);
+      setTampilanCitra("citra_perbaikan");
+      setIdObjekTerpilih(hasil.daftar_objek[0]?.id ?? null);
+      setLabelSumber(namaBerkas);
+      hentikanKamera();
+    } catch (err) {
+      setPesanGalat(err instanceof Error ? err.message : "Gagal memproses foto contoh.");
+    } finally {
+      setSedangProses(false);
+    }
+  }
+
+  async function tanganiBukaKamera() {
+    setPesanGalat(null);
+    if (!navigator.mediaDevices?.getUserMedia) {
+      inputKameraRef.current?.click();
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" } },
+        audio: false,
+      });
+      streamRef.current = stream;
+      setKameraAktif(true);
+    } catch {
+      inputKameraRef.current?.click();
+    }
+  }
+
+  function tanganiAmbilFotoKamera() {
+    const video = videoRef.current;
+    if (!video || video.videoWidth === 0 || video.videoHeight === 0) {
+      setPesanGalat("Aliran kamera belum siap untuk diambil.");
+      return;
+    }
+
+    const kanvas = document.createElement("canvas");
+    kanvas.width = video.videoWidth;
+    kanvas.height = video.videoHeight;
+    const konteks = kanvas.getContext("2d");
+    if (!konteks) {
+      setPesanGalat("Gagal menyiapkan bingkai kamera.");
+      return;
+    }
+
+    konteks.drawImage(video, 0, 0, kanvas.width, kanvas.height);
+    kanvas.toBlob(
+      (blob) => {
+        if (!blob) {
+          setPesanGalat("Gagal mengambil gambar dari kamera.");
+          return;
+        }
+        const berkas = new File([blob], "kamera-kopi.jpg", { type: "image/jpeg" });
+        void jalankanDeteksiBerkas(berkas);
+      },
+      "image/jpeg",
+      0.92,
+    );
+  }
+
+  function aturUlangDeteksi() {
+    setHasilDeteksi(null);
+    setIdObjekTerpilih(null);
+    setPesanGalat(null);
+    setLabelSumber("");
+  }
+
+  const objekTerpilih = useMemo(() => {
+    if (!hasilDeteksi || hasilDeteksi.daftar_objek.length === 0) return null;
+    return (
+      hasilDeteksi.daftar_objek.find((item) => item.id === idObjekTerpilih) ??
+      hasilDeteksi.daftar_objek[0]
+    );
+  }, [hasilDeteksi, idObjekTerpilih]);
+
+  const ringkasanKelas = useMemo(() => {
+    if (!hasilDeteksi) return null;
+    return hitungRingkasanKelas(hasilDeteksi.daftar_objek, ruangWarna);
+  }, [hasilDeteksi, ruangWarna]);
+
+  return (
+    <section id="deteksi" className="seksi-deteksi" aria-labelledby="judul-deteksi-buah">
+      <div className="wadah-konten">
+        <input
+          ref={inputFileRef}
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={(event) => {
+            const berkas = event.target.files?.[0];
+            event.target.value = "";
+            if (berkas) void jalankanDeteksiBerkas(berkas);
+          }}
+        />
+        <input
+          ref={inputKameraRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          hidden
+          onChange={(event) => {
+            const berkas = event.target.files?.[0];
+            event.target.value = "";
+            if (berkas) void jalankanDeteksiBerkas(berkas);
+          }}
+        />
+
+        {!hasilDeteksi ? (
+          <div className="kisi-deteksi-awal">
+            <div className="bingkai-pratinjau-deteksi">
+              {kameraAktif ? (
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  playsInline
+                  muted
+                  className="video-kamera-langsung"
+                />
+              ) : (
+                <img
+                  src="/media/contoh_pct/contoh_1.jpg"
+                  alt="Contoh buah kopi untuk deteksi"
+                  loading="lazy"
+                />
+              )}
+            </div>
+
+            <div>
+              <h2 id="judul-deteksi-buah" className="judul-deteksi-besar">
+                Deteksi Buah
+              </h2>
+              <p className="subjudul-deteksi">
+                Unggah gambar atau gunakan kamera untuk mendeteksi buah secara otomatis.
+              </p>
+
+              <div className="baris-tombol-deteksi">
+                {kameraAktif ? (
+                  <>
+                    <button
+                      type="button"
+                      className="tombol-aksi-limau"
+                      disabled={sedangProses}
+                      onClick={tanganiAmbilFotoKamera}
+                    >
+                      <IkonKamera />
+                      <span>{sedangProses ? "Memproses..." : "Ambil Foto"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="tombol-aksi-hijau"
+                      disabled={sedangProses}
+                      onClick={hentikanKamera}
+                    >
+                      <span>Tutup Kamera</span>
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="tombol-aksi-limau"
+                      disabled={sedangProses}
+                      onClick={() => inputFileRef.current?.click()}
+                    >
+                      <IkonUnggah />
+                      <span>{sedangProses ? "Memproses..." : "Upload Foto"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="tombol-aksi-hijau"
+                      disabled={sedangProses}
+                      onClick={() => void tanganiBukaKamera()}
+                    >
+                      <IkonKamera />
+                      <span>Buka Kamera</span>
+                    </button>
+                  </>
+                )}
+              </div>
+
+              <div className="panel-opsi-deteksi">
+                <div className="kelompok-pil-kecil" role="group" aria-label="Metode denoise">
+                  <span className="label-kecil-deteksi">Denoise:</span>
+                  {DAFTAR_DENOISE.map((opsi) => (
+                    <button
+                      key={opsi.nilai}
+                      type="button"
+                      className={`pil-opsi-kecil${metodeDenoise === opsi.nilai ? " aktif" : ""}`}
+                      disabled={sedangProses}
+                      onClick={() => setMetodeDenoise(opsi.nilai)}
+                    >
+                      {opsi.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="kelompok-pil-kecil" role="group" aria-label="Coba foto contoh">
+                  <span className="label-kecil-deteksi">Coba Foto Contoh:</span>
+                  {FOTO_CONTOH_PCT.map((contoh) => (
+                    <button
+                      key={contoh.id}
+                      type="button"
+                      className="pil-opsi-kecil"
+                      disabled={sedangProses}
+                      onClick={() => void tanganiPilihContoh(contoh.url, contoh.namaBerkas)}
+                    >
+                      {contoh.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {pesanGalat ? (
+                <div className="kotak-galat-deteksi" role="alert">
+                  {pesanGalat}
+                </div>
+              ) : null}
+            </div>
+          </div>
+        ) : (
+          <div className="wadah-hasil-deteksi">
+            <div className="kepala-hasil-deteksi">
+              <div>
+                <h2 id="judul-deteksi-buah" className="judul-seksi-kiri" style={{ marginBottom: "4px" }}>
+                  Hasil Deteksi Buah Kopi
+                </h2>
+                <p style={{ margin: 0, color: "var(--warna-teks-sekunder)", fontWeight: 600 }}>
+                  Sumber: {labelSumber || "Unggahan pengguna"} · {hasilDeteksi.daftar_objek.length} buah kopi terdeteksi
+                </p>
+              </div>
+
+              <button
+                type="button"
+                className="tombol-pil-hijau"
+                onClick={aturUlangDeteksi}
+              >
+                Deteksi Foto Lain
+              </button>
+            </div>
+
+            <div className="bilah-diagnosis">
+              <div className="kartu-diagnosis">
+                <span className="label-diagnosis">Kecerahan</span>
+                <span className="nilai-diagnosis">{hasilDeteksi.diagnosis.kecerahan.toFixed(1)}</span>
+              </div>
+              <div className="kartu-diagnosis">
+                <span className="label-diagnosis">Kontras</span>
+                <span className="nilai-diagnosis">{hasilDeteksi.diagnosis.kontras.toFixed(1)}</span>
+              </div>
+              <div className="kartu-diagnosis">
+                <span className="label-diagnosis">Ketajaman</span>
+                <span className="nilai-diagnosis">{hasilDeteksi.diagnosis.ketajaman.toFixed(1)}</span>
+              </div>
+              <div className="kartu-diagnosis">
+                <span className="label-diagnosis">Perbaikan Grayscale</span>
+                <span className="nilai-diagnosis-teks">{hasilDeteksi.diagnosis.status}</span>
+              </div>
+            </div>
+
+            <div className="baris-kontrol-kanvas">
+              <div className="kelompok-pil-kecil" role="group" aria-label="Pilih tampilan citra">
+                <span className="label-kecil-deteksi">Tampilan:</span>
+                {DAFTAR_TAMPILAN.map((item) => (
+                  <button
+                    key={item.kunci}
+                    type="button"
+                    className={`pil-opsi-kecil${tampilanCitra === item.kunci ? " aktif" : ""}`}
+                    onClick={() => setTampilanCitra(item.kunci)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="kelompok-pil-kecil" role="tablist" aria-label="Metode ruang warna">
+                <span className="label-kecil-deteksi">Ruang Warna:</span>
+                {DAFTAR_RUANG_WARNA.map((ruang) => (
+                  <button
+                    key={ruang}
+                    type="button"
+                    role="tab"
+                    aria-selected={ruangWarna === ruang}
+                    className={`pil-opsi-kecil${ruangWarna === ruang ? " aktif" : ""}`}
+                    onClick={() => setRuangWarna(ruang)}
+                  >
+                    {ruang}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {ringkasanKelas && hasilDeteksi.daftar_objek.length > 0 ? (
+              <div className="kelompok-pil-kecil" style={{ marginBottom: "18px" }}>
+                <span className="label-kecil-deteksi">Ringkasan ({ruangWarna}):</span>
+                {URUTAN_KELAS.map((kode) => (
+                  <span
+                    key={kode}
+                    className="lencana-kelas"
+                    style={{ backgroundColor: WARNA_KELAS[kode] }}
+                  >
+                    {ambilLabelSingkat(kode)}: {ringkasanKelas[kode]}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+
+            <div className="kisi-kerja-deteksi">
+              <KanvasSegmentasi
+                gambarSrc={hasilDeteksi[tampilanCitra]}
+                daftarObjek={hasilDeteksi.daftar_objek}
+                ruangWarna={ruangWarna}
+                idTerpilih={objekTerpilih?.id ?? null}
+                saatPilihObjek={setIdObjekTerpilih}
+              />
+
+              <div className="panel-inspeksi-kanan">
+                {objekTerpilih ? (
+                  <>
+                    <div className="kartu-inspeksi-objek">
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "12px",
+                          marginBottom: "8px",
+                        }}
+                      >
+                        <h3 style={{ margin: 0, color: "var(--warna-hijau-tua)" }}>
+                          Buah #{objekTerpilih.id} · {objekTerpilih.objek}
+                        </h3>
+                        <span
+                          className="lencana-kelas"
+                          style={{
+                            backgroundColor:
+                              WARNA_KELAS[objekTerpilih.hasil_deteksi[ruangWarna].kelas_kode],
+                          }}
+                        >
+                          {objekTerpilih.hasil_deteksi[ruangWarna].kategori_akhir}
+                        </span>
+                      </div>
+
+                      <p style={{ margin: "0 0 6px", fontSize: "0.9rem" }}>
+                        <strong>Confidence:</strong> {objekTerpilih.confidence_pct}% ·{" "}
+                        <strong>Verifikasi:</strong> {objekTerpilih.verifikasi_pengguna}
+                      </p>
+                      <p style={{ margin: "0 0 12px", fontSize: "0.9rem" }}>
+                        <strong>Kondisi:</strong> {objekTerpilih.keterangan_objek.join(", ")}
+                      </p>
+
+                      <table className="tabel-perbandingan-warna">
+                        <thead>
+                          <tr>
+                            <th>Metode</th>
+                            <th>Kategori Akhir</th>
+                            <th>Rincian Piksel</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {DAFTAR_RUANG_WARNA.map((ruang) => {
+                            const entri = objekTerpilih.hasil_deteksi[ruang];
+                            return (
+                              <tr key={ruang}>
+                                <td>
+                                  <strong>{ruang}</strong>
+                                </td>
+                                <td>
+                                  <span
+                                    className="lencana-kelas"
+                                    style={{ backgroundColor: WARNA_KELAS[entri.kelas_kode] }}
+                                  >
+                                    {ambilLabelSingkat(entri.kelas_kode)}
+                                  </span>
+                                </td>
+                                <td style={{ fontFamily: "var(--font-mono)", fontSize: "0.78rem" }}>
+                                  M:{entri.persentase.unripe}% · SM:{entri.persentase.semi_ripe}% · Mt:{entri.persentase.ripe}% · LM:{entri.persentase.overripe}% · K:{entri.persentase.dry}%
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div className="kartu-inspeksi-objek">
+                      <h4 style={{ margin: "0 0 10px", color: "var(--warna-hijau-tua)" }}>
+                        Daftar Objek Terdeteksi (klik baris atau poligon)
+                      </h4>
+                      <table className="tabel-daftar-objek">
+                        <thead>
+                          <tr>
+                            <th>#</th>
+                            <th>Conf</th>
+                            <th>{ruangWarna}</th>
+                            <th>Kondisi</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {hasilDeteksi.daftar_objek.map((objek) => {
+                            const terpilih = objek.id === objekTerpilih.id;
+                            const entri = objek.hasil_deteksi[ruangWarna];
+                            return (
+                              <tr
+                                key={objek.id}
+                                className={`baris-objek-klik${terpilih ? " terpilih" : ""}`}
+                                onClick={() => setIdObjekTerpilih(objek.id)}
+                              >
+                                <td>
+                                  <strong>#{objek.id}</strong>
+                                </td>
+                                <td style={{ fontFamily: "var(--font-mono)" }}>
+                                  {objek.confidence_pct}%
+                                </td>
+                                <td>
+                                  <span
+                                    className="lencana-kelas"
+                                    style={{ backgroundColor: WARNA_KELAS[entri.kelas_kode] }}
+                                  >
+                                    {ambilLabelSingkat(entri.kelas_kode)}
+                                  </span>
+                                </td>
+                                <td>{objek.keterangan_objek[0]}</td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
+                ) : (
+                  <div className="kartu-inspeksi-objek">
+                    <h3 style={{ margin: "0 0 8px", color: "var(--warna-hijau-tua)" }}>
+                      Tidak Ada Buah Terdeteksi
+                    </h3>
+                    <p style={{ margin: 0 }}>
+                      Model YOLO26n-seg tidak menemukan buah kopi pada ambang confidence 0.45. Coba foto yang lebih dekat dan terang, atau gunakan foto contoh.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="pita-bawah-deteksi" aria-hidden="true" />
+    </section>
+  );
+}
