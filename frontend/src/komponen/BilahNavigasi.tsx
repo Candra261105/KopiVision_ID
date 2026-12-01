@@ -1,0 +1,145 @@
+import React, { useEffect, useState } from "react";
+import { DAFTAR_NAVIGASI, type TautanNavigasi } from "../data/kontenFruitscan";
+import {
+  IkonBeranda,
+  IkonDeteksi,
+  IkonJenisBuah,
+  IkonKelompok,
+  IkonTentangKami,
+  LogoFruitscan,
+} from "./IkonVektor";
+
+type IdSeksi = TautanNavigasi["id"];
+
+function pilihIkonNav(id: IdSeksi) {
+  switch (id) {
+    case "beranda":
+      return <IkonBeranda />;
+    case "jenis-buah":
+      return <IkonJenisBuah />;
+    case "deteksi":
+      return <IkonDeteksi />;
+    case "kelompok":
+      return <IkonKelompok />;
+    case "tentang-kami":
+      return <IkonTentangKami />;
+  }
+}
+
+export function BilahNavigasi() {
+  const [seksiAktif, setSeksiAktif] = useState<IdSeksi>("beranda");
+  const [menuTerbuka, setMenuTerbuka] = useState(false);
+
+  useEffect(() => {
+    const elemenSeksi = DAFTAR_NAVIGASI.map((item) =>
+      document.getElementById(item.id),
+    ).filter((el): el is HTMLElement => el !== null);
+
+    if (elemenSeksi.length === 0 || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const pengamat = new IntersectionObserver(
+      (entri) => {
+        const terlihat = entri
+          .filter((item) => item.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (terlihat[0]?.target.id) {
+          setSeksiAktif(terlihat[0].target.id as IdSeksi);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -45% 0px",
+        threshold: [0.15, 0.35, 0.6],
+      },
+    );
+
+    elemenSeksi.forEach((el) => pengamat.observe(el));
+    return () => pengamat.disconnect();
+  }, []);
+
+  function tanganiKlikTautan(id: IdSeksi) {
+    setSeksiAktif(id);
+    setMenuTerbuka(false);
+  }
+
+  return (
+    <header className="pembungkus-nav">
+      <nav className="bilah-nav" aria-label="Navigasi utama FRUITSCAN">
+        <a
+          href="#beranda"
+          className="tautan-merek"
+          onClick={() => tanganiKlikTautan("beranda")}
+        >
+          <LogoFruitscan />
+        </a>
+
+        <ul className="daftar-nav-desktop">
+          {DAFTAR_NAVIGASI.map((item) => {
+            const aktif = seksiAktif === item.id;
+            return (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={`tautan-nav${aktif ? " aktif" : ""}`}
+                  aria-current={aktif ? "page" : undefined}
+                  onClick={() => tanganiKlikTautan(item.id)}
+                >
+                  <span style={{ color: aktif ? "#1B5E27" : "#30422E", display: "inline-flex" }}>
+                    {pilihIkonNav(item.id)}
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <button
+          type="button"
+          className="tombol-menu-mobile"
+          aria-expanded={menuTerbuka}
+          aria-label={menuTerbuka ? "Tutup menu navigasi" : "Buka menu navigasi"}
+          onClick={() => setMenuTerbuka((sebelumnya) => !sebelumnya)}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            {menuTerbuka ? (
+              <path
+                d="M6 6L18 18M18 6L6 18"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+            ) : (
+              <path
+                d="M4 7H20M4 12H20M4 17H20"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+            )}
+          </svg>
+        </button>
+      </nav>
+
+      {menuTerbuka ? (
+        <div className="menu-mobile-panel" role="navigation" aria-label="Menu seluler">
+          {DAFTAR_NAVIGASI.map((item) => {
+            const aktif = seksiAktif === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`tautan-nav${aktif ? " aktif" : ""}`}
+                onClick={() => tanganiKlikTautan(item.id)}
+              >
+                {pilihIkonNav(item.id)}
+                <span>{item.label}</span>
+              </a>
+            );
+          })}
+        </div>
+      ) : null}
+    </header>
+  );
+}
