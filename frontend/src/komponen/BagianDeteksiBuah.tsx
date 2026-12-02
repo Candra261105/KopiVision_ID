@@ -40,6 +40,10 @@ const URUTAN_KELAS: KodeKelasKematangan[] = [
 export const PESAN_KAMERA_GAGAL =
   "Kamera tidak dapat dibuka. Izinkan akses kamera atau pilih foto dari perangkat Anda.";
 
+export function pesanKameraFallback(tersedia: boolean): string | null {
+  return tersedia ? null : PESAN_KAMERA_GAGAL;
+}
+
 export function BagianDeteksiBuah() {
   const inputFileRef = useRef<HTMLInputElement | null>(null);
   const inputKameraRef = useRef<HTMLInputElement | null>(null);
@@ -98,6 +102,7 @@ export function BagianDeteksiBuah() {
   async function tanganiBukaKamera() {
     setPesanGalat(null);
     if (!navigator.mediaDevices?.getUserMedia) {
+      setPesanGalat(pesanKameraFallback(false));
       inputKameraRef.current?.click();
       return;
     }
@@ -480,7 +485,16 @@ export function BagianDeteksiBuah() {
                               <tr
                                 key={objek.id}
                                 className={`baris-objek-klik${terpilih ? " terpilih" : ""}`}
+                                tabIndex={0}
+                                role="button"
+                                aria-label={`Pilih buah nomor ${objek.id}`}
                                 onClick={() => setIdObjekTerpilih(objek.id)}
+                                onKeyDown={(event) => {
+                                  if (event.key === "Enter" || event.key === " ") {
+                                    event.preventDefault();
+                                    setIdObjekTerpilih(objek.id);
+                                  }
+                                }}
                               >
                                 <td>
                                   <strong>#{objek.id}</strong>

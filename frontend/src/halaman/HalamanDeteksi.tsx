@@ -29,7 +29,6 @@ export function HalamanDeteksi({ saatKembali }: PropertiHalamanDeteksi) {
           </div>
           <div className="visual-hero-deteksi">
             <img src="/media/phases/action-view.jpg" alt="Buah kopi pada cabang untuk dianalisis" />
-            <span>Foto lapangan · siap dianalisis</span>
           </div>
         </div>
       </section>

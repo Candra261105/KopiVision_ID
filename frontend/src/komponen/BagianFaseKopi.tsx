@@ -3,7 +3,7 @@ import { DAFTAR_FASE_KOPI } from "../data/kontenFruitscan";
 
 export function BagianFaseKopi() {
   return (
-    <section className="seksi-fase" aria-labelledby="judul-fase-kopi">
+    <section id="fase-kopi" className="seksi-fase" aria-labelledby="judul-fase-kopi">
       <div className="wadah-lengkung-fase">
         <div className="wadah-konten">
           <div className="kepala-fase">

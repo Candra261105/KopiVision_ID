@@ -70,6 +70,10 @@ export function BagianTentangKami({ saatBukaInfo }: PropertiBagianTentangKami) {
             </div>
           </div>
 
+          <p className="atribusi-footer">
+            Foto kopi lokal berlisensi · <a href="/media/ATTRIBUTION.md">Lihat atribusi media</a>
+          </p>
+
           <hr className="garis-footer" />
 
           <p className="hak-cipta-footer">© 2026</p>

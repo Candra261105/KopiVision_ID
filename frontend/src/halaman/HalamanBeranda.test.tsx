@@ -17,7 +17,22 @@ describe("HalamanBeranda", () => {
     expect(markup).toContain("Mulai Deteksi");
     expect(markup).toContain("5 Fase Kematangan Kopi");
     expect(markup).toContain("Yang akan terbaca");
+    expect(markup).toContain('href="#fase-kopi"');
     expect(markup).not.toContain('type="file"');
     expect(markup).not.toMatch(/Contoh [1-4]/);
+  });
+
+  it("memiliki target anchor fase dan skip link untuk keyboard", () => {
+    const markup = renderToStaticMarkup(
+      <HalamanBeranda
+        saatPindah={() => undefined}
+        itemModal={null}
+        saatBukaInfo={() => undefined}
+        saatTutupInfo={() => undefined}
+      />,
+    );
+
+    expect(markup).toContain('id="fase-kopi"');
+    expect(markup).not.toContain("ARABIKA · DARI KEBUN KE CANGKIR");
   });
 });

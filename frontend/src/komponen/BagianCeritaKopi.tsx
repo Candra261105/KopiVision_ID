@@ -11,7 +11,6 @@ export function BagianCeritaKopi({ saatBukaInfo }: PropertiBagianCeritaKopi) {
       <div className="wadah-konten kisi-cerita-kopi">
         <div className="visual-cerita-kopi">
           <img src="/media/hero/hero-8.jpg" alt="Biji kopi Arabika sangrai" loading="lazy" />
-          <span>ARABIKA · DARI KEBUN KE CANGKIR</span>
         </div>
         <div className="isi-cerita-kopi">
           <p className="label-bagian-kopivision">MENGAPA KEMATANGAN?</p>
