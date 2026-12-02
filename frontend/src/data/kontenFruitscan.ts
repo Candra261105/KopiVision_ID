@@ -1,5 +1,7 @@
 import type { DataAnggota, DataFaseKopi, ItemInfoModal } from "../tipe";
 
+export const NAMA_MEREK = "KopiVision ID";
+
 export interface TautanNavigasi {
   id: "beranda" | "jenis-buah" | "deteksi" | "kelompok" | "tentang-kami";
   label: string;
@@ -114,12 +116,12 @@ export const KAMUS_MODAL_INFORMASI: Record<string, ItemInfoModal> = {
       "Pengukuran warna memakai 3 ruang warna (RGB, HSV, CIELAB) agar konsisten terhadap perubahan pencahayaan.",
     ],
   },
-  "tentang-fruitscan": {
-    kunci: "tentang-fruitscan",
-    judul: "Tentang FruitScan",
+  "tentang-kopivision": {
+    kunci: "tentang-kopivision",
+    judul: "Tentang KopiVision ID",
     subjudul: "Aplikasi Pengolahan Citra Digital untuk buah kopi",
     paragraf: [
-      "FRUITSCAN menggabungkan segmentasi instance YOLO26n-seg dengan perbaikan kualitas citra berbasis OpenCV dan analisis tiga ruang warna.",
+      "KopiVision ID menggabungkan segmentasi instance YOLO26n-seg dengan perbaikan kualitas citra berbasis OpenCV dan analisis tiga ruang warna.",
       "Setiap buah kopi yang terdeteksi dievaluasi pikselnya satu per satu untuk menghasilkan rasio fase kematangan dan catatan kondisi fisik objek.",
     ],
     poin: [
@@ -148,7 +150,7 @@ export const KAMUS_MODAL_INFORMASI: Record<string, ItemInfoModal> = {
     ],
     poin: [
       "Mengurangi subjektivitas pengamatan mata terhadap warna merah, kuning, atau ungu gelap.",
-      "Dapat diuji langsung lewat unggah berkas, kamera perangkat, maupun foto contoh bawaan.",
+      "Dapat diuji langsung lewat unggah berkas atau kamera perangkat.",
     ],
   },
   "deteksi-jenis-buah": {

@@ -1,12 +1,12 @@
 import React from "react";
-import { LogoFruitscan } from "./IkonVektor";
+import { LogoKopiVision } from "./IkonVektor";
 
 interface PropertiBagianTentangKami {
   saatBukaInfo: (kunciModal: string) => void;
 }
 
 const TAUTAN_INFORMASI = [
-  { label: "Tentang FruitScan", kunci: "tentang-fruitscan" },
+  { label: "Tentang KopiVision", kunci: "tentang-kopivision" },
   { label: "Tujuan Website", kunci: "tujuan-website" },
   { label: "Manfaat Sistem", kunci: "manfaat-sistem" },
 ] as const;
@@ -26,7 +26,7 @@ export function BagianTentangKami({ saatBukaInfo }: PropertiBagianTentangKami) {
     >
       <div className="panel-kaca-footer">
         <div className="wadah-konten">
-          <LogoFruitscan />
+          <LogoKopiVision />
 
           <p className="deskripsi-footer">
             Website deteksi warna buah untuk mengetahui tingkat kematangan buah menggunakan teknologi pengolahan citra digital.

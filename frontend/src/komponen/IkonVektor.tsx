@@ -4,7 +4,7 @@ interface PropertiIkon {
   className?: string;
 }
 
-export function LogoFruitscan({ className = "" }: PropertiIkon) {
+export function LogoKopiVision({ className = "" }: PropertiIkon) {
   return (
     <span
       className={className}
@@ -17,26 +17,12 @@ export function LogoFruitscan({ className = "" }: PropertiIkon) {
         fill="none"
         aria-hidden="true"
       >
-        <path
-          d="M35 12C35 6 42 3 47 5C46 11 41 15 35 12Z"
-          fill="#74CE20"
-        />
-        <path
-          d="M32 10C32 6 34 4 36 3"
-          stroke="#1B5E27"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <circle cx="31" cy="36" r="22" fill="#1B5E27" />
-        <circle cx="31" cy="36" r="18.5" fill="#FFFFFF" />
-        <circle cx="31" cy="36" r="15.5" fill="#F68B1F" />
-        <path d="M31 20.5V51.5" stroke="#FFFFFF" strokeWidth="2.2" />
-        <path d="M15.5 36H46.5" stroke="#FFFFFF" strokeWidth="2.2" />
-        <path d="M20 25L42 47" stroke="#FFFFFF" strokeWidth="2.2" />
-        <path d="M42 25L20 47" stroke="#FFFFFF" strokeWidth="2.2" />
-        <circle cx="31" cy="36" r="3" fill="#FFFFFF" />
-        <circle cx="48" cy="14" r="2.2" fill="#74CE20" />
-        <circle cx="53" cy="20" r="1.5" fill="#F68B1F" />
+        <path d="M32 11C35 6 42 4 47 6C45 12 39 15 32 11Z" fill="#74CE20" />
+        <path d="M32 11C33 7 35 5 38 3" stroke="#5F7D2C" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M13 28H48V42C48 50 42 55 30.5 55C19 55 13 50 13 42V28Z" fill="#6B3E26" />
+        <path d="M13 31H48" stroke="#F5E6C8" strokeWidth="3" />
+        <path d="M48 34H52C57 34 59 38 57 42C55 46 52 47 48 46" stroke="#6B3E26" strokeWidth="3.5" fill="none" />
+        <path d="M21 21C18 18 18 15 21 12M31 21C28 18 28 15 31 12" stroke="#F5E6C8" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
       <span
         style={{
@@ -46,12 +32,14 @@ export function LogoFruitscan({ className = "" }: PropertiIkon) {
           lineHeight: 1,
         }}
       >
-        <span style={{ color: "#1B5E27" }}>FRUIT</span>
-        <span style={{ color: "#74CE20" }}>SCAN</span>
+        <span style={{ color: "#1B5E27" }}>Kopi</span>
+        <span style={{ color: "#6B3E26" }}>Vision ID</span>
       </span>
     </span>
   );
 }
+
+export const LogoFruitscan = LogoKopiVision;
 
 export function IkonBeranda() {
   return (

@@ -6,7 +6,7 @@ import {
   IkonJenisBuah,
   IkonKelompok,
   IkonTentangKami,
-  LogoFruitscan,
+  LogoKopiVision,
 } from "./IkonVektor";
 
 type IdSeksi = TautanNavigasi["id"];
@@ -65,13 +65,13 @@ export function BilahNavigasi() {
 
   return (
     <header className="pembungkus-nav">
-      <nav className="bilah-nav" aria-label="Navigasi utama FRUITSCAN">
+      <nav className="bilah-nav" aria-label="Navigasi utama KopiVision ID">
         <a
           href="#beranda"
           className="tautan-merek"
           onClick={() => tanganiKlikTautan("beranda")}
         >
-          <LogoFruitscan />
+          <LogoKopiVision />
         </a>
 
         <ul className="daftar-nav-desktop">

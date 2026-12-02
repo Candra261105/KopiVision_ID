@@ -60,7 +60,7 @@ export function BagianBeranda() {
         </h1>
       </div>
 
-      <div className="pil-keunggulan-beranda" role="list" aria-label="Keunggulan FRUITSCAN">
+      <div className="pil-keunggulan-beranda" role="list" aria-label="Keunggulan KopiVision ID">
         {KEUNGGULAN_HERO.map((item) => (
           <div key={item.id} className="item-keunggulan" role="listitem">
             {ikonKeunggulan(item.id)}
