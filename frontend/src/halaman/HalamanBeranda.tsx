@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { BagianAnggota } from "../komponen/BagianAnggota";
 import { BagianCeritaKopi } from "../komponen/BagianCeritaKopi";
 import { BagianFaseKopi } from "../komponen/BagianFaseKopi";
@@ -7,6 +7,7 @@ import { BagianProsesKopiVision } from "../komponen/BagianProsesKopiVision";
 import { BagianTentangKami } from "../komponen/BagianTentangKami";
 import { HeroKopiVision } from "../komponen/HeroKopiVision";
 import { ModalInformasi } from "../komponen/ModalInformasi";
+import { useGerakKopiVision } from "../animasi/useGerakKopiVision";
 import type { ItemInfoModal } from "../tipe";
 
 interface PropertiHalamanBeranda {
@@ -17,8 +18,11 @@ interface PropertiHalamanBeranda {
 }
 
 export function HalamanBeranda({ saatPindah, itemModal, saatBukaInfo, saatTutupInfo }: PropertiHalamanBeranda) {
+  const halamanRef = useRef<HTMLDivElement | null>(null);
+  useGerakKopiVision(halamanRef);
+
   return (
-    <div className="halaman-beranda-kopivision">
+    <div ref={halamanRef} className="halaman-beranda-kopivision">
       <HeroKopiVision saatPindah={saatPindah} />
       <BagianCeritaKopi saatBukaInfo={saatBukaInfo} />
       <BagianFaseKopi />
