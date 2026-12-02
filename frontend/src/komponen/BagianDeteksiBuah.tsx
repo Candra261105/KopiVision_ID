@@ -37,6 +37,9 @@ const URUTAN_KELAS: KodeKelasKematangan[] = [
   "dry",
 ];
 
+export const PESAN_KAMERA_GAGAL =
+  "Kamera tidak dapat dibuka. Izinkan akses kamera atau pilih foto dari perangkat Anda.";
+
 export function BagianDeteksiBuah() {
   const inputFileRef = useRef<HTMLInputElement | null>(null);
   const inputKameraRef = useRef<HTMLInputElement | null>(null);
@@ -107,6 +110,7 @@ export function BagianDeteksiBuah() {
       streamRef.current = stream;
       setKameraAktif(true);
     } catch {
+      setPesanGalat(PESAN_KAMERA_GAGAL);
       inputKameraRef.current?.click();
     }
   }
@@ -262,7 +266,7 @@ export function BagianDeteksiBuah() {
                 )}
               </div>
 
-              <div className="panel-opsi-deteksi">
+               <div className="panel-opsi-deteksi">
                 <div className="kelompok-pil-kecil" role="group" aria-label="Metode denoise">
                   <span className="label-kecil-deteksi">Denoise:</span>
                   {DAFTAR_DENOISE.map((opsi) => (
@@ -278,9 +282,12 @@ export function BagianDeteksiBuah() {
                   ))}
                 </div>
 
-              </div>
+                </div>
+                <p className="catatan-fallback-kamera">
+                  Jika kamera tidak tersedia, Anda tetap dapat memilih foto dari perangkat.
+                </p>
 
-              {pesanGalat ? (
+                {pesanGalat ? (
                 <div className="kotak-galat-deteksi" role="alert">
                   {pesanGalat}
                 </div>

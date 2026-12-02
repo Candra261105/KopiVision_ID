@@ -25,4 +25,17 @@ describe("rute KopiVision ID", () => {
     expect(pushState).toHaveBeenCalledWith({}, "", "/deteksi");
     expect(dispatchEvent).toHaveBeenCalledWith(expect.any(Event));
   });
+
+  it("dapat mengarahkan ke section landing dari route lain", () => {
+    const pushState = vi.fn();
+    const dispatchEvent = vi.fn();
+    vi.stubGlobal("window", {
+      history: { pushState },
+      dispatchEvent,
+    });
+
+    pindahKeRute("beranda", "jenis-buah");
+
+    expect(pushState).toHaveBeenCalledWith({}, "", "/#jenis-buah");
+  });
 });

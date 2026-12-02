@@ -3,6 +3,7 @@ import { KAMUS_MODAL_INFORMASI } from "./data/kontenFruitscan";
 import { BagianDeteksiBuah } from "./komponen/BagianDeteksiBuah";
 import { BilahNavigasi } from "./komponen/BilahNavigasi";
 import { HalamanBeranda } from "./halaman/HalamanBeranda";
+import { HalamanDeteksi } from "./halaman/HalamanDeteksi";
 import { BacaRute, pindahKeRute, type NamaRute } from "./rute";
 
 export function App() {
@@ -22,6 +23,7 @@ export function App() {
     };
 
     window.addEventListener("popstate", saatRuteBerubah);
+    saatRuteBerubah();
     return () => window.removeEventListener("popstate", saatRuteBerubah);
   }, []);
 
@@ -32,18 +34,18 @@ export function App() {
 
   if (rute === "deteksi") {
     return (
-      <div className="wadah-fruitscan">
-        <BilahNavigasi />
+      <div className="wadah-kopivision">
+        <BilahNavigasi ruteAktif="deteksi" saatPindah={pindahKeRute} />
         <main>
-          <BagianDeteksiBuah />
+          <HalamanDeteksi saatKembali={() => pindahKeRute("beranda")} />
         </main>
       </div>
     );
   }
 
   return (
-    <div className="wadah-fruitscan">
-      <BilahNavigasi />
+    <div className="wadah-kopivision">
+      <BilahNavigasi ruteAktif="beranda" saatPindah={pindahKeRute} />
       <main>
         <HalamanBeranda
           saatPindah={bukaDeteksi}

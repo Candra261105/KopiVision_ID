@@ -8,8 +8,14 @@ import {
   IkonTentangKami,
   LogoKopiVision,
 } from "./IkonVektor";
+import type { NamaRute } from "../rute";
 
 type IdSeksi = TautanNavigasi["id"];
+
+interface PropertiBilahNavigasi {
+  ruteAktif?: NamaRute;
+  saatPindah?: (rute: NamaRute, bagian?: string) => void;
+}
 
 function pilihIkonNav(id: IdSeksi) {
   switch (id) {
@@ -26,8 +32,8 @@ function pilihIkonNav(id: IdSeksi) {
   }
 }
 
-export function BilahNavigasi() {
-  const [seksiAktif, setSeksiAktif] = useState<IdSeksi>("beranda");
+export function BilahNavigasi({ ruteAktif = "beranda", saatPindah }: PropertiBilahNavigasi) {
+  const [seksiAktif, setSeksiAktif] = useState<IdSeksi>(ruteAktif === "deteksi" ? "deteksi" : "beranda");
   const [menuTerbuka, setMenuTerbuka] = useState(false);
 
   useEffect(() => {
@@ -58,8 +64,30 @@ export function BilahNavigasi() {
     return () => pengamat.disconnect();
   }, []);
 
-  function tanganiKlikTautan(id: IdSeksi) {
+  function hrefUntuk(id: IdSeksi): string {
+    if (id === "deteksi") return "/deteksi";
+    if (ruteAktif === "deteksi") return id === "beranda" ? "/" : `/#${id}`;
+    return `#${id}`;
+  }
+
+  function tanganiKlikTautan(event: React.MouseEvent<HTMLAnchorElement>, id: IdSeksi) {
+    if (id === "deteksi") {
+      event.preventDefault();
+      saatPindah?.("deteksi");
+    } else if (ruteAktif === "deteksi") {
+      event.preventDefault();
+      saatPindah?.("beranda", id === "beranda" ? undefined : id);
+    }
     setSeksiAktif(id);
+    setMenuTerbuka(false);
+  }
+
+  function tanganiKlikMerek(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (ruteAktif === "deteksi") {
+      event.preventDefault();
+      saatPindah?.("beranda");
+    }
+    setSeksiAktif("beranda");
     setMenuTerbuka(false);
   }
 
@@ -67,9 +95,9 @@ export function BilahNavigasi() {
     <header className="pembungkus-nav">
       <nav className="bilah-nav" aria-label="Navigasi utama KopiVision ID">
         <a
-          href="#beranda"
+          href={ruteAktif === "deteksi" ? "/" : "#beranda"}
           className="tautan-merek"
-          onClick={() => tanganiKlikTautan("beranda")}
+          onClick={(event) => tanganiKlikMerek(event)}
         >
           <LogoKopiVision />
         </a>
@@ -80,10 +108,10 @@ export function BilahNavigasi() {
             return (
               <li key={item.id}>
                 <a
-                  href={`#${item.id}`}
+                  href={hrefUntuk(item.id)}
                   className={`tautan-nav${aktif ? " aktif" : ""}`}
                   aria-current={aktif ? "page" : undefined}
-                  onClick={() => tanganiKlikTautan(item.id)}
+                  onClick={(event) => tanganiKlikTautan(event, item.id)}
                 >
                   <span style={{ color: aktif ? "#1B5E27" : "#30422E", display: "inline-flex" }}>
                     {pilihIkonNav(item.id)}
@@ -129,9 +157,9 @@ export function BilahNavigasi() {
             return (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={hrefUntuk(item.id)}
                 className={`tautan-nav${aktif ? " aktif" : ""}`}
-                onClick={() => tanganiKlikTautan(item.id)}
+                onClick={(event) => tanganiKlikTautan(event, item.id)}
               >
                 {pilihIkonNav(item.id)}
                 <span>{item.label}</span>
