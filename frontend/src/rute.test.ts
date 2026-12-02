@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BacaRute, pindahKeRute } from "./rute";
+import { BacaRute, gulirKeBagian, judulUntukRute, pindahKeRute } from "./rute";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -37,5 +37,21 @@ describe("rute KopiVision ID", () => {
     pindahKeRute("beranda", "jenis-buah");
 
     expect(pushState).toHaveBeenCalledWith({}, "", "/#jenis-buah");
+  });
+
+  it("menggulir ke anchor setelah landing selesai dirender", () => {
+    const scrollIntoView = vi.fn();
+    const getElementById = vi.fn(() => ({ scrollIntoView }));
+    vi.stubGlobal("document", { getElementById });
+
+    gulirKeBagian("jenis-buah");
+
+    expect(getElementById).toHaveBeenCalledWith("jenis-buah");
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
+  });
+
+  it("memberi judul dokumen sesuai halaman aktif", () => {
+    expect(judulUntukRute("beranda")).toBe("KopiVision ID — Membaca Kematangan Buah Kopi");
+    expect(judulUntukRute("deteksi")).toBe("Deteksi Buah Kopi — KopiVision ID");
   });
 });

@@ -4,7 +4,7 @@ import { BagianDeteksiBuah } from "./komponen/BagianDeteksiBuah";
 import { BilahNavigasi } from "./komponen/BilahNavigasi";
 import { HalamanBeranda } from "./halaman/HalamanBeranda";
 import { HalamanDeteksi } from "./halaman/HalamanDeteksi";
-import { BacaRute, pindahKeRute, type NamaRute } from "./rute";
+import { BacaRute, gulirKeBagian, judulUntukRute, pindahKeRute, type NamaRute } from "./rute";
 
 export function App() {
   const [rute, setRute] = useState<NamaRute>(() => BacaRute());
@@ -27,16 +27,35 @@ export function App() {
     return () => window.removeEventListener("popstate", saatRuteBerubah);
   }, []);
 
+  useEffect(() => {
+    document.title = judulUntukRute(rute);
+  }, [rute]);
+
+  useEffect(() => {
+    if (rute !== "beranda" || !window.location.hash) return;
+    const bagian = decodeURIComponent(window.location.hash.slice(1));
+    const frame = window.requestAnimationFrame(() => gulirKeBagian(bagian));
+    return () => window.cancelAnimationFrame(frame);
+  }, [rute]);
+
   function bukaDeteksi() {
     pindahKeRute("deteksi");
     setRute("deteksi");
   }
 
+  function pindahDariNavigasi(ruteBerikutnya: NamaRute, bagian?: string) {
+    pindahKeRute(ruteBerikutnya, bagian);
+    if (ruteBerikutnya === "beranda" && bagian) {
+      window.requestAnimationFrame(() => gulirKeBagian(bagian));
+    }
+  }
+
   if (rute === "deteksi") {
     return (
       <div className="wadah-kopivision">
-        <BilahNavigasi ruteAktif="deteksi" saatPindah={pindahKeRute} />
-        <main>
+        <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
+        <BilahNavigasi ruteAktif="deteksi" saatPindah={pindahDariNavigasi} />
+        <main id="konten-utama">
           <HalamanDeteksi saatKembali={() => pindahKeRute("beranda")} />
         </main>
       </div>
@@ -45,8 +64,9 @@ export function App() {
 
   return (
     <div className="wadah-kopivision">
+      <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
       <BilahNavigasi ruteAktif="beranda" saatPindah={pindahKeRute} />
-      <main>
+      <main id="konten-utama">
         <HalamanBeranda
           saatPindah={bukaDeteksi}
           itemModal={itemModalAktif}
