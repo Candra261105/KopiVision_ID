@@ -1,6 +1,6 @@
 import React from "react";
 import { WARNA_KELAS, ambilLabelSingkat } from "../api";
-import { bentukTitikSvg, hitungTitikTengah } from "../lib/bantuDeteksi";
+import { bentukTitikSvg } from "../lib/bantuDeteksi";
 import type { ObjekKopi, RuangWarna } from "../tipe";
 
 interface PropertiKanvasSegmentasi {
@@ -41,7 +41,6 @@ export function KanvasSegmentasi({
             const warna = WARNA_KELAS[hasilRuang.kelas_kode];
             const terpilih = objek.id === idTerpilih;
             const titik = bentukTitikSvg(objek.poligon);
-            const pusat = hitungTitikTengah(objek.poligon);
             const labelSingkat = ambilLabelSingkat(hasilRuang.kelas_kode);
 
             return (
@@ -50,6 +49,7 @@ export function KanvasSegmentasi({
                 role="button"
                 tabIndex={0}
                 aria-label={`Buah #${objek.id}, ${labelSingkat}, kepercayaan ${objek.confidence_pct}%`}
+                data-terpilih={terpilih}
                 onClick={() => saatPilihObjek(objek.id)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
@@ -61,29 +61,12 @@ export function KanvasSegmentasi({
                 <polygon
                   points={titik}
                   className="poligon-kopi"
-                  fill={warna}
-                  fillOpacity={terpilih ? 0.52 : 0.36}
-                  stroke={terpilih ? "#FFFFFF" : warna}
-                  strokeWidth={terpilih ? 3.5 : 2}
+                  fill={terpilih ? warna : "transparent"}
+                  fillOpacity={terpilih ? 0.34 : 0}
+                  stroke={terpilih ? "#FFF7E8" : warna}
+                  strokeOpacity={terpilih ? 1 : 0.72}
+                  strokeWidth={terpilih ? 4 : 1.6}
                 />
-                <circle
-                  cx={pusat.x}
-                  cy={pusat.y}
-                  r={terpilih ? 13 : 11}
-                  fill={terpilih ? "#1B5E27" : "rgba(18, 28, 18, 0.85)"}
-                  stroke="#FFFFFF"
-                  strokeWidth={1.6}
-                />
-                <text
-                  x={pusat.x}
-                  y={pusat.y + 4}
-                  textAnchor="middle"
-                  fill="#FFFFFF"
-                  fontSize="11"
-                  fontWeight="800"
-                >
-                  {objek.id}
-                </text>
               </g>
             );
           })}
