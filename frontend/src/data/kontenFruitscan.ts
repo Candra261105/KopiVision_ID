@@ -67,33 +67,6 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
   },
 ];
 
-export const FOTO_CONTOH_PCT = [
-  {
-    id: "contoh-1",
-    label: "Contoh 1",
-    namaBerkas: "contoh_1.jpg",
-    url: "/media/contoh_pct/contoh_1.jpg",
-  },
-  {
-    id: "contoh-2",
-    label: "Contoh 2",
-    namaBerkas: "contoh_2.jpg",
-    url: "/media/contoh_pct/contoh_2.jpg",
-  },
-  {
-    id: "contoh-3",
-    label: "Contoh 3",
-    namaBerkas: "contoh_3.jpg",
-    url: "/media/contoh_pct/contoh_3.jpg",
-  },
-  {
-    id: "contoh-4",
-    label: "Contoh 4",
-    namaBerkas: "contoh_4.jpg",
-    url: "/media/contoh_pct/contoh_4.jpg",
-  },
-] as const;
-
 export const DAFTAR_ANGGOTA: DataAnggota[] = [
   { nama: "NAMA", npm: "NPM" },
   { nama: "NAMA", npm: "NPM" },

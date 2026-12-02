@@ -62,19 +62,3 @@ export async function deteksiGambar(
   return (await respons.json()) as ResponsDeteksi;
 }
 
-export async function deteksiDariUrlContoh(
-  urlGambar: string,
-  namaBerkas: string,
-  metodeDenoise: MetodeDenoise = "median",
-  signal?: AbortSignal,
-): Promise<ResponsDeteksi> {
-  const responsGambar = await fetch(urlGambar, { signal });
-  if (!responsGambar.ok) {
-    throw new Error(`Gagal memuat foto contoh (${responsGambar.status}).`);
-  }
-  const blob = await responsGambar.blob();
-  const berkas = new File([blob], namaBerkas, {
-    type: blob.type || "image/jpeg",
-  });
-  return deteksiGambar(berkas, metodeDenoise, namaBerkas, signal);
-}

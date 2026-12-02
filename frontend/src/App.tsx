@@ -1,13 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { KAMUS_MODAL_INFORMASI } from "./data/kontenFruitscan";
-import { BagianAnggota } from "./komponen/BagianAnggota";
-import { BagianBeranda } from "./komponen/BagianBeranda";
 import { BagianDeteksiBuah } from "./komponen/BagianDeteksiBuah";
-import { BagianFaseKopi } from "./komponen/BagianFaseKopi";
-import { BagianKopiArabika } from "./komponen/BagianKopiArabika";
-import { BagianTentangKami } from "./komponen/BagianTentangKami";
 import { BilahNavigasi } from "./komponen/BilahNavigasi";
-import { ModalInformasi } from "./komponen/ModalInformasi";
+import { HalamanBeranda } from "./halaman/HalamanBeranda";
 import { BacaRute, pindahKeRute, type NamaRute } from "./rute";
 
 export function App() {
@@ -49,18 +44,14 @@ export function App() {
   return (
     <div className="wadah-fruitscan">
       <BilahNavigasi />
-
       <main>
-        <BagianBeranda />
-        <BagianKopiArabika saatBukaInfo={setKunciModalAktif} />
-        <BagianFaseKopi />
-        <BagianDeteksiBuah />
-        <BagianAnggota />
+        <HalamanBeranda
+          saatPindah={bukaDeteksi}
+          itemModal={itemModalAktif}
+          saatBukaInfo={setKunciModalAktif}
+          saatTutupInfo={() => setKunciModalAktif(null)}
+        />
       </main>
-
-      <BagianTentangKami saatBukaInfo={setKunciModalAktif} />
-
-      <ModalInformasi item={itemModalAktif} saatTutup={() => setKunciModalAktif(null)} />
     </div>
   );
 }

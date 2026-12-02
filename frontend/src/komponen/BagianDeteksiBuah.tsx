@@ -2,10 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   WARNA_KELAS,
   ambilLabelSingkat,
-  deteksiDariUrlContoh,
   deteksiGambar,
 } from "../api";
-import { FOTO_CONTOH_PCT } from "../data/kontenFruitscan";
 import { hitungRingkasanKelas } from "../lib/bantuDeteksi";
 import type {
   JenisTampilanCitra,
@@ -89,23 +87,6 @@ export function BagianDeteksiBuah() {
       hentikanKamera();
     } catch (err) {
       setPesanGalat(err instanceof Error ? err.message : "Deteksi gambar gagal dijalankan.");
-    } finally {
-      setSedangProses(false);
-    }
-  }
-
-  async function tanganiPilihContoh(url: string, namaBerkas: string) {
-    setSedangProses(true);
-    setPesanGalat(null);
-    try {
-      const hasil = await deteksiDariUrlContoh(url, namaBerkas, metodeDenoise);
-      setHasilDeteksi(hasil);
-      setTampilanCitra("citra_perbaikan");
-      setIdObjekTerpilih(hasil.daftar_objek[0]?.id ?? null);
-      setLabelSumber(namaBerkas);
-      hentikanKamera();
-    } catch (err) {
-      setPesanGalat(err instanceof Error ? err.message : "Gagal memproses foto contoh.");
     } finally {
       setSedangProses(false);
     }
@@ -221,8 +202,8 @@ export function BagianDeteksiBuah() {
                 />
               ) : (
                 <img
-                  src="/media/contoh_pct/contoh_1.jpg"
-                  alt="Contoh buah kopi untuk deteksi"
+                  src="/media/samples/sample-mixed.jpg"
+                  alt="Buah kopi dengan beberapa fase kematangan"
                   loading="lazy"
                 />
               )}
@@ -297,20 +278,6 @@ export function BagianDeteksiBuah() {
                   ))}
                 </div>
 
-                <div className="kelompok-pil-kecil" role="group" aria-label="Coba foto contoh">
-                  <span className="label-kecil-deteksi">Coba Foto Contoh:</span>
-                  {FOTO_CONTOH_PCT.map((contoh) => (
-                    <button
-                      key={contoh.id}
-                      type="button"
-                      className="pil-opsi-kecil"
-                      disabled={sedangProses}
-                      onClick={() => void tanganiPilihContoh(contoh.url, contoh.namaBerkas)}
-                    >
-                      {contoh.label}
-                    </button>
-                  ))}
-                </div>
               </div>
 
               {pesanGalat ? (
@@ -536,7 +503,7 @@ export function BagianDeteksiBuah() {
                       Tidak Ada Buah Terdeteksi
                     </h3>
                     <p style={{ margin: 0 }}>
-                      Model YOLO26n-seg tidak menemukan buah kopi pada ambang confidence 0.45. Coba foto yang lebih dekat dan terang, atau gunakan foto contoh.
+                       Model YOLO26n-seg tidak menemukan buah kopi pada ambang confidence 0.45. Coba foto yang lebih dekat dan terang.
                     </p>
                   </div>
                 )}

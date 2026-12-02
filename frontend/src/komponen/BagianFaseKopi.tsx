@@ -24,7 +24,7 @@ export function BagianFaseKopi() {
                 <div className="bingkai-daun-fase">
                   <img
                     src={fase.gambar}
-                    alt={`Contoh buah kopi fase ${fase.judul}`}
+                    alt={`Buah kopi fase ${fase.judul}`}
                     loading="lazy"
                   />
                 </div>
