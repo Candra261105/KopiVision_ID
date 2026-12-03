@@ -1,4 +1,4 @@
-# Product
+# Product: KopiVision ID
 
 <!-- impeccable:product-schema 1 -->
 
@@ -12,7 +12,7 @@ Petani kopi, penguji mutu panen, mahasiswa/peneliti mata kuliah Pengolahan Citra
 
 ## Product Purpose
 
-FRUITSCAN mendeteksi buah kopi pada gambar menggunakan model segmentasi instance YOLO26n-seg (`best.pt`) lalu menentukan tingkat kematangan tiap buah menjadi 5 kelas (`unripe`, `semi_ripe`, `ripe`, `overripe`, `dry`) melalui perbaikan citra adaptif berbasis grayscale dan perbandingan tiga ruang warna (RGB, HSV, CIELAB).
+KopiVision ID mendeteksi buah kopi pada gambar menggunakan model segmentasi instance YOLO26n-seg (`best.pt`) lalu menentukan tingkat kematangan tiap buah menjadi 5 kelas (`unripe`, `semi_ripe`, `ripe`, `overripe`, `dry`) melalui perbaikan citra adaptif berbasis grayscale dan perbandingan tiga ruang warna (RGB, HSV, CIELAB).
 
 ## Positioning
 
@@ -32,7 +32,7 @@ Menggabungkan segmentasi poligon per buah (1 kelas `kopi`) dengan analisis warna
 
 ## Brand Commitments
 
-- Merek antarmuka: `FRUITSCAN` dengan identitas visual sesuai mockup `ui_ux_design/1.jpg`–`6.jpg` (pil navigasi mengambang putih, latar hijau sage `#EBF4D7`, aksen hijau hutan `#1B5E27` dan hijau limau `#74CE20`).
+- Merek antarmuka: `KopiVision ID` dengan landing editorial coffee-brand yang memakai foto kopi lokal, navigasi mengambang, palet espresso-krema-hijau, dan workspace deteksi terpisah di `/deteksi`.
 - Penamaan di seluruh kode sumber (komponen, fungsi, kelas CSS, variabel, skema) menggunakan Bahasa Indonesia yang umum, ringkas, dan mudah dibaca.
 
 ## Evidence on Hand
@@ -43,6 +43,6 @@ Menggabungkan segmentasi poligon per buah (1 kelas `kopi`) dengan analisis warna
 ## Product Principles
 
 1. Hasil deteksi dan angka metrik pada web harus sama persis dengan output notebook `PROGRES PROYEK PCT`.
-2. Tampilan antarmuka mengikuti struktur, warna, tipografi, dan tata letak `ui_ux_design/1.jpg`–`6.jpg` secara bersih dengan aset vektor SVG.
+2. Landing menjelaskan proses sebelum mengarahkan pengguna ke workspace `/deteksi`, sedangkan pipeline backend dan format respons tetap sama.
 3. Kode dibuat ringkas, berbahasa Indonesia yang alami, mudah dipelihara, dan bebas abstraksi berlebihan.
 4. Gerak scroll memakai native scroll yang ringan; micro-parallax hanya dipakai tipis pada latar Hero dan menghormati `prefers-reduced-motion`.

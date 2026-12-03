@@ -18,6 +18,7 @@ describe("rute KopiVision ID", () => {
     vi.stubGlobal("window", {
       history: { pushState },
       dispatchEvent,
+      location: { pathname: "/", hash: "" },
     });
 
     pindahKeRute("deteksi");
@@ -26,12 +27,28 @@ describe("rute KopiVision ID", () => {
     expect(dispatchEvent).toHaveBeenCalledWith(expect.any(Event));
   });
 
+  it("tidak menambah history entry ketika route target sudah aktif", () => {
+    const pushState = vi.fn();
+    const dispatchEvent = vi.fn();
+    vi.stubGlobal("window", {
+      history: { pushState },
+      dispatchEvent,
+      location: { pathname: "/deteksi", hash: "" },
+    });
+
+    pindahKeRute("deteksi");
+
+    expect(pushState).not.toHaveBeenCalled();
+    expect(dispatchEvent).not.toHaveBeenCalled();
+  });
+
   it("dapat mengarahkan ke section landing dari route lain", () => {
     const pushState = vi.fn();
     const dispatchEvent = vi.fn();
     vi.stubGlobal("window", {
       history: { pushState },
       dispatchEvent,
+      location: { pathname: "/deteksi", hash: "" },
     });
 
     pindahKeRute("beranda", "jenis-buah");
@@ -48,6 +65,19 @@ describe("rute KopiVision ID", () => {
 
     expect(getElementById).toHaveBeenCalledWith("jenis-buah");
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
+  });
+
+  it("menggulir tanpa animasi ketika reduced motion aktif", () => {
+    const scrollIntoView = vi.fn();
+    const getElementById = vi.fn(() => ({ scrollIntoView }));
+    vi.stubGlobal("window", {
+      matchMedia: vi.fn(() => ({ matches: true })),
+    });
+    vi.stubGlobal("document", { getElementById });
+
+    gulirKeBagian("jenis-buah");
+
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
   });
 
   it("memberi judul dokumen sesuai halaman aktif", () => {

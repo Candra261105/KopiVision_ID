@@ -12,6 +12,10 @@ import type { NamaRute } from "../rute";
 
 type IdSeksi = TautanNavigasi["id"];
 
+export function seksiAwalUntukRute(rute: NamaRute): IdSeksi {
+  return rute === "deteksi" ? "deteksi" : "beranda";
+}
+
 interface PropertiBilahNavigasi {
   ruteAktif?: NamaRute;
   saatPindah?: (rute: NamaRute, bagian?: string) => void;
@@ -33,10 +37,16 @@ function pilihIkonNav(id: IdSeksi) {
 }
 
 export function BilahNavigasi({ ruteAktif = "beranda", saatPindah }: PropertiBilahNavigasi) {
-  const [seksiAktif, setSeksiAktif] = useState<IdSeksi>(ruteAktif === "deteksi" ? "deteksi" : "beranda");
+  const [seksiAktif, setSeksiAktif] = useState<IdSeksi>(() => seksiAwalUntukRute(ruteAktif));
   const [menuTerbuka, setMenuTerbuka] = useState(false);
 
   useEffect(() => {
+    setSeksiAktif(seksiAwalUntukRute(ruteAktif));
+  }, [ruteAktif]);
+
+  useEffect(() => {
+    if (ruteAktif === "deteksi") return;
+
     const elemenSeksi = DAFTAR_NAVIGASI.map((item) =>
       document.getElementById(item.id),
     ).filter((el): el is HTMLElement => el !== null);
@@ -62,7 +72,7 @@ export function BilahNavigasi({ ruteAktif = "beranda", saatPindah }: PropertiBil
 
     elemenSeksi.forEach((el) => pengamat.observe(el));
     return () => pengamat.disconnect();
-  }, []);
+  }, [ruteAktif]);
 
   function hrefUntuk(id: IdSeksi): string {
     if (id === "deteksi") return "/deteksi";
@@ -71,6 +81,12 @@ export function BilahNavigasi({ ruteAktif = "beranda", saatPindah }: PropertiBil
   }
 
   function tanganiKlikTautan(event: React.MouseEvent<HTMLAnchorElement>, id: IdSeksi) {
+    if (id === "deteksi" && ruteAktif === "deteksi") {
+      event.preventDefault();
+      setMenuTerbuka(false);
+      return;
+    }
+
     if (id === "deteksi") {
       event.preventDefault();
       saatPindah?.("deteksi");
@@ -113,7 +129,12 @@ export function BilahNavigasi({ ruteAktif = "beranda", saatPindah }: PropertiBil
                   aria-current={aktif ? "page" : undefined}
                   onClick={(event) => tanganiKlikTautan(event, item.id)}
                 >
-                  <span style={{ color: aktif ? "#1B5E27" : "#30422E", display: "inline-flex" }}>
+                  <span
+                    style={{
+                      color: aktif ? "var(--warna-limau)" : "var(--warna-muted)",
+                      display: "inline-flex",
+                    }}
+                  >
                     {pilihIkonNav(item.id)}
                   </span>
                   <span>{item.label}</span>

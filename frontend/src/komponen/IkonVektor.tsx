@@ -17,8 +17,8 @@ export function LogoKopiVision({ className = "" }: PropertiIkon) {
         fill="none"
         aria-hidden="true"
       >
-        <path d="M32 11C35 6 42 4 47 6C45 12 39 15 32 11Z" fill="#74CE20" />
-        <path d="M32 11C33 7 35 5 38 3" stroke="#5F7D2C" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M32 11C35 6 42 4 47 6C45 12 39 15 32 11Z" fill="var(--warna-limau)" />
+        <path d="M32 11C33 7 35 5 38 3" stroke="var(--warna-hijau)" strokeWidth="2.5" strokeLinecap="round" />
         <path d="M13 28H48V42C48 50 42 55 30.5 55C19 55 13 50 13 42V28Z" fill="#6B3E26" />
         <path d="M13 31H48" stroke="#F5E6C8" strokeWidth="3" />
         <path d="M48 34H52C57 34 59 38 57 42C55 46 52 47 48 46" stroke="#6B3E26" strokeWidth="3.5" fill="none" />
@@ -32,14 +32,12 @@ export function LogoKopiVision({ className = "" }: PropertiIkon) {
           lineHeight: 1,
         }}
       >
-        <span style={{ color: "#1B5E27" }}>Kopi</span>
-        <span style={{ color: "#6B3E26" }}>Vision ID</span>
+        <span style={{ color: "var(--warna-hijau-tua)" }}>Kopi</span>
+        <span style={{ color: "var(--warna-cokelat)" }}>Vision ID</span>
       </span>
     </span>
   );
 }
-
-export const LogoFruitscan = LogoKopiVision;
 
 export function IkonBeranda() {
   return (
@@ -91,9 +89,9 @@ export function IkonTentangKami() {
 export function IkonKacaPembesar() {
   return (
     <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="29" cy="19" r="11" stroke="#74CE20" strokeWidth="4" />
-      <circle cx="29" cy="19" r="7.2" stroke="#1B5E27" strokeWidth="1.5" strokeOpacity="0.35" />
-      <path d="M21 27L10 38" stroke="#74CE20" strokeWidth="5.5" strokeLinecap="round" />
+      <circle cx="29" cy="19" r="11" stroke="var(--warna-limau)" strokeWidth="4" />
+      <circle cx="29" cy="19" r="7.2" stroke="var(--warna-hijau-tua)" strokeWidth="1.5" strokeOpacity="0.35" />
+      <path d="M21 27L10 38" stroke="var(--warna-limau)" strokeWidth="5.5" strokeLinecap="round" />
     </svg>
   );
 }
@@ -103,8 +101,8 @@ export function IkonPetir() {
     <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <path
         d="M27 5L11 26H23L20 43L37 21H25L27 5Z"
-        fill="#74CE20"
-        stroke="#74CE20"
+        fill="var(--warna-limau)"
+        stroke="var(--warna-limau)"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
@@ -117,13 +115,13 @@ export function IkonPerisai() {
     <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <path
         d="M24 6L9 12V23C9 32.5 15.4 40.3 24 43C32.6 40.3 39 32.5 39 23V12L24 6Z"
-        stroke="#74CE20"
+        stroke="var(--warna-limau)"
         strokeWidth="3.6"
         strokeLinejoin="round"
       />
       <path
         d="M17.5 24.5L22 29L31 19"
-        stroke="#74CE20"
+        stroke="var(--warna-limau)"
         strokeWidth="3.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -141,7 +139,7 @@ export function IkonUnggah() {
       />
       <path
         d="M12 10.5V16.5M12 10.5L9.5 13M12 10.5L14.5 13"
-        stroke="#74CE20"
+        stroke="var(--warna-limau)"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -157,8 +155,8 @@ export function IkonKamera() {
         d="M4 7.5C4 6.4 4.9 5.5 6 5.5H8.3L9.6 4H14.4L15.7 5.5H18C19.1 5.5 20 6.4 20 7.5V18C20 19.1 19.1 20 18 20H6C4.9 20 4 19.1 4 18V7.5Z"
         fill="#FFFFFF"
       />
-      <circle cx="12" cy="12.8" r="3.4" fill="#1B5E27" />
-      <circle cx="17.2" cy="8.5" r="0.9" fill="#1B5E27" />
+      <circle cx="12" cy="12.8" r="3.4" fill="var(--warna-hijau-tua)" />
+      <circle cx="17.2" cy="8.5" r="0.9" fill="var(--warna-hijau-tua)" />
     </svg>
   );
 }
@@ -185,11 +183,11 @@ export function IlustrasiKartuAnggota() {
       />
       <path
         d="M0 132C35 124 68 128 102 139C135 150 168 134 200 138V200H0V132Z"
-        fill="#99CA4E"
+        fill="var(--warna-limau)"
       />
       <path
         d="M0 156C40 166 72 152 110 144C146 136 174 146 200 154V200H0V156Z"
-        fill="#5F7D2C"
+        fill="var(--warna-hijau)"
       />
     </svg>
   );

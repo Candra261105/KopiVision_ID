@@ -74,6 +74,10 @@ describe("KanvasSegmentasi", () => {
     expect((markup.match(/<polygon/g) ?? []).length).toBe(2);
     expect(markup).toContain('data-terpilih="true"');
     expect(markup).toContain('data-terpilih="false"');
+    expect(markup).toContain('role="group"');
+    expect(markup).not.toContain('role="img"');
+    expect(markup).toMatch(/<polygon[^>]*fill="none"/g);
+    expect(markup).not.toContain("fill-opacity");
     expect(markup).not.toContain("<circle");
     expect(markup).not.toContain("<text");
     expect(markup).not.toContain("<rect");

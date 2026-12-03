@@ -13,11 +13,18 @@ export function BacaRute(pathname = window.location.pathname): NamaRute {
 export function pindahKeRute(rute: NamaRute, bagian?: string): void {
   const pathname = rute === "deteksi" ? "/deteksi" : "/";
   const hash = rute === "beranda" && bagian ? `#${bagian}` : "";
-  window.history.pushState({}, "", `${pathname}${hash}`);
+  const tujuan = `${pathname}${hash}`;
+  if (`${window.location.pathname}${window.location.hash}` === tujuan) return;
+  window.history.pushState({}, "", tujuan);
   window.dispatchEvent(new Event("popstate"));
 }
 
 export function gulirKeBagian(bagian: string): void {
   const target = document.getElementById(bagian);
-  target?.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!target) return;
+
+  const kurangiGerak =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ behavior: kurangiGerak ? "auto" : "smooth", block: "start" });
 }

@@ -49,10 +49,14 @@ export function BagianDeteksiBuah() {
   const inputKameraRef = useRef<HTMLInputElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const mountedRef = useRef(false);
+  const permintaanKameraRef = useRef(0);
+  const sedangBukaKameraRef = useRef(false);
 
   const [sedangProses, setSedangProses] = useState(false);
   const [pesanGalat, setPesanGalat] = useState<string | null>(null);
   const [kameraAktif, setKameraAktif] = useState(false);
+  const [fallbackKameraTampil, setFallbackKameraTampil] = useState(false);
   const [metodeDenoise, setMetodeDenoise] = useState<MetodeDenoise>("median");
   const [tampilanCitra, setTampilanCitra] = useState<JenisTampilanCitra>("citra_perbaikan");
   const [ruangWarna, setRuangWarna] = useState<RuangWarna>("RGB");
@@ -60,19 +64,26 @@ export function BagianDeteksiBuah() {
   const [idObjekTerpilih, setIdObjekTerpilih] = useState<number | null>(null);
   const [labelSumber, setLabelSumber] = useState<string>("");
 
+  function hentikanStream(stream: MediaStream | null) {
+    stream?.getTracks().forEach((track) => track.stop());
+  }
+
   const hentikanKamera = () => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((track) => track.stop());
-      streamRef.current = null;
-    }
+    permintaanKameraRef.current += 1;
+    sedangBukaKameraRef.current = false;
+    hentikanStream(streamRef.current);
+    streamRef.current = null;
     setKameraAktif(false);
   };
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach((track) => track.stop());
-      }
+      mountedRef.current = false;
+      permintaanKameraRef.current += 1;
+      sedangBukaKameraRef.current = false;
+      hentikanStream(streamRef.current);
+      streamRef.current = null;
     };
   }, []);
 
@@ -100,23 +111,39 @@ export function BagianDeteksiBuah() {
   }
 
   async function tanganiBukaKamera() {
+    if (sedangBukaKameraRef.current) return;
+
     setPesanGalat(null);
+    setFallbackKameraTampil(false);
     if (!navigator.mediaDevices?.getUserMedia) {
       setPesanGalat(pesanKameraFallback(false));
-      inputKameraRef.current?.click();
+      setFallbackKameraTampil(true);
       return;
     }
 
+    sedangBukaKameraRef.current = true;
+    const nomorPermintaan = ++permintaanKameraRef.current;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: "environment" } },
         audio: false,
       });
+
+      if (!mountedRef.current || nomorPermintaan !== permintaanKameraRef.current) {
+        hentikanStream(stream);
+        return;
+      }
+
+      hentikanStream(streamRef.current);
       streamRef.current = stream;
       setKameraAktif(true);
+      setFallbackKameraTampil(false);
     } catch {
+      if (!mountedRef.current || nomorPermintaan !== permintaanKameraRef.current) return;
       setPesanGalat(PESAN_KAMERA_GAGAL);
-      inputKameraRef.current?.click();
+      setFallbackKameraTampil(true);
+    } finally {
+      sedangBukaKameraRef.current = false;
     }
   }
 
@@ -271,13 +298,14 @@ export function BagianDeteksiBuah() {
                 )}
               </div>
 
-               <div className="panel-opsi-deteksi">
+              <div className="panel-opsi-deteksi">
                 <div className="kelompok-pil-kecil" role="group" aria-label="Metode denoise">
                   <span className="label-kecil-deteksi">Denoise:</span>
                   {DAFTAR_DENOISE.map((opsi) => (
                     <button
                       key={opsi.nilai}
                       type="button"
+                      aria-pressed={metodeDenoise === opsi.nilai}
                       className={`pil-opsi-kecil${metodeDenoise === opsi.nilai ? " aktif" : ""}`}
                       disabled={sedangProses}
                       onClick={() => setMetodeDenoise(opsi.nilai)}
@@ -286,16 +314,35 @@ export function BagianDeteksiBuah() {
                     </button>
                   ))}
                 </div>
+              </div>
+              <p className="catatan-fallback-kamera">
+                Jika kamera tidak tersedia, Anda tetap dapat memilih foto dari perangkat.
+              </p>
 
-                </div>
-                <p className="catatan-fallback-kamera">
-                  Jika kamera tidak tersedia, Anda tetap dapat memilih foto dari perangkat.
-                </p>
-
-                {pesanGalat ? (
-                <div className="kotak-galat-deteksi" role="alert">
-                  {pesanGalat}
-                </div>
+              {pesanGalat ? (
+                <>
+                  <div className="kotak-galat-deteksi" role="alert">
+                    {pesanGalat}
+                  </div>
+                  {fallbackKameraTampil ? (
+                    <div className="baris-tombol-deteksi">
+                      <button
+                        type="button"
+                        className="tombol-aksi-hijau"
+                        onClick={() => inputKameraRef.current?.click()}
+                      >
+                        Gunakan Kamera Perangkat
+                      </button>
+                      <button
+                        type="button"
+                        className="tombol-aksi-hijau"
+                        onClick={() => inputFileRef.current?.click()}
+                      >
+                        Pilih Foto dari Perangkat
+                      </button>
+                    </div>
+                  ) : null}
+                </>
               ) : null}
             </div>
           </div>
@@ -306,7 +353,7 @@ export function BagianDeteksiBuah() {
                 <h2 id="judul-deteksi-buah" className="judul-seksi-kiri" style={{ marginBottom: "4px" }}>
                   Hasil Deteksi Buah Kopi
                 </h2>
-                <p style={{ margin: 0, color: "var(--warna-teks-sekunder)", fontWeight: 600 }}>
+                <p style={{ margin: 0, color: "var(--warna-muted)", fontWeight: 600 }}>
                   Sumber: {labelSumber || "Unggahan pengguna"} · {hasilDeteksi.daftar_objek.length} buah kopi terdeteksi
                 </p>
               </div>
@@ -346,6 +393,7 @@ export function BagianDeteksiBuah() {
                   <button
                     key={item.kunci}
                     type="button"
+                    aria-pressed={tampilanCitra === item.kunci}
                     className={`pil-opsi-kecil${tampilanCitra === item.kunci ? " aktif" : ""}`}
                     onClick={() => setTampilanCitra(item.kunci)}
                   >
@@ -354,14 +402,13 @@ export function BagianDeteksiBuah() {
                 ))}
               </div>
 
-              <div className="kelompok-pil-kecil" role="tablist" aria-label="Metode ruang warna">
+              <div className="kelompok-pil-kecil" role="group" aria-label="Metode ruang warna">
                 <span className="label-kecil-deteksi">Ruang Warna:</span>
                 {DAFTAR_RUANG_WARNA.map((ruang) => (
                   <button
                     key={ruang}
                     type="button"
-                    role="tab"
-                    aria-selected={ruangWarna === ruang}
+                    aria-pressed={ruangWarna === ruang}
                     className={`pil-opsi-kecil${ruangWarna === ruang ? " aktif" : ""}`}
                     onClick={() => setRuangWarna(ruang)}
                   >
@@ -524,7 +571,7 @@ export function BagianDeteksiBuah() {
                       Tidak Ada Buah Terdeteksi
                     </h3>
                     <p style={{ margin: 0 }}>
-                       Model YOLO26n-seg tidak menemukan buah kopi pada ambang confidence 0.45. Coba foto yang lebih dekat dan terang.
+                      Model YOLO26n-seg tidak menemukan buah kopi pada ambang confidence 0.45. Coba foto yang lebih dekat dan terang.
                     </p>
                   </div>
                 )}

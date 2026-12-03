@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import type { ItemInfoModal } from "../tipe";
 
 interface PropertiModalInformasi {
@@ -7,17 +7,54 @@ interface PropertiModalInformasi {
 }
 
 export function ModalInformasi({ item, saatTutup }: PropertiModalInformasi) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const pemicuRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!item) return;
+
+    pemicuRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const ambilFokusabel = () =>
+      dialogRef.current?.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      ) ?? [];
+    const fokusabelAwal = ambilFokusabel()[0];
+    (fokusabelAwal ?? dialogRef.current)?.focus();
 
     const tanganiTombol = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         saatTutup();
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const fokusabel = ambilFokusabel();
+      if (fokusabel.length === 0) {
+        event.preventDefault();
+        dialogRef.current.focus();
+        return;
+      }
+
+      const pertama = fokusabel[0];
+      const terakhir = fokusabel[fokusabel.length - 1];
+      const fokusDiDalam = dialogRef.current.contains(document.activeElement);
+      if (!fokusDiDalam || document.activeElement === dialogRef.current) {
+        event.preventDefault();
+        (event.shiftKey ? terakhir : pertama).focus();
+      } else if (event.shiftKey && document.activeElement === pertama) {
+        event.preventDefault();
+        terakhir.focus();
+      } else if (!event.shiftKey && document.activeElement === terakhir) {
+        event.preventDefault();
+        pertama.focus();
       }
     };
 
     window.addEventListener("keydown", tanganiTombol);
-    return () => window.removeEventListener("keydown", tanganiTombol);
+    return () => {
+      window.removeEventListener("keydown", tanganiTombol);
+      pemicuRef.current?.focus();
+    };
   }, [item, saatTutup]);
 
   if (!item) return null;
@@ -37,6 +74,8 @@ export function ModalInformasi({ item, saatTutup }: PropertiModalInformasi) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="judul-modal-informasi"
+        tabIndex={-1}
+        ref={dialogRef}
       >
         <div className="kepala-modal">
           <div>

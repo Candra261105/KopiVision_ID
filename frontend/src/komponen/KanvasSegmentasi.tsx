@@ -33,7 +33,7 @@ export function KanvasSegmentasi({
           className="lapisan-poligon-svg"
           viewBox={`0 0 ${ukuran.width} ${ukuran.height}`}
           preserveAspectRatio="none"
-          role="img"
+          role="group"
           aria-label="Lapisan poligon segmentasi buah kopi"
         >
           {daftarObjek.map((objek) => {
@@ -61,8 +61,7 @@ export function KanvasSegmentasi({
                 <polygon
                   points={titik}
                   className="poligon-kopi"
-                  fill={terpilih ? warna : "transparent"}
-                  fillOpacity={terpilih ? 0.34 : 0}
+                  fill="none"
                   stroke={terpilih ? "#FFF7E8" : warna}
                   strokeOpacity={terpilih ? 1 : 0.72}
                   strokeWidth={terpilih ? 4 : 1.6}

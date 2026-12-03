@@ -1201,7 +1201,8 @@ footer {
 }
 
 .poligon-kopi {
-  transition: fill-opacity 160ms ease, stroke-width 160ms ease, stroke-opacity 160ms ease;
+  cursor: pointer;
+  transition: stroke-width 160ms ease, stroke-opacity 160ms ease;
 }
 
 .panel-inspeksi-kanan {
@@ -1383,8 +1384,8 @@ footer {
 
 .lapisan-poligon-svg g:focus-visible .poligon-kopi {
   stroke: var(--warna-limau);
-  stroke-width: 5;
   stroke-opacity: 1;
+  stroke-width: 4;
 }
 
 @media (max-width: 1000px) {

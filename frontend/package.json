@@ -1,5 +1,5 @@
 {
-  "name": "fruitscan-frontend",
+  "name": "kopivision-frontend",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0"
+    "@types/react-dom": "19.3.0",
+    "jsdom": "^31.0.1"
   }
 }
