@@ -16,7 +16,8 @@ describe("HalamanBeranda", () => {
     expect(markup).toContain("KopiVision ID");
     expect(markup).toContain("Mulai Deteksi");
     expect(markup).toContain("5 Fase Kematangan Kopi");
-    expect(markup).toContain("Yang akan terbaca");
+    expect(markup).toContain("HASIL YANG DIBACA");
+    expect(markup).toContain("Pratinjau laporan");
     expect(markup).toContain('href="#fase-kopi"');
     expect(markup).not.toContain('type="file"');
     expect(markup).not.toMatch(/Contoh [1-4]/);

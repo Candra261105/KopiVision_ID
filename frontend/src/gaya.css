@@ -913,6 +913,59 @@ footer {
   box-shadow: var(--bayangan-dalam);
 }
 
+.showcase-deteksi-editorial {
+  padding-block: clamp(100px, 14vw, 190px);
+  background: var(--warna-espresso);
+}
+
+.showcase-deteksi-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(420px, 1.16fr);
+  align-items: center;
+  gap: clamp(42px, 8vw, 130px);
+}
+
+.showcase-deteksi-copy h2 {
+  max-width: 620px;
+  margin-top: 20px;
+  font-size: clamp(3.4rem, 6.4vw, 7rem);
+  letter-spacing: -0.075em;
+  line-height: 0.88;
+}
+
+.showcase-deteksi-copy > p {
+  max-width: 430px;
+  margin-top: 28px;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.showcase-deteksi-copy .tombol-utama-kopivision {
+  margin-top: 32px;
+}
+
+.showcase-deteksi-media {
+  min-height: 560px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.showcase-deteksi-media > img {
+  width: 78%;
+  height: 530px;
+  aspect-ratio: auto;
+  border-radius: 0 108px 0 0;
+  object-position: center;
+}
+
+.showcase-deteksi-media .panel-pratinjau-laporan {
+  position: absolute;
+  right: 0;
+  bottom: 30px;
+  z-index: 2;
+}
+
 .panel-hasil-ilustrasi {
   position: absolute;
   right: -28px;
@@ -973,6 +1026,36 @@ footer {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.proses-editorial-viewport {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--warna-hijau-tua) rgba(44, 36, 30, 0.12);
+  scrollbar-width: thin;
+}
+
+.proses-editorial-track {
+  width: max-content;
+  min-width: 100%;
+  padding: 6px 0 22px;
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.proses-editorial-track .kartu-proses-kopivision {
+  width: min(420px, 72vw);
+  min-height: 360px;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 18px;
+  scroll-snap-align: start;
+}
+
+.proses-editorial-track .kartu-proses-kopivision > img {
+  height: 190px;
+  border-radius: 0 54px 0 0;
 }
 
 .kartu-proses-kopivision {
@@ -1835,6 +1918,7 @@ footer {
   .kisi-cerita-kopi,
   .kisi-penjelasan-deteksi,
   .kisi-hero-deteksi,
+  .showcase-deteksi-grid,
   .kisi-deteksi-awal,
   .kisi-kerja-deteksi {
     grid-template-columns: 1fr;
@@ -1843,18 +1927,29 @@ footer {
   .kisi-cerita-kopi,
   .kisi-penjelasan-deteksi,
   .kisi-hero-deteksi,
+  .showcase-deteksi-grid,
   .kisi-deteksi-awal {
     gap: 32px;
   }
 
   .visual-cerita-kopi,
   .visual-hero-deteksi,
+  .showcase-deteksi-media,
   .bingkai-pratinjau-deteksi {
     max-width: 560px;
   }
 
   .visual-penjelasan-deteksi > img {
     aspect-ratio: 4 / 3;
+  }
+
+  .showcase-deteksi-media {
+    min-height: 480px;
+  }
+
+  .showcase-deteksi-media > img {
+    width: 82%;
+    height: 440px;
   }
 
   .panel-hasil-ilustrasi {

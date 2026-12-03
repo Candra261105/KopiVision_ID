@@ -15,7 +15,8 @@ export function BagianProsesKopiVision() {
           <p className="label-bagian-kopivision">DARI FOTO KE HASIL</p>
           <h2 id="judul-proses-kopivision">Setiap warna punya cerita.</h2>
         </div>
-        <div className="kisi-proses-kopivision">
+        <div className="proses-editorial-viewport">
+          <div className="proses-editorial-track">
           {LANGKAH_PROSES.map((langkah) => (
             <article key={langkah.nomor} className="kartu-proses-kopivision">
               <img src={langkah.gambar} alt={langkah.judul} loading="lazy" />
@@ -26,6 +27,7 @@ export function BagianProsesKopiVision() {
               </div>
             </article>
           ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import React from "react";
+import { PanelPratinjauLaporan } from "./PanelPratinjauLaporan";
 
 interface PropertiBagianPenjelasanDeteksi {
   saatPindah: () => void;
@@ -6,31 +7,26 @@ interface PropertiBagianPenjelasanDeteksi {
 
 export function BagianPenjelasanDeteksi({ saatPindah }: PropertiBagianPenjelasanDeteksi) {
   return (
-    <section id="penjelasan-deteksi" className="bagian-penjelasan-deteksi" aria-labelledby="judul-penjelasan-deteksi">
-      <div className="wadah-konten kisi-penjelasan-deteksi">
-        <div className="isi-penjelasan-deteksi">
-          <p className="label-bagian-kopivision">CARA KERJA</p>
-          <h2 id="judul-penjelasan-deteksi">Pilih buah. Jalankan scan. Baca hasilnya.</h2>
+    <section
+      id="penjelasan-deteksi"
+      className="bagian-penjelasan-deteksi showcase-deteksi-editorial"
+      aria-labelledby="judul-penjelasan-deteksi"
+    >
+      <div className="wadah-konten showcase-deteksi-grid">
+        <div className="isi-penjelasan-deteksi showcase-deteksi-copy">
+          <p className="label-bagian-kopivision">HASIL YANG DIBACA</p>
+          <h2 id="judul-penjelasan-deteksi">Lihat buahnya. Baca fasenya.</h2>
           <p>
-            Unggah foto buah kopi dari kebun atau ambil gambar langsung dari kamera. Sistem akan
-            mengikuti bentuk setiap buah, membaca warnanya, lalu menyusun fase kematangan yang perlu
-            Anda periksa.
+            Unggah foto atau gunakan kamera perangkat. KopiVision ID membantu memetakan bentuk tiap
+            buah, membaca warnanya, lalu menyusun informasi kematangan untuk Anda periksa.
           </p>
           <button type="button" className="tombol-utama-kopivision" onClick={saatPindah}>
-            Buka Halaman Deteksi
+            Buka Halaman Deteksi <span aria-hidden="true">↗</span>
           </button>
         </div>
-        <div className="visual-penjelasan-deteksi">
+        <div className="visual-penjelasan-deteksi showcase-deteksi-media">
           <img src="/media/samples/sample-mixed.jpg" alt="Buah kopi dengan beberapa fase kematangan" loading="lazy" />
-          <div className="panel-hasil-ilustrasi">
-            <p>Yang akan terbaca</p>
-            <strong>Buah kopi</strong>
-            <span>Segmentasi per bentuk dan confidence model</span>
-            <strong>Fase kematangan</strong>
-            <span>Mentah, setengah matang, matang, lewat matang, atau kering</span>
-            <strong>Catatan foto</strong>
-            <span>Kecerahan, kontras, ketajaman, dan ruang warna</span>
-          </div>
+          <PanelPratinjauLaporan varian="showcase" />
         </div>
       </div>
     </section>
