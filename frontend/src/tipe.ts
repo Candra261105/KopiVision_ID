@@ -76,4 +76,5 @@ export interface DataFaseKopi {
 export interface DataAnggota {
   nama: string;
   npm: string;
+  foto: string;
 }

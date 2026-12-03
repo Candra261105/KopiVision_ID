@@ -1,178 +1,163 @@
 ---
 name: KopiVision ID
-description: Aplikasi pengolahan citra digital untuk deteksi segmentasi dan klasifikasi kematangan buah kopi berbasis YOLO26n-seg, OpenCV grayscale, dan ruang warna RGB/HSV/CIELAB.
+description: Aplikasi pengolahan citra digital untuk segmentasi dan klasifikasi kematangan buah kopi berbasis YOLO26n-seg, OpenCV, dan ruang warna RGB/HSV/CIELAB.
 colors:
-  krem: "#f5e6c8"
-  krem-lembut: "#fffaf0"
+  ink: "#171310"
+  paper: "#f7f1e4"
+  cream: "#efe4cf"
+  orange: "#cf5a24"
+  orange-terang: "#ef7a3f"
+  green: "#20382a"
+  sage: "#dfe3c8"
   espresso: "#271912"
-  cokelat: "#6b3e26"
-  hijau-hutan: "#214c35"
-  hijau: "#3c7650"
   limau: "#d7e87a"
-  merah-ceri: "#b74735"
-  kuning-matang: "#d79a2b"
-  putih: "#ffffff"
-  teks-ink: "#2c241e"
-  teks-muted: "#75695d"
   kelas-mentah: "rgb(46, 204, 113)"
   kelas-setengah-matang: "rgb(241, 196, 15)"
   kelas-matang: "rgb(231, 76, 60)"
   kelas-lewat-matang: "rgb(142, 68, 173)"
   kelas-kering: "rgb(90, 90, 90)"
 typography:
-  display:
-    fontFamily: "Georgia, Times New Roman, serif"
-    fontSize: "clamp(3.2rem, 8vw, 7.4rem)"
-    fontWeight: 700
-    lineHeight: 0.92
-    letterSpacing: "-0.065em"
-  section:
-    fontFamily: "Georgia, Times New Roman, serif"
-    fontSize: "clamp(2.25rem, 4.2vw, 4rem)"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.055em"
+  poster:
+    fontFamily: "\"Bebas Neue\", \"Arial Narrow\", Impact, sans-serif"
+    fontSize: "clamp(4.3rem, 8.6vw, 9.2rem)"
+    fontWeight: 400
+    lineHeight: 0.8
+    letterSpacing: "0.005em"
+  editorial:
+    fontFamily: "\"Instrument Serif\", Georgia, \"Times New Roman\", serif"
+    fontSize: "0.58em"
+    fontWeight: 400
+    lineHeight: 0.95
+    letterSpacing: "-0.03em"
   body:
-    fontFamily: "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    fontFamily: "Manrope, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.7
   mono:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
-    fontSize: "0.78rem"
-    fontWeight: 700
+    fontFamily: "\"DM Mono\", \"SFMono-Regular\", Consolas, monospace"
+    fontSize: "0.68rem"
+    fontWeight: 500
+    letterSpacing: "0.09em"
 rounded:
-  sm: "10px"
-  md: "18px"
-  lg: "30px"
-  leaf: "10px 84px 10px 10px"
-  phase: "50% 12px 50% 12px"
+  editorial: "0"
   pill: "999px"
+  dot: "50%"
+  hero-photo: "0"
 spacing:
-  sm: "12px"
-  md: "24px"
-  lg: "clamp(34px, 7vw, 110px)"
-  section: "clamp(76px, 10vw, 140px)"
+  container: "min(1440px, calc(100% - clamp(32px, 7vw, 112px)))"
+  section: "clamp(76px, 10vw, 150px)"
+  gap: "clamp(24px, 4vw, 66px)"
 components:
   button-primary:
-    backgroundColor: "{colors.limau}"
-    textColor: "{colors.espresso}"
-    rounded: "{rounded.pill}"
-    minHeight: "48px"
-    padding: "12px 23px"
-  button-secondary:
-    backgroundColor: "{colors.hijau-hutan}"
-    textColor: "{colors.krem-lembut}"
-    rounded: "{rounded.pill}"
-    minHeight: "48px"
-    padding: "11px 18px"
-  nav-pill:
-    backgroundColor: "{colors.putih}"
-    textColor: "{colors.teks-ink}"
-    rounded: "{rounded.pill}"
-    minHeight: "64px"
-    padding: "8px 12px 8px 20px"
-  card-process:
-    backgroundColor: "{colors.putih}"
-    textColor: "{colors.teks-ink}"
-    rounded: "{rounded.md}"
-    minHeight: "210px"
-    padding: "14px"
+    backgroundColor: "{colors.orange}"
+    textColor: "#fff7ea"
+    rounded: "{rounded.editorial}"
+    minHeight: "52px"
+    padding: "14px 24px"
+  nav-bar:
+    backgroundColor: "rgba(247, 241, 228, 0.93)"
+    textColor: "{colors.ink}"
+    minHeight: "72px"
+    borderBottom: "1px solid rgba(23, 19, 16, 0.16)"
+  report-panel:
+    backgroundColor: "rgba(23, 19, 16, 0.92)"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.editorial}"
+    padding: "16px"
+  process-card:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.editorial}"
 ---
 
 # Design System: KopiVision ID
 
 ## Overview
 
-**Creative North Star: "Kebun Kopi yang Rapi dan Terukur"**
-
-KopiVision ID menggabungkan fotografi kopi Nusantara dengan antarmuka analisis citra digital yang bersih dan mudah dipindai. Landing bergerak dari hero gelap menuju blok krem, hijau, dan espresso, lalu workspace `/deteksi` menampilkan kontrol analisis serta kanvas hasil.
+Landing KopiVision ID memakai ritme editorial foto: poster padat, garis tipis, kertas krem, dan blok warna espresso. Foto lapangan menjadi bahan utama, bukan ilustrasi vektor. Halaman deteksi tetap menjadi ruang kerja terpisah dengan tabel, kanvas, dan panel hasil.
 
 - **Key Characteristics:**
-  - Palet bertumpu pada espresso (`#271912`), krema (`#f5e6c8`), hijau hutan (`#214c35`), dan limau (`#d7e87a`).
-- Plus Jakarta Sans dipakai untuk antarmuka, Georgia sebagai display editorial, dan JetBrains Mono untuk metrik numerik.
-  - Geometri pil penuh pada navigasi dan tombol aksi, berpadu sudut daun asimetris pada kartu edukasi.
-  - Kanvas segmentasi interaktif yang menyorot outline poligon buah kopi langsung di atas citra perbaikan, asli, maupun grayscale.
+  - Palet kertas `#f7f1e4` dan tinta `#171310`, dengan oranye `#cf5a24` sebagai aksen aksi.
+  - Bebas Neue untuk headline poster, Instrument Serif miring untuk baris pembuka, Manrope untuk isi, DM Mono untuk label dan angka.
+  - Permukaan hampir seluruhnya siku. Hanya tombol pil dan titik status yang membulat.
+  - Foto asli dari `frontend/public/media/` dengan atribusi di footer, tanpa aset dari situs referensi.
+  - Landing tidak menampilkan upload, confidence, diagnosis, atau persentase rekaan.
 
 ## Colors
 
-Palet dirancang agar foto buah kopi mentah, kuning, merah, ungu gelap, dan kering tetap menonjol jelas di atas latar terang maupun gelap.
+- **Paper** (`#f7f1e4`): latar utama landing dan bilah navigasi.
+- **Ink** (`#171310`): teks judul, pita pengumuman, dan panel laporan.
+- **Orange** (`#cf5a24`): kata kunci script, label seksi, tombol utama, dan garis aksen.
+- **Cream** (`#efe4cf`): latar kartu proses dan bidang foto.
+- **Green** (`#20382a`): seksi anggota dan blok gelap pendukung.
+- **Sage** (`#dfe3c8`): bidang fase kematangan dan aksen lembut.
 
-### Primary
-  - **Hijau Hutan** (`#214c35`): Dipakai pada judul seksi, tombol sekunder (`Buka Kamera`, `SELENGKAPNYA`), dan garis aksen navigasi aktif.
-  - **Limau** (`#d7e87a`): Dipakai untuk aksen kata kunci hero, tombol utama `Upload Foto`, dan ikon keunggulan.
-
-### Secondary
-- **Hijau** (`#3c7650`) & **Cokelat** (`#6b3e26`): Dipakai sebagai aksen foto, kartu edukasi, dan pita penutup seksi kelompok.
-
-### Neutral
-- **Krema** (`#f5e6c8`) dan **Krema Lembut** (`#fffaf0`): Latar kanvas utama halaman, kartu diagnosis, dan permukaan ruang kerja.
-- **Putih Bersih** (`#ffffff`): Permukaan bilah navigasi mengambang dan kartu hasil deteksi.
-- **Ink** (`#2c241e`) & **Muted** (`#75695d`): Warna isi paragraf dan label metrik.
-
-### Named Rules
-**The Maturity Color Fidelity Rule.** Lima warna kelas kematangan (`rgb(46, 204, 113)`, `rgb(241, 196, 15)`, `rgb(231, 76, 60)`, `rgb(142, 68, 173)`, `rgb(90, 90, 90)`) hanya dipakai pada poligon segmentasi dan lencana kategori agar pemetaan warna tidak rancu dengan warna tombol aksi.
+**The Maturity Color Fidelity Rule.** Lima warna kelas kematangan hanya dipakai pada outline segmentasi dan lencana kelas. Warna tombol dan aksen tidak boleh memakai palet kelas agar pemetaan warna tidak rancu.
 
 ## Typography
 
-**Display Font:** Georgia (fallback Times New Roman)
-**Body Font:** Plus Jakarta Sans (fallback sistem sans-serif)
-**Mono Font:** JetBrains Mono (fallback monospace)
-
-**Character:** Huruf geometris modern yang tetap ringkas pada label navigasi dan tabel perbandingan ruang warna.
-
-### Hierarchy
-- **Display** (Georgia, `clamp(3.2rem, 8vw, 7.4rem)`, `0.92`): Judul utama hero di atas foto kebun kopi gelap.
-- **Section** (Georgia, `clamp(2.25rem, 4.2vw, 4rem)`, `1`): Judul seksi utama. Hero dan halaman deteksi memakai skala terpisah hingga `clamp(3rem, 7vw, 6.5rem)`.
-- **Body** (`400`, `1rem`, `1.6`): Penjelasan ringkas karakter kopi, fase panen, dan isi modal.
-- **Mono** (`700`, `0.78rem`): Nomor langkah, angka diagnosis, skor kepercayaan, dan rincian persentase piksel.
+- **Poster** (Bebas Neue, `clamp(4.3rem, 8.6vw, 9.2rem)`, `0.8`): hero dan judul seksi besar. Huruf kapital, rapat, tanpa bold tambahan.
+- **Editorial** (Instrument Serif italic, `0.58em` dari ukuran poster): baris pembuka hero seperti "Baca buahnya."
+- **Body** (Manrope, `1rem`, `1.7`): paragraf dan deskripsi kartu.
+- **Mono** (DM Mono, `0.66–0.72rem`, `0.09em`): label seksi bernomor, navigasi, tombol, kode fase, dan metrik.
 
 ## Layout
 
-Konten berpusat pada wadah maksimal `1160px` (`calc(100% - 48px)` pada desktop, `calc(100% - 32px)` pada layar sampai `760px`, dan `calc(100% - 28px)` sampai `480px`). Padding seksi memakai beberapa rentang `clamp`, dari `clamp(76px, 10vw, 128px)` pada fase hingga `clamp(76px, 11vw, 150px)` pada cerita. Workspace deteksi memakai `clamp(70px, 9vw, 116px) 0 100px`. Kisi fase dan proses berubah dari 2 kolom menjadi 1 kolom pada breakpoint `1000px`, sedangkan kisi anggota berubah dari 4 kolom menjadi 2 kolom pada breakpoint yang sama.
+Urutan landing: pita pengumuman, header, hero, manifesto, proses, showcase deteksi, cerita kopi, fase kematangan, anggota, footer.
 
-Breakpoint yang dipakai CSS adalah `1000px`, `760px`, dan `480px`. Pada `760px`, layout split cerita, penjelasan, hero deteksi, input, dan hasil berubah menjadi satu kolom. Pada `480px`, tombol aksi memenuhi lebar dan ukuran kartu proses serta tabel dipadatkan.
+Wadah landing `min(1440px, calc(100% - clamp(32px, 7vw, 112px)))`. Hero memakai kisi dua kolom dengan kolase tiga foto, panel laporan gelap, dan pita marquee di bawahnya. Proses memakai track horizontal dengan scroll snap. Showcase memakai foto contoh dan panel laporan statis. Fase memakai mosaik kartu dengan bingkai foto persegi. Anggota memakai kisi 4 kolom berisi foto suasana kebun, bukan potret anggota.
 
-Setiap target tautan jangkar menerapkan `scroll-margin-top: 96px` agar bilah navigasi mengambang tidak menutupi judul seksi setelah pengguliran.
+Breakpoint: `1000px` (nav desktop disembunyikan, kisi menyempit), `760px` (satu kolom untuk hero, showcase, cerita, fase, anggota), `480px` (padding tepi dan skala judul dipadatkan). Semua seksi memakai `scroll-margin-top: 120px`.
 
 ## Elevation & Depth
 
-Permukaan datar berlapis warna dipadukan dengan bayangan lembut bernuansa espresso agar terasa ringan dan membumi.
-
-### Shadow Vocabulary
-- **Navigasi Mengambang** (`box-shadow: 0 14px 36px rgba(39, 25, 18, 0.18)`): Mengangkat pil navigasi dan kartu utama di atas latar.
-- **Kartu Utama** (`box-shadow: 0 18px 48px rgba(39, 25, 18, 0.12)`): Memberi pemisahan halus pada kartu edukasi dan wadah hasil deteksi.
-- **Panel Footer** (`background: rgba(255, 250, 240, 0.94)` dengan bayangan ke atas): Menjaga keterbacaan tautan footer di atas foto cabang kopi.
+- **Kolase hero** (`0 32px 70px rgba(23, 19, 16, 0.26)`): foto depan mengambang di atas kertas.
+- **Panel laporan** (`0 22px 50px rgba(23, 19, 16, 0.3)`): panel gelap di atas kolase.
+- **Menu mobile** (`0 20px 40px rgba(23, 19, 16, 0.14)`): panel menu saat dibuka.
 
 ## Shapes
 
-- **Pil Penuh (`999px`)**: Bilah navigasi, pil keunggulan hero, tombol aksi, dan lencana kelas kematangan.
-- **Bingkai cerita (`10px 84px 10px 10px`)**: Foto cerita.
-- **Bingkai hero deteksi (`12px 74px 12px 12px`)**: Preview hero dan input deteksi. Pada layar sampai `480px`, radius kanan atas menjadi `52px`.
-- **Bingkai penjelasan (`12px 88px 12px 12px`)**: Foto pada seksi penjelasan deteksi.
-- **Bingkai fase (`50% 12px 50% 12px`)**: Foto lima fase kematangan.
+- **Siku editorial**: foto, kartu, tombol utama, dan panel memakai radius `0`.
+- **Pil** (`999px`): hanya CTA navigasi kecil dan lencana.
+- **Titik status** (`50%`): penanda eyebrow hero.
+- **Garis tipis** (`1px solid rgba(23, 19, 16, 0.16)`): pemisah seksi dan bingkai foto.
 
 ## Components
 
-### Buttons
-- **Shape:** Pil penuh (`999px`).
-- **Primary:** Limau (`#d7e87a`) teks espresso (`#271912`), tinggi minimum `48px`, padding `12px 23px`.
-- **Secondary:** Hijau hutan (`#214c35`) teks krema lembut (`#fffaf0`), tinggi minimum `48px`, padding `11px 18px`.
-
-### Cards / Containers
-- **Kartu proses:** Latar putih (`#ffffff`), border `1px`, radius `18px`, minimum tinggi `210px`, dan padding `14px`.
-- **Kartu hasil:** Latar krema lembut (`#fffaf0`), radius `30px`, dan bayangan lembut.
-- **Kartu anggota:** Latar hijau transparan, radius `18px`, ilustrasi vektor di atas identitas teks.
-
 ### Navigation
-- **Style:** Pil putih mengambang tetap di atas (`top: 16px`), tinggi minimum `64px`, tautan aktif memakai hijau hutan (`#214c35`), dan beralih ke tombol menu di bawah `1000px`. Pada `760px`, nav mengecil menjadi `60px` dan jarak tepi menjadi `10px`.
+
+Bilah penuh selebar layar, menempel di atas, latar paper transparan dengan blur. Kiri logo, tengah lima tautan bernomor mono, kanan tombol oranye "Deteksi Buah". Di bawah `1000px` tautan berubah menjadi tombol menu.
+
+### Buttons
+
+- **Primary:** oranye `#cf5a24`, teks `#fff7ea`, siku, tinggi minimum `52px`, mono uppercase.
+- **Secondary:** tautan teks bergaris bawah tipis dengan panah `↗`.
+
+### Cards
+
+- **Proses:** foto 4:3, nomor besar di sudut, latar cream, tanpa bayangan.
+- **Fase:** foto persegi dengan bingkai tipis, nomor fase mono, teks di bawah.
+- **Anggota:** foto 3:4, pil identitas di bawah, latar hijau seksi.
+
+### Segmentation Overlay
+
+Polygon transparan menjadi area klik penuh. Outline memakai `vector-effect: non-scaling-stroke`. Nomor buah diletakkan di centroid. Fokus keyboard memakai outline yang sama, tanpa kotak pembatas.
+
+## Motion
+
+GSAP dengan `gsap.context()`: entrance hero, parallax kolase, reveal manifesto/proses/showcase/fase/anggota/footer, dan marquee CSS. Semua animasi dikembalikan lewat `context.revert()`. `prefers-reduced-motion` mematikan entrance dan parallax, menyisakan konten pada posisi akhir.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** pertahankan latar krema lembut (`#fffaf0`) sebagai pengikat antar seksi agar transisi dari hero gelap ke area deteksi tetap menyatu.
-- **Do** tampilkan angka kecerahan, kontras, ketajaman, dan persentase kelas menggunakan font monospace (`JetBrains Mono`) agar mudah dibandingkan per baris.
+### Do
 
-### Don't:
-- **Don't** ubah warna poligon segmentasi atau lencana 5 kelas kematangan menjadi limau/hijau hutan tombol agar pembacaan kelas tidak tertukar.
-- **Don't** sembunyikan judul seksi di balik bilah navigasi tetap dengan menghapus `scroll-margin-top`.
+- Pakai foto asli dan cantumkan atribusi di `/media/ATTRIBUTION.md`.
+- Pertahankan label seksi bernomor dan garis tipis sebagai ritme halaman.
+- Tampilkan metrik hanya di halaman deteksi, bukan di landing.
+
+### Don't
+
+- Jangan menampilkan upload, confidence, diagnosis, atau akurasi rekaan di landing.
+- Jangan mengubah warna outline kelas menjadi oranye atau limau.
+- Jangan menambahkan sudut membulat pada foto dan kartu editorial.

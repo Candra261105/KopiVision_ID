@@ -4,7 +4,7 @@ import { IkonKacaPembesar, IkonPerisai, IkonPetir } from "./IkonVektor";
 
 function ikonKeunggulan(id: (typeof KEUNGGULAN_HERO)[number]["id"]) {
   if (id === "area") return <IkonKacaPembesar />;
-  if (id === "akurasi") return <IkonPetir />;
+  if (id === "warna") return <IkonPetir />;
   return <IkonPerisai />;
 }
 

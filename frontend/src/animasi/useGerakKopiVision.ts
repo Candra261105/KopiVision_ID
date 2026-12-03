@@ -46,20 +46,18 @@ export function buatGerakKopiVision(
     const heroJudul = cari(root, ".hero-kopivision h1");
     const heroDeskripsi = cari(root, ".hero-kopivision-deskripsi");
     const heroAksi = cari(root, ".hero-kopivision-aksi");
-    const heroVisual = cari(root, ".hero-kopivision-latar");
     const heroMedia = cari(root, ".hero-editorial-media");
     const heroImageBack = cari(root, ".hero-editorial-image--back");
     const heroImageFront = cari(root, ".hero-editorial-image--front");
-    const heroPanel = cari(root, ".hero-editorial-panel");
+    const heroPanel = cari(root, ".hero-editorial-media .panel-pratinjau-laporan");
 
     const hero = mesin.timeline({ defaults: { ease: "power3.out" } });
     if (heroEyebrow) hero.from(heroEyebrow, { autoAlpha: 0, y: 16, duration: 0.48 });
-    if (heroJudul) hero.from(heroJudul, { autoAlpha: 0, y: 24, duration: 0.72 }, "-=0.25");
-    if (heroDeskripsi) hero.from(heroDeskripsi, { autoAlpha: 0, y: 16, duration: 0.52 }, "-=0.34");
-    if (heroAksi) hero.from(heroAksi, { autoAlpha: 0, y: 12, duration: 0.42 }, "-=0.24");
-    if (heroVisual) hero.from(heroVisual, { scale: 1.04, duration: 1.25, ease: "power2.out" }, "-=0.76");
-    if (heroMedia) hero.from(heroMedia, { autoAlpha: 0, y: 28, duration: 0.72 }, "-=0.62");
-    if (heroPanel) hero.from(heroPanel, { autoAlpha: 0, y: 18, duration: 0.48 }, "-=0.3");
+    if (heroJudul) hero.from(heroJudul, { autoAlpha: 0, y: 26, duration: 0.78 }, "-=0.26");
+    if (heroDeskripsi) hero.from(heroDeskripsi, { autoAlpha: 0, y: 18, duration: 0.52 }, "-=0.36");
+    if (heroAksi) hero.from(heroAksi, { autoAlpha: 0, y: 12, duration: 0.42 }, "-=0.26");
+    if (heroMedia) hero.from(heroMedia, { autoAlpha: 0, y: 34, duration: 0.8 }, "-=0.58");
+    if (heroPanel) hero.from(heroPanel, { autoAlpha: 0, y: 18, duration: 0.5 }, "-=0.42");
 
     if (heroMedia) {
       const heroParallax = mesin.timeline({
@@ -71,55 +69,71 @@ export function buatGerakKopiVision(
         },
       });
       if (heroImageBack) {
-        heroParallax.fromTo(heroImageBack, { y: -18 }, { y: 18 });
+        heroParallax.fromTo(heroImageBack, { y: -22 }, { y: 22 });
       }
       if (heroImageFront) {
-        heroParallax.fromTo(heroImageFront, { y: 18 }, { y: -12 });
+        heroParallax.fromTo(heroImageFront, { y: 24 }, { y: -16 });
       }
       if (heroPanel) {
-        heroParallax.fromTo(heroPanel, { y: 22 }, { y: -18 });
+        heroParallax.fromTo(heroPanel, { y: 26 }, { y: -20 });
       }
     }
 
     const manifesto = cari(root, ".manifesto-editorial");
+    const manifestoBaris = cariSemua(root, ".manifesto-baris");
     if (manifesto) {
       const manifestoTimeline = mesin.timeline({
         scrollTrigger: {
           trigger: manifesto,
-          start: "top 78%",
-          end: "center 42%",
+          start: "top 80%",
+          end: "center 44%",
           scrub: 0.65,
         },
       });
-      manifestoTimeline.fromTo(manifesto, { y: 34, autoAlpha: 0.56 }, { y: 0, autoAlpha: 1 });
+      if (manifestoBaris.length > 0) {
+        manifestoTimeline.fromTo(
+          manifestoBaris,
+          { y: 52, autoAlpha: 0.3 },
+          { y: 0, autoAlpha: 1, stagger: 0.12 },
+        );
+      } else {
+        manifestoTimeline.fromTo(manifesto, { y: 34, autoAlpha: 0.5 }, { y: 0, autoAlpha: 1 });
+      }
     }
 
     const prosesTrack = cari(root, ".proses-editorial-track");
+    const prosesKartu = cariSemua(root, ".kartu-proses-kopivision");
     if (prosesTrack) {
-      const prosesEditorialTimeline = mesin.timeline({
+      const prosesTimeline = mesin.timeline({
         scrollTrigger: {
           trigger: prosesTrack,
-          start: "top 82%",
-          end: "bottom 48%",
-          scrub: 0.7,
+          start: "top 84%",
+          end: "bottom 52%",
+          scrub: 0.6,
         },
       });
-      prosesEditorialTimeline.fromTo(prosesTrack, { x: 42, autoAlpha: 0.62 }, { x: 0, autoAlpha: 1 });
+      if (prosesKartu.length > 0) {
+        prosesTimeline.fromTo(
+          prosesKartu,
+          { y: 26, autoAlpha: 0.45 },
+          { y: 0, autoAlpha: 1, stagger: 0.1 },
+        );
+      }
     }
 
-    const panelDeteksi = cari(root, ".visual-penjelasan-deteksi");
+    const panelDeteksi = cari(root, ".showcase-deteksi-media");
     if (panelDeteksi) {
       const panelTimeline = mesin.timeline({
         scrollTrigger: {
           trigger: panelDeteksi,
-          start: "top 82%",
-          end: "bottom 38%",
+          start: "top 84%",
+          end: "bottom 40%",
           scrub: 0.7,
         },
       });
       panelTimeline.fromTo(
         panelDeteksi,
-        { y: 28, rotate: -1.2, autoAlpha: 0.72 },
+        { y: 34, rotate: -1.4, autoAlpha: 0.66 },
         { y: 0, rotate: 0, autoAlpha: 1 },
       );
     }
@@ -129,25 +143,47 @@ export function buatGerakKopiVision(
       const faseTimeline = mesin.timeline({
         scrollTrigger: {
           trigger: fase[0],
-          start: "top 86%",
-          end: "bottom 54%",
+          start: "top 88%",
+          end: "bottom 56%",
           scrub: 0.5,
         },
       });
-      faseTimeline.fromTo(fase, { y: 18, autoAlpha: 0.55 }, { y: 0, autoAlpha: 1 });
+      faseTimeline.fromTo(
+        fase,
+        { y: 20, autoAlpha: 0.5 },
+        { y: 0, autoAlpha: 1, stagger: 0.08 },
+      );
     }
 
-    const proses = cariSemua(root, ".kartu-proses-kopivision");
-    if (proses.length > 0) {
-      const prosesTimeline = mesin.timeline({
+    const anggota = cariSemua(root, ".kartu-anggota");
+    const seksiAnggota = cari(root, ".seksi-kelompok");
+    if (seksiAnggota && anggota.length > 0) {
+      const anggotaTimeline = mesin.timeline({
         scrollTrigger: {
-          trigger: proses[0],
-          start: "top 84%",
-          end: "bottom 52%",
+          trigger: seksiAnggota,
+          start: "top 82%",
+          end: "bottom 62%",
           scrub: 0.55,
         },
       });
-      prosesTimeline.fromTo(proses, { y: 20, autoAlpha: 0.5 }, { y: 0, autoAlpha: 1 });
+      anggotaTimeline.fromTo(
+        anggota,
+        { y: 30, autoAlpha: 0.4 },
+        { y: 0, autoAlpha: 1, stagger: 0.09 },
+      );
+    }
+
+    const footerCta = cari(root, ".footer-cta h2");
+    if (footerCta) {
+      const footerTimeline = mesin.timeline({
+        scrollTrigger: {
+          trigger: footerCta,
+          start: "top 88%",
+          end: "bottom 58%",
+          scrub: 0.5,
+        },
+      });
+      footerTimeline.fromTo(footerCta, { y: 48, autoAlpha: 0.42 }, { y: 0, autoAlpha: 1 });
     }
   }, root);
 
@@ -160,6 +196,14 @@ export function useGerakKopiVision(
   useEffect(() => {
     const root = rootRef.current;
     if (!root || typeof window === "undefined" || apakahGerakDikurangi()) return;
-    return buatGerakKopiVision(root);
+
+    const bersihkan = buatGerakKopiVision(root);
+    const segarkan = () => ScrollTrigger.refresh();
+    window.addEventListener("load", segarkan, { once: true });
+
+    return () => {
+      window.removeEventListener("load", segarkan);
+      bersihkan();
+    };
   }, [rootRef]);
 }

@@ -16,11 +16,12 @@ Seluruh logika inferensi dan klasifikasi mengikuti notebook proyek `coffee_fruit
 
 ## Struktur halaman
 
-- `/` adalah landing editorial yang menjelaskan cerita kopi, lima fase kematangan, dan alur pengolahan citra.
+- `/` adalah landing editorial dengan urutan hero, manifesto, proses, showcase deteksi, cerita kopi, lima fase kematangan, anggota, dan footer.
 - `/deteksi` adalah workspace untuk unggah foto, membuka kamera, memilih denoise, melihat diagnosis, dan memeriksa hasil.
 - Route yang tidak dikenal diarahkan kembali ke `/`.
 - Navigasi Back/Forward browser memakai History API. Tautan dari workspace ke section landing akan menggulir setelah landing selesai dirender.
-- Overlay hasil memakai satu outline poligon per objek. Tidak ada bounding box, lingkaran, nomor, atau label yang ditempel di atas foto.
+- Overlay hasil memakai satu outline poligon per objek dan nomor buah di tengah polygon. Tidak ada bounding box atau label yang menutupi foto; seluruh area polygon menjadi hit-area untuk memilih buah.
+- Panel pada hero dan showcase hanya pratinjau statis bentuk laporan. Panel itu tidak menampilkan confidence, akurasi, diagnosis, atau persentase hasil pengguna.
 
 ## Prasyarat
 
@@ -78,7 +79,7 @@ Respons JSON memiliki tiga kelompok field di level teratas:
 
 ## Kamera dan media
 
-Tombol `Buka Kamera` meminta izin kamera browser. Jika kamera tidak tersedia atau izin ditolak, KopiVision ID menampilkan pesan dan membuka jalur pemilihan file sebagai fallback. Foto utama landing dan workspace disimpan lokal di `frontend/public/media/`, dengan sumber dan lisensi dicatat di [`frontend/public/media/ATTRIBUTION.md`](frontend/public/media/ATTRIBUTION.md).
+Tombol `Buka Kamera` meminta izin kamera browser. Jika kamera tidak tersedia atau izin ditolak, KopiVision ID menampilkan pesan dan membuka jalur pemilihan file sebagai fallback. Foto utama landing dan workspace disimpan lokal di `frontend/public/media/`, dengan sumber dan lisensi dicatat di [`frontend/public/media/ATTRIBUTION.md`](frontend/public/media/ATTRIBUTION.md). Aset yang provenance-nya belum terverifikasi ditandai di file atribusi tersebut.
 
 ## Konfigurasi backend
 

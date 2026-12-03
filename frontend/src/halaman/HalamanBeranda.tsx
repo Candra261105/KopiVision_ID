@@ -26,12 +26,12 @@ export function HalamanBeranda({ saatPindah, itemModal, saatBukaInfo, saatTutupI
     <div ref={halamanRef} className="halaman-beranda-kopivision">
       <HeroKopiVision saatPindah={saatPindah} />
       <BagianManifestoKopi />
+      <BagianProsesKopiVision />
+      <BagianPenjelasanDeteksi saatPindah={saatPindah} />
       <BagianCeritaKopi saatBukaInfo={saatBukaInfo} />
       <BagianFaseKopi />
-      <BagianPenjelasanDeteksi saatPindah={saatPindah} />
-      <BagianProsesKopiVision />
       <BagianAnggota />
-      <BagianTentangKami saatBukaInfo={saatBukaInfo} />
+      <BagianTentangKami saatBukaInfo={saatBukaInfo} saatPindah={saatPindah} />
       <ModalInformasi item={itemModal} saatTutup={saatTutupInfo} />
     </div>
   );

@@ -103,8 +103,8 @@ describe("gerak KopiVision ID", () => {
     ).toBe(true);
     expect(timeline.fromTo).toHaveBeenCalledWith(
       imageBack,
-      expect.objectContaining({ y: -18 }),
-      expect.objectContaining({ y: 18 }),
+      expect.objectContaining({ y: -22 }),
+      expect.objectContaining({ y: 22 }),
     );
   });
 });

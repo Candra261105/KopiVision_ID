@@ -18,7 +18,7 @@ export const DAFTAR_NAVIGASI: TautanNavigasi[] = [
 
 export const KEUNGGULAN_HERO = [
   { id: "area", baris1: "Deteksi area", baris2: "pada buah" },
-  { id: "akurasi", baris1: "Tingkat akurasi", baris2: "tinggi" },
+  { id: "warna", baris1: "Baca warna", baris2: "tiga ruang" },
   { id: "info", baris1: "Informasi", baris2: "lengkap" },
 ] as const;
 
@@ -69,10 +69,10 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
 ];
 
 export const DAFTAR_ANGGOTA: DataAnggota[] = [
-  { nama: "NAMA", npm: "NPM" },
-  { nama: "NAMA", npm: "NPM" },
-  { nama: "NAMA", npm: "NPM" },
-  { nama: "NAMA", npm: "NPM" },
+  { nama: "NAMA", npm: "NPM", foto: "/media/story/step-1.jpg" },
+  { nama: "NAMA", npm: "NPM", foto: "/media/phases/action-view.jpg" },
+  { nama: "NAMA", npm: "NPM", foto: "/media/hero/hero-1.jpg" },
+  { nama: "NAMA", npm: "NPM", foto: "/media/story/step-2.jpg" },
 ];
 
 export const KAMUS_MODAL_INFORMASI: Record<string, ItemInfoModal> = {

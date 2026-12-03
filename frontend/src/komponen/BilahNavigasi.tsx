@@ -122,7 +122,7 @@ export function BilahNavigasi({ ruteAktif = "beranda", saatPindah }: PropertiBil
         </a>
 
         <ul className="daftar-nav-desktop">
-          {DAFTAR_NAVIGASI.map((item) => {
+          {DAFTAR_NAVIGASI.filter((item) => item.id !== "deteksi").map((item, indeks) => {
             const aktif = seksiAktif === item.id;
             return (
               <li key={item.id}>
@@ -132,13 +132,8 @@ export function BilahNavigasi({ ruteAktif = "beranda", saatPindah }: PropertiBil
                   aria-current={aktif ? "page" : undefined}
                   onClick={(event) => tanganiKlikTautan(event, item.id)}
                 >
-                  <span
-                    style={{
-                      color: aktif ? "var(--warna-limau)" : "var(--warna-muted)",
-                      display: "inline-flex",
-                    }}
-                  >
-                    {pilihIkonNav(item.id)}
+                  <span className="nav-indeks" aria-hidden="true">
+                    {String(indeks + 1).padStart(2, "0")}
                   </span>
                   <span>{item.label}</span>
                 </a>
@@ -146,6 +141,21 @@ export function BilahNavigasi({ ruteAktif = "beranda", saatPindah }: PropertiBil
             );
           })}
         </ul>
+
+        <button
+          type="button"
+          className="tombol-nav-cta"
+          onClick={() => {
+            if (ruteAktif === "deteksi") {
+              saatPindah?.("beranda");
+            } else {
+              saatPindah?.("deteksi");
+            }
+          }}
+        >
+          {ruteAktif === "deteksi" ? "Beranda" : "Deteksi Buah"}
+          <span aria-hidden="true">↗</span>
+        </button>
 
         <button
           type="button"

@@ -55,7 +55,10 @@ export function App() {
     return (
       <div className="wadah-kopivision">
         <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
-        <BilahNavigasi ruteAktif="deteksi" saatPindah={pindahDariNavigasi} />
+        <div className="kepala-situs">
+          <PitaPengumumanKopi saatPindah={() => pindahKeRute("deteksi")} />
+          <BilahNavigasi ruteAktif="deteksi" saatPindah={pindahDariNavigasi} />
+        </div>
         <main id="konten-utama">
           <HalamanDeteksi saatKembali={() => pindahKeRute("beranda")} />
         </main>
@@ -64,10 +67,12 @@ export function App() {
   }
 
   return (
-      <div className="wadah-kopivision">
-        <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
+    <div className="wadah-kopivision">
+      <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
+      <div className="kepala-situs">
         <PitaPengumumanKopi saatPindah={bukaDeteksi} />
         <BilahNavigasi ruteAktif="beranda" saatPindah={pindahKeRute} />
+      </div>
       <main id="konten-utama">
         <HalamanBeranda
           saatPindah={bukaDeteksi}
