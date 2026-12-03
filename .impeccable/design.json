@@ -1,133 +1,171 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T11:36:00Z",
-  "title": "Design System: FRUITSCAN",
+  "generatedAt": "2026-12-03T10:10:00+07:00",
+  "title": "Design System: KopiVision ID",
   "extensions": {
     "colorMeta": {
-      "krem-hijau": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Krem Hijau Kebun",
-        "canonical": "#ebf4d7",
-        "tonalRamp": ["#1d2410", "#35421f", "#536634", "#768f4d", "#9db871", "#c5db9e", "#ebf4d7", "#f7fbee"]
+        "displayName": "Kertas Kopi",
+        "canonical": "#f7f1e4",
+        "tonalRamp": ["#2a241c", "#55483d", "#857463", "#b3a08a", "#d7c6ac", "#e9dcc6", "#f7f1e4", "#fffaf0"]
       },
-      "hijau-tua": {
+      "ink": {
         "role": "primary",
-        "displayName": "Hijau Tua Kopi",
-        "canonical": "#1b5e27",
-        "tonalRamp": ["#0a230f", "#113b19", "#1b5e27", "#277b36", "#429b50", "#6fbe7a", "#a7dbb0", "#e2f5e5"]
+        "displayName": "Tinta",
+        "canonical": "#171310",
+        "tonalRamp": ["#171310", "#2c241e", "#55483d", "#75695d", "#9b8a7a", "#c0b1a1", "#ded3c6", "#f2ebe1"]
       },
-      "hijau-limau": {
+      "orange": {
         "role": "secondary",
-        "displayName": "Hijau Limau Segar",
-        "canonical": "#74ce20",
-        "tonalRamp": ["#1e3807", "#315b0c", "#478512", "#5eb218", "#74ce20", "#95de4f", "#bceca0", "#e9fad8"]
+        "displayName": "Oranye Panen",
+        "canonical": "#cf5a24",
+        "tonalRamp": ["#3d1607", "#6d2a10", "#9c3f18", "#cf5a24", "#e07746", "#eb9a76", "#f4c4ad", "#fbe6dc"]
       },
-      "hijau-zaitun": {
-        "role": "tertiary",
-        "displayName": "Hijau Zaitun",
-        "canonical": "#5f7d2c",
-        "tonalRamp": ["#19220b", "#2b3914", "#43591f", "#5f7d2c", "#7c9f41", "#9ec064", "#c5dd99", "#eaf3d9"]
+      "cream": {
+        "role": "neutral",
+        "displayName": "Krem",
+        "canonical": "#efe4cf",
+        "tonalRamp": ["#3a3022", "#5f503b", "#87755b", "#b09a7c", "#cbb896", "#dccbae", "#efe4cf", "#faf4e8"]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Hijau Kebun",
+        "canonical": "#20382a",
+        "tonalRamp": ["#0b150f", "#13241a", "#20382a", "#355542", "#527a62", "#7fa58e", "#b6cdbf", "#e6efe9"]
+      },
+      "sage": {
+        "role": "neutral",
+        "displayName": "Sage",
+        "canonical": "#dfe3c8",
+        "tonalRamp": ["#333823", "#4f5736", "#6f7a4c", "#929f67", "#b3c08a", "#cbd5aa", "#dfe3c8", "#f2f5e6"]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display Hero",
-        "purpose": "Judul utama di atas foto beranda."
+      "poster": {
+        "displayName": "Poster",
+        "purpose": "Headline hero dan judul seksi besar.",
+        "fontFamily": "\"Bebas Neue\", \"Arial Narrow\", Impact, sans-serif"
       },
-      "headline": {
-        "displayName": "Judul Seksi",
-        "purpose": "Judul bagian Kopi Arabika, 5 Fase, Deteksi Buah, dan Anggota."
+      "editorial": {
+        "displayName": "Baris Editorial",
+        "purpose": "Baris pembuka miring pada hero.",
+        "fontFamily": "\"Instrument Serif\", Georgia, \"Times New Roman\", serif"
       },
       "body": {
         "displayName": "Teks Isi",
-        "purpose": "Deskripsi botani, fase kematangan, dan keterangan modal."
+        "purpose": "Paragraf landing, deskripsi kartu, dan workspace deteksi.",
+        "fontFamily": "Manrope, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
       },
       "mono": {
-        "displayName": "Angka Diagnosis & Piksel",
-        "purpose": "Metrik kecerahan, kontras, ketajaman, dan persentase RGB/HSV/CIELAB."
+        "displayName": "Label & Metrik",
+        "purpose": "Label seksi bernomor, navigasi, tombol, kode fase, dan metrik numerik.",
+        "fontFamily": "\"DM Mono\", \"SFMono-Regular\", Consolas, monospace"
       }
     },
     "shadows": [
       {
-        "name": "nav-mengambang",
-        "value": "0 10px 30px rgba(17, 41, 18, 0.15)",
-        "purpose": "Mengangkat bilah navigasi pil putih di atas hero."
+        "name": "kolase-hero",
+        "value": "0 32px 70px rgba(23, 19, 16, 0.26)",
+        "purpose": "Mengangkat foto depan hero di atas kertas."
       },
       {
-        "name": "kartu-utama",
-        "value": "0 14px 36px rgba(27, 94, 39, 0.08)",
-        "purpose": "Memberi kedalaman halus pada kartu putih di atas latar krem hijau."
+        "name": "panel-laporan",
+        "value": "0 22px 50px rgba(23, 19, 16, 0.3)",
+        "purpose": "Memisahkan panel laporan gelap dari kolase foto."
+      },
+      {
+        "name": "menu-mobile",
+        "value": "0 20px 40px rgba(23, 19, 16, 0.14)",
+        "purpose": "Memberi kedalaman panel menu seluler."
       }
     ],
     "motion": [
       {
-        "name": "transisi-pil",
-        "value": "160ms ease",
-        "purpose": "Respon hover pada tombol aksi dan pil navigasi; dinonaktifkan pada prefers-reduced-motion."
+        "name": "gerak-editorial",
+        "value": "GSAP context + ScrollTrigger, transform/opacity, cleanup context.revert()",
+        "purpose": "Entrance hero, parallax kolase, reveal seksi, dan marquee CSS dengan guard prefers-reduced-motion."
       }
     ],
     "breakpoints": [
-      { "name": "tablet", "value": "960px" },
-      { "name": "mobile", "value": "640px" }
+      { "name": "tablet", "value": "1000px" },
+      { "name": "mobile", "value": "760px" },
+      { "name": "small-mobile", "value": "480px" }
     ]
   },
   "components": [
     {
-      "name": "Tombol Unggah Utama",
+      "name": "Tombol Deteksi Utama",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Tombol pil hijau limau untuk memilih foto buah kopi.",
-      "html": "<button class=\"ds-btn-primary\" type=\"button\">Upload Foto</button>",
-      "css": ".ds-btn-primary { border: 0; border-radius: 999px; background-color: #74ce20; color: #ffffff; padding: 14px 26px; font-weight: 700; cursor: pointer; transition: transform 150ms ease, opacity 150ms ease; } .ds-btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }"
+      "description": "Tombol siku oranye untuk membuka halaman deteksi.",
+      "html": "<button class=\"tombol-utama-kopivision\" type=\"button\">Mulai Deteksi ↗</button>",
+      "css": ".tombol-utama-kopivision { min-height: 52px; border: 0; border-radius: 0; background: #cf5a24; color: #fff7ea; padding: 14px 24px; font-family: \"DM Mono\", monospace; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }"
     },
     {
-      "name": "Tombol Kamera & Info",
-      "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Tombol pil hijau tua untuk membuka kamera atau jendela informasi.",
-      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Buka Kamera</button>",
-      "css": ".ds-btn-secondary { border: 0; border-radius: 999px; background-color: #1b5e27; color: #ffffff; padding: 14px 26px; font-weight: 700; cursor: pointer; transition: transform 150ms ease, background-color 150ms ease; } .ds-btn-secondary:hover { background-color: #14491e; transform: translateY(-1px); }"
-    },
-    {
-      "name": "Bilah Navigasi Pil",
+      "name": "Bilah Navigasi",
       "kind": "nav",
-      "refersTo": "nav-pill",
-      "description": "Navigasi mengambang putih dengan indikator aktif krem hijau dan garis bawah hijau tua.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link aktif\" href=\"#beranda\">Beranda</a><a class=\"ds-nav-link\" href=\"#deteksi\">Deteksi</a></nav>",
-      "css": ".ds-nav { display: inline-flex; gap: 8px; background: #ffffff; padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(17, 41, 18, 0.15); } .ds-nav-link { position: relative; padding: 8px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; color: #1a2e19; } .ds-nav-link.aktif { background: #ebf4d7; color: #1b5e27; }"
+      "refersTo": "nav-bar",
+      "description": "Bilah penuh selebar layar dengan logo, tautan bernomor, dan CTA deteksi.",
+      "html": "<nav class=\"bilah-nav\" aria-label=\"Navigasi utama KopiVision ID\"><a class=\"tautan-merek\" href=\"#beranda\">KopiVision ID</a><a class=\"tautan-nav\" href=\"#proses\">03 Proses</a><button class=\"tombol-nav-cta\">Deteksi Buah ↗</button></nav>",
+      "css": ".bilah-nav { display: flex; min-height: 72px; padding: 10px clamp(16px, 4vw, 54px); gap: 22px; border-bottom: 1px solid rgba(23, 19, 16, 0.16); background: rgba(247, 241, 228, 0.93); backdrop-filter: blur(16px); } .tautan-nav { font-family: \"DM Mono\", monospace; font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; }"
     },
     {
-      "name": "Kartu Kopi Arabika",
+      "name": "Kartu Proses",
       "kind": "card",
-      "refersTo": "card-arabika",
-      "description": "Kartu putih dengan sudut kanan atas melengkung besar untuk pengenalan Kopi Arabika.",
-      "html": "<div class=\"ds-card-arabika\">Kopi Arabika tumbuh optimal di dataran tinggi 600–2.000 mdpl.</div>",
-      "css": ".ds-card-arabika { background: #ffffff; color: #1b5e27; border-radius: 8px 112px 8px 8px; padding: 28px; box-shadow: 0 14px 36px rgba(27, 94, 39, 0.08); font-weight: 600; }"
+      "refersTo": "process-card",
+      "description": "Kartu track horizontal berisi foto langkah dan nomor besar.",
+      "html": "<article class=\"kartu-proses-kopivision\"><div class=\"proses-foto\"><img src=\"/media/story/step-1.jpg\" alt=\"Unggah foto\" /><span class=\"proses-nomor\">01</span></div><div class=\"proses-isi\"><span class=\"proses-tag\">LANGKAH 01</span><h3>Unggah foto</h3></div></article>",
+      "css": ".kartu-proses-kopivision { background: #efe4cf; border-radius: 0; } .kartu-proses-kopivision h3 { font-family: \"Bebas Neue\", sans-serif; font-weight: 400; }"
+    },
+    {
+      "name": "Panel Laporan",
+      "kind": "panel",
+      "refersTo": "report-panel",
+      "description": "Panel gelap berisi pratinjau antarmuka, bukan hasil foto pengguna.",
+      "html": "<div class=\"panel-pratinjau-laporan\">...</div>",
+      "css": ".hero-editorial-media .panel-pratinjau-laporan { padding: 16px; border: 1px solid rgba(247, 241, 228, 0.18); border-radius: 0; background: rgba(23, 19, 16, 0.92); color: #f7f1e4; backdrop-filter: blur(10px); }"
+    },
+    {
+      "name": "Overlay Segmentasi",
+      "kind": "overlay",
+      "refersTo": "segmentation-overlay",
+      "description": "Polygon transparan sebagai hit-area, outline kelas kematangan, dan nomor buah di centroid.",
+      "html": "<g role=\"button\" tabindex=\"0\"><polygon fill=\"transparent\" stroke=\"rgb(231, 76, 60)\" /><text class=\"nomor-buah\">1</text></g>",
+      "css": ".poligon-kopi { fill: transparent; vector-effect: non-scaling-stroke; } .nomor-buah { fill: #fff7e8; paint-order: stroke; stroke: rgba(23, 19, 16, 0.72); }"
     }
   ],
   "narrative": {
-    "northStar": "Kebun Kopi yang Rapi dan Terukur",
-    "overview": "FRUITSCAN menggabungkan kesegaran visual kebun kopi Nusantara dengan antarmuka analisis citra digital yang bersih dan mudah dipindai. Permukaan halaman bergerak dari foto beranda gelap kontras tinggi menuju kanvas krem kehijauan yang menenangkan mata, diselingi kontainer putih membulat asimetris seperti bentuk daun kopi.",
+    "northStar": "Kebun Kopi yang Dibaca per Piksel",
+    "overview": "Landing KopiVision ID memakai ritme editorial foto: headline poster Bebas Neue, baris miring Instrument Serif, kertas krem, dan blok espresso. Foto lapangan menjadi bahan utama. Halaman /deteksi tetap menjadi ruang kerja terpisah dengan upload, kanvas, dan panel hasil.",
     "keyCharacteristics": [
-      "Palet organik bertumpu pada krem kehijauan (#ebf4d7), hijau tua (#1b5e27), dan hijau limau (#74ce20).",
-      "Tipografi tunggal Plus Jakarta Sans yang tegas untuk judul dan ramah untuk paragraf, didampingi JetBrains Mono untuk metrik numerik.",
-      "Geometri pil penuh pada navigasi dan tombol aksi, berpadu sudut daun asimetris pada kartu edukasi.",
-      "Kanvas segmentasi interaktif yang menyorot poligon buah kopi langsung di atas citra perbaikan, asli, maupun grayscale."
+      "Palet bertumpu pada kertas (#f7f1e4), tinta (#171310), oranye panen (#cf5a24), dan hijau kebun (#20382a).",
+      "Bebas Neue untuk poster, Instrument Serif untuk baris pembuka, Manrope untuk isi, DM Mono untuk label dan metrik.",
+      "Permukaan siku dengan garis tipis, bukan kartu membulat dan bayangan tebal.",
+      "Landing tidak menampilkan upload, confidence, diagnosis, atau persentase rekaan.",
+      "Kanvas segmentasi memakai polygon transparan yang bisa diklik di seluruh area buah, outline kelas, dan nomor buah."
     ],
     "rules": [
       {
         "name": "The Maturity Color Fidelity Rule",
-        "body": "Lima warna kelas kematangan (rgb(46, 204, 113), rgb(241, 196, 15), rgb(231, 76, 60), rgb(142, 68, 173), rgb(90, 90, 90)) hanya dipakai pada poligon segmentasi dan lencana kategori agar pemetaan warna tidak rancu dengan warna tombol aksi.",
+        "body": "Lima warna kelas kematangan (rgb(46, 204, 113), rgb(241, 196, 15), rgb(231, 76, 60), rgb(142, 68, 173), rgb(90, 90, 90)) hanya dipakai pada outline segmentasi dan lencana kategori.",
         "section": "colors"
+      },
+      {
+        "name": "The No Invented Metrics Rule",
+        "body": "Landing tidak boleh menampilkan angka akurasi, confidence, atau diagnosis yang tidak berasal dari hasil model nyata.",
+        "section": "content"
       }
     ],
     "dos": [
-      "Do pertahankan latar krem hijau (#ebf4d7) sebagai pengikat antar seksi agar transisi dari hero gelap ke area deteksi tetap menyatu.",
-      "Do tampilkan angka kecerahan, kontras, ketajaman, dan persentase kelas menggunakan font monospace (JetBrains Mono) agar mudah dibandingkan per baris."
+      "Do pakai foto asli dari frontend/public/media dan cantumkan atribusi di /media/ATTRIBUTION.md.",
+      "Do pertahankan label seksi bernomor dan garis tipis sebagai ritme halaman.",
+      "Do sediakan fallback reduced-motion dan cleanup GSAP untuk setiap animasi."
     ],
     "donts": [
-      "Don't ubah warna poligon segmentasi atau lencana 5 kelas kematangan menjadi hijau limau/hijau tua tombol agar pembacaan kelas tidak tertukar.",
-      "Don't sembunyikan judul seksi di balik bilah navigasi tetap dengan menghapus scroll-margin-top."
+      "Don't menampilkan upload, confidence, diagnosis, atau akurasi rekaan di landing.",
+      "Don't mengubah warna outline kelas menjadi oranye atau limau.",
+      "Don't menambahkan sudut membulat pada foto dan kartu editorial."
     ]
   }
 }

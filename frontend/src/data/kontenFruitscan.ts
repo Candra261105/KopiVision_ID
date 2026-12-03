@@ -1,21 +1,24 @@
 import type { DataAnggota, DataFaseKopi, ItemInfoModal } from "../tipe";
 
+export const NAMA_MEREK = "KopiVision ID";
+
 export interface TautanNavigasi {
-  id: "beranda" | "jenis-buah" | "deteksi" | "kelompok" | "tentang-kami";
+  id: "beranda" | "jenis-buah" | "proses" | "fase-kopi" | "deteksi" | "tentang-kami";
   label: string;
 }
 
 export const DAFTAR_NAVIGASI: TautanNavigasi[] = [
   { id: "beranda", label: "Beranda" },
-  { id: "jenis-buah", label: "Jenis Buah" },
+  { id: "jenis-buah", label: "Cerita Kopi" },
+  { id: "proses", label: "Proses" },
+  { id: "fase-kopi", label: "Fase Kematangan" },
   { id: "deteksi", label: "Deteksi" },
-  { id: "kelompok", label: "Kelompok" },
   { id: "tentang-kami", label: "Tentang Kami" },
 ];
 
 export const KEUNGGULAN_HERO = [
   { id: "area", baris1: "Deteksi area", baris2: "pada buah" },
-  { id: "akurasi", baris1: "Tingkat akurasi", baris2: "tinggi" },
+  { id: "warna", baris1: "Baca warna", baris2: "tiga ruang" },
   { id: "info", baris1: "Informasi", baris2: "lengkap" },
 ] as const;
 
@@ -65,38 +68,11 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
   },
 ];
 
-export const FOTO_CONTOH_PCT = [
-  {
-    id: "contoh-1",
-    label: "Contoh 1",
-    namaBerkas: "contoh_1.jpg",
-    url: "/media/contoh_pct/contoh_1.jpg",
-  },
-  {
-    id: "contoh-2",
-    label: "Contoh 2",
-    namaBerkas: "contoh_2.jpg",
-    url: "/media/contoh_pct/contoh_2.jpg",
-  },
-  {
-    id: "contoh-3",
-    label: "Contoh 3",
-    namaBerkas: "contoh_3.jpg",
-    url: "/media/contoh_pct/contoh_3.jpg",
-  },
-  {
-    id: "contoh-4",
-    label: "Contoh 4",
-    namaBerkas: "contoh_4.jpg",
-    url: "/media/contoh_pct/contoh_4.jpg",
-  },
-] as const;
-
 export const DAFTAR_ANGGOTA: DataAnggota[] = [
-  { nama: "NAMA", npm: "NPM" },
-  { nama: "NAMA", npm: "NPM" },
-  { nama: "NAMA", npm: "NPM" },
-  { nama: "NAMA", npm: "NPM" },
+  { nama: "NAMA", npm: "NPM", foto: "/media/story/step-1.jpg" },
+  { nama: "NAMA", npm: "NPM", foto: "/media/phases/action-view.jpg" },
+  { nama: "NAMA", npm: "NPM", foto: "/media/hero/hero-1.jpg" },
+  { nama: "NAMA", npm: "NPM", foto: "/media/story/step-2.jpg" },
 ];
 
 export const KAMUS_MODAL_INFORMASI: Record<string, ItemInfoModal> = {
@@ -114,12 +90,12 @@ export const KAMUS_MODAL_INFORMASI: Record<string, ItemInfoModal> = {
       "Pengukuran warna memakai 3 ruang warna (RGB, HSV, CIELAB) agar konsisten terhadap perubahan pencahayaan.",
     ],
   },
-  "tentang-fruitscan": {
-    kunci: "tentang-fruitscan",
-    judul: "Tentang FruitScan",
+  "tentang-kopivision": {
+    kunci: "tentang-kopivision",
+    judul: "Tentang KopiVision ID",
     subjudul: "Aplikasi Pengolahan Citra Digital untuk buah kopi",
     paragraf: [
-      "FRUITSCAN menggabungkan segmentasi instance YOLO26n-seg dengan perbaikan kualitas citra berbasis OpenCV dan analisis tiga ruang warna.",
+      "KopiVision ID menggabungkan segmentasi instance YOLO26n-seg dengan perbaikan kualitas citra berbasis OpenCV dan analisis tiga ruang warna.",
       "Setiap buah kopi yang terdeteksi dievaluasi pikselnya satu per satu untuk menghasilkan rasio fase kematangan dan catatan kondisi fisik objek.",
     ],
     poin: [
@@ -148,7 +124,7 @@ export const KAMUS_MODAL_INFORMASI: Record<string, ItemInfoModal> = {
     ],
     poin: [
       "Mengurangi subjektivitas pengamatan mata terhadap warna merah, kuning, atau ungu gelap.",
-      "Dapat diuji langsung lewat unggah berkas, kamera perangkat, maupun foto contoh bawaan.",
+      "Dapat diuji langsung lewat unggah berkas atau kamera perangkat.",
     ],
   },
   "deteksi-jenis-buah": {

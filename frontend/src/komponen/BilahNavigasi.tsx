@@ -3,13 +3,24 @@ import { DAFTAR_NAVIGASI, type TautanNavigasi } from "../data/kontenFruitscan";
 import {
   IkonBeranda,
   IkonDeteksi,
+  IkonFaseKopi,
   IkonJenisBuah,
-  IkonKelompok,
+  IkonProses,
   IkonTentangKami,
-  LogoFruitscan,
+  LogoKopiVision,
 } from "./IkonVektor";
+import type { NamaRute } from "../rute";
 
 type IdSeksi = TautanNavigasi["id"];
+
+export function seksiAwalUntukRute(rute: NamaRute): IdSeksi {
+  return rute === "deteksi" ? "deteksi" : "beranda";
+}
+
+interface PropertiBilahNavigasi {
+  ruteAktif?: NamaRute;
+  saatPindah?: (rute: NamaRute, bagian?: string) => void;
+}
 
 function pilihIkonNav(id: IdSeksi) {
   switch (id) {
@@ -17,20 +28,28 @@ function pilihIkonNav(id: IdSeksi) {
       return <IkonBeranda />;
     case "jenis-buah":
       return <IkonJenisBuah />;
+    case "proses":
+      return <IkonProses />;
+    case "fase-kopi":
+      return <IkonFaseKopi />;
     case "deteksi":
       return <IkonDeteksi />;
-    case "kelompok":
-      return <IkonKelompok />;
     case "tentang-kami":
       return <IkonTentangKami />;
   }
 }
 
-export function BilahNavigasi() {
-  const [seksiAktif, setSeksiAktif] = useState<IdSeksi>("beranda");
+export function BilahNavigasi({ ruteAktif = "beranda", saatPindah }: PropertiBilahNavigasi) {
+  const [seksiAktif, setSeksiAktif] = useState<IdSeksi>(() => seksiAwalUntukRute(ruteAktif));
   const [menuTerbuka, setMenuTerbuka] = useState(false);
 
   useEffect(() => {
+    setSeksiAktif(seksiAwalUntukRute(ruteAktif));
+  }, [ruteAktif]);
+
+  useEffect(() => {
+    if (ruteAktif === "deteksi") return;
+
     const elemenSeksi = DAFTAR_NAVIGASI.map((item) =>
       document.getElementById(item.id),
     ).filter((el): el is HTMLElement => el !== null);
@@ -56,37 +75,65 @@ export function BilahNavigasi() {
 
     elemenSeksi.forEach((el) => pengamat.observe(el));
     return () => pengamat.disconnect();
-  }, []);
+  }, [ruteAktif]);
 
-  function tanganiKlikTautan(id: IdSeksi) {
+  function hrefUntuk(id: IdSeksi): string {
+    if (id === "deteksi") return "/deteksi";
+    if (ruteAktif === "deteksi") return id === "beranda" ? "/" : `/#${id}`;
+    return `#${id}`;
+  }
+
+  function tanganiKlikTautan(event: React.MouseEvent<HTMLAnchorElement>, id: IdSeksi) {
+    if (id === "deteksi" && ruteAktif === "deteksi") {
+      event.preventDefault();
+      setMenuTerbuka(false);
+      return;
+    }
+
+    if (id === "deteksi") {
+      event.preventDefault();
+      saatPindah?.("deteksi");
+    } else if (ruteAktif === "deteksi") {
+      event.preventDefault();
+      saatPindah?.("beranda", id === "beranda" ? undefined : id);
+    }
     setSeksiAktif(id);
+    setMenuTerbuka(false);
+  }
+
+  function tanganiKlikMerek(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (ruteAktif === "deteksi") {
+      event.preventDefault();
+      saatPindah?.("beranda");
+    }
+    setSeksiAktif("beranda");
     setMenuTerbuka(false);
   }
 
   return (
     <header className="pembungkus-nav">
-      <nav className="bilah-nav" aria-label="Navigasi utama FRUITSCAN">
+      <nav className="bilah-nav" aria-label="Navigasi utama KopiVision ID">
         <a
-          href="#beranda"
+          href={ruteAktif === "deteksi" ? "/" : "#beranda"}
           className="tautan-merek"
-          onClick={() => tanganiKlikTautan("beranda")}
+          onClick={(event) => tanganiKlikMerek(event)}
         >
-          <LogoFruitscan />
+          <LogoKopiVision />
         </a>
 
         <ul className="daftar-nav-desktop">
-          {DAFTAR_NAVIGASI.map((item) => {
+          {DAFTAR_NAVIGASI.filter((item) => item.id !== "deteksi").map((item, indeks) => {
             const aktif = seksiAktif === item.id;
             return (
               <li key={item.id}>
                 <a
-                  href={`#${item.id}`}
+                  href={hrefUntuk(item.id)}
                   className={`tautan-nav${aktif ? " aktif" : ""}`}
                   aria-current={aktif ? "page" : undefined}
-                  onClick={() => tanganiKlikTautan(item.id)}
+                  onClick={(event) => tanganiKlikTautan(event, item.id)}
                 >
-                  <span style={{ color: aktif ? "#1B5E27" : "#30422E", display: "inline-flex" }}>
-                    {pilihIkonNav(item.id)}
+                  <span className="nav-indeks" aria-hidden="true">
+                    {String(indeks + 1).padStart(2, "0")}
                   </span>
                   <span>{item.label}</span>
                 </a>
@@ -94,6 +141,21 @@ export function BilahNavigasi() {
             );
           })}
         </ul>
+
+        <button
+          type="button"
+          className="tombol-nav-cta"
+          onClick={() => {
+            if (ruteAktif === "deteksi") {
+              saatPindah?.("beranda");
+            } else {
+              saatPindah?.("deteksi");
+            }
+          }}
+        >
+          {ruteAktif === "deteksi" ? "Beranda" : "Deteksi Buah"}
+          <span aria-hidden="true">↗</span>
+        </button>
 
         <button
           type="button"
@@ -129,9 +191,9 @@ export function BilahNavigasi() {
             return (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={hrefUntuk(item.id)}
                 className={`tautan-nav${aktif ? " aktif" : ""}`}
-                onClick={() => tanganiKlikTautan(item.id)}
+                onClick={(event) => tanganiKlikTautan(event, item.id)}
               >
                 {pilihIkonNav(item.id)}
                 <span>{item.label}</span>

@@ -1,6 +1,6 @@
 # Atribusi Media Kopi & Ceri Asli (`frontend/public/media/`)
 
-Semua gambar pada folder ini adalah foto fotografi kopi asli berlisensi bebas/CC yang disimpan lokal untuk keandalan pemuatan aset tanpa hotlink eksternal.
+Media pada folder ini disimpan lokal agar halaman tidak bergantung pada hotlink eksternal. Catatan di bawah memisahkan aset yang mempunyai URL dan lisensi tercatat dari file yang provenance-nya belum dapat diverifikasi dari metadata repository.
 
 ## `beans/` (Potongan Transparan Hero)
 - `bean-1.webp`, `bean-2.webp`, `bean-6.webp`: Potongan biji kopi sangrai dari foto makro *Coffee Bean* oleh **Sascha Gebhardt** (Flickr, CC BY-NC 2.0) — `https://live.staticflickr.com/2800/4370672906_47944329b0_b.jpg`
@@ -16,7 +16,7 @@ Semua gambar pada folder ini adalah foto fotografi kopi asli berlisensi bebas/CC
 
 ## `hero/` & `story/`
 - `hero-1.jpg`: *Colombia - Coffee Triangle 049* oleh **mckaysavage** (Flickr, CC BY 2.0) — `https://live.staticflickr.com/3725/8806269330_451f299a29_b.jpg`
-- `hero-2.jpg`, `hero-7.jpg`, `hero-5.jpg`: *Coffee cherries - ripe*, *Green coffee cherries*, *Coffee branches filled with red and green berries* (Openverse CC/CC0 `pd.w.org` & Flickr)
+- `hero-2.jpg`: catatan aset awal menyebut *Coffee cherries - ripe* (Flickr, CC BY 2.0). Pemetaan file ini ke URL sumber belum diverifikasi ulang.
 - `hero-3.jpg`: *Yellow Catui* (Flickr, CC0)
 - `hero-4.jpg`: *Eugene Oregon organic roasted coffee beans* oleh **Don Hankins** (Flickr, CC BY 2.0) — `https://live.staticflickr.com/170/426262906_363f9144e0_b.jpg`
 - `hero-6.jpg`, `story/step-3.jpg`: *Guatemalan Premium Huehue* oleh **naotoj** (Flickr, CC BY-NC-SA 2.0) — `https://live.staticflickr.com/65535/50207938298_c7ca6268f8_b.jpg`
@@ -24,6 +24,13 @@ Semua gambar pada folder ini adalah foto fotografi kopi asli berlisensi bebas/CC
 - `story/step-1.jpg`: *Coffee farmers in Bantaeng and Gowa* oleh **World Agroforestry** (Flickr, CC BY-NC-SA 2.0) — `https://live.staticflickr.com/2944/15222101740_d35da9a2a1_b.jpg`
 - `story/step-2.jpg`: *Coffee Cherries on the Plant* (Flickr, CC BY 2.0) — `https://live.staticflickr.com/3386/3670923122_9e98416bf3_b.jpg`
 - `story/step-4.jpg`: *drum-type coffee bean roaster* oleh **detsugu** (Flickr, CC BY-NC 2.0) — `https://live.staticflickr.com/2192/2059915882_5c1b236828_b.jpg`
+- `hero-5.jpg`: kecocokan visual lokal indikatif dengan `C:\Users\dragon\Downloads\coffee_test_images\01_cabang_merah_hijau_cc0.jpg`. Sumber publik dan lisensinya belum dapat diverifikasi dari metadata repository.
+- `hero-7.jpg`: kecocokan visual lokal indikatif dengan `C:\Users\dragon\Downloads\coffee_test_images\03_ceri_hijau_mentah.jpg`. Sumber publik dan lisensinya belum dapat diverifikasi dari metadata repository.
 
 ## `samples/` (Foto Contoh Studio Inspeksi)
-- `sample-mixed.jpg`, `sample-ripe.jpg`, `sample-unripe.jpg`, `sample-panama.jpg`, `sample-overripe.jpg`: Salinan foto ceri kopi terverifikasi untuk uji model satu-klik di Studio.
+- `sample-mixed.jpg`: kecocokan visual lokal indikatif dengan `C:\Users\dragon\Downloads\coffee_test_images\01_cabang_merah_hijau_cc0.jpg`. Sumber publik dan lisensinya belum dapat diverifikasi dari metadata repository.
+- `sample-overripe.jpg`: kecocokan visual lokal indikatif dengan `C:\Users\dragon\Downloads\coffee_test_images\08_ceri_terlalu_matang_kering.jpg`. Sumber publik dan lisensinya belum dapat diverifikasi dari metadata repository.
+- `sample-ripe.jpg`, `sample-unripe.jpg`, `sample-panama.jpg`: file lokal untuk preview atau pengujian. Sumber publik dan lisensinya belum tercatat secara spesifik di repository.
+
+## `contoh_pct/`
+- `contoh_1.jpg` sampai `contoh_4.jpg`: aset lama tugas PCT yang masih tersimpan di repository. Folder ini tidak dirender sebagai selector foto contoh pada UI KopiVision ID. Sumber dan lisensinya tidak divalidasi ulang pada redesign ini.

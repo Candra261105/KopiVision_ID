@@ -1,5 +1,5 @@
 {
-  "name": "fruitscan-frontend",
+  "name": "kopivision-frontend",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.3.0",
+    "gsap": "^3.15.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "7.0.2",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0"
+    "@types/react-dom": "19.3.0",
+    "jsdom": "^31.0.1"
   }
 }

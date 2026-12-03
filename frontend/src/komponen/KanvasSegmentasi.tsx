@@ -19,6 +19,8 @@ export function KanvasSegmentasi({
   saatPilihObjek,
 }: PropertiKanvasSegmentasi) {
   const ukuran = daftarObjek[0]?.ukuran_citra ?? { width: 640, height: 640 };
+  const sisiTerkecil = Math.min(ukuran.width, ukuran.height);
+  const ukuranNomor = Math.min(96, Math.max(12, sisiTerkecil * 0.028));
 
   return (
     <div className="pembungkus-kanvas-svg">
@@ -33,7 +35,7 @@ export function KanvasSegmentasi({
           className="lapisan-poligon-svg"
           viewBox={`0 0 ${ukuran.width} ${ukuran.height}`}
           preserveAspectRatio="none"
-          role="img"
+          role="group"
           aria-label="Lapisan poligon segmentasi buah kopi"
         >
           {daftarObjek.map((objek) => {
@@ -49,7 +51,8 @@ export function KanvasSegmentasi({
                 key={objek.id}
                 role="button"
                 tabIndex={0}
-                aria-label={`Buah #${objek.id}, ${labelSingkat}, kepercayaan ${objek.confidence_pct}%`}
+                aria-label={`Buah nomor ${objek.id}, ${labelSingkat}`}
+                data-terpilih={terpilih}
                 onClick={() => saatPilihObjek(objek.id)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
@@ -61,26 +64,20 @@ export function KanvasSegmentasi({
                 <polygon
                   points={titik}
                   className="poligon-kopi"
-                  fill={warna}
-                  fillOpacity={terpilih ? 0.52 : 0.36}
-                  stroke={terpilih ? "#FFFFFF" : warna}
-                  strokeWidth={terpilih ? 3.5 : 2}
-                />
-                <circle
-                  cx={pusat.x}
-                  cy={pusat.y}
-                  r={terpilih ? 13 : 11}
-                  fill={terpilih ? "#1B5E27" : "rgba(18, 28, 18, 0.85)"}
-                  stroke="#FFFFFF"
-                  strokeWidth={1.6}
+                  fill="transparent"
+                  stroke={terpilih ? "#FFF7E8" : warna}
+                  strokeOpacity={terpilih ? 1 : 0.78}
+                  strokeWidth={terpilih ? 3.2 : 1.6}
+                  vectorEffect="non-scaling-stroke"
                 />
                 <text
                   x={pusat.x}
-                  y={pusat.y + 4}
+                  y={pusat.y}
+                  className="nomor-buah"
+                  fontSize={ukuranNomor}
                   textAnchor="middle"
-                  fill="#FFFFFF"
-                  fontSize="11"
-                  fontWeight="800"
+                  dominantBaseline="central"
+                  aria-hidden="true"
                 >
                   {objek.id}
                 </text>

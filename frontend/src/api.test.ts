@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   WARNA_KELAS,
   ambilLabelSingkat,
-  deteksiDariUrlContoh,
   deteksiGambar,
 } from "./api";
 
@@ -10,7 +9,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("api FRUITSCAN", () => {
+describe("api KopiVision ID", () => {
   it("memetakan warna kelas dan label singkat sesuai notebook PCT", () => {
     expect(WARNA_KELAS.unripe).toBe("rgb(46, 204, 113)");
     expect(WARNA_KELAS.semi_ripe).toBe("rgb(241, 196, 15)");
@@ -62,27 +61,4 @@ describe("api FRUITSCAN", () => {
     await expect(deteksiGambar(berkas)).rejects.toThrow("Berkas gambar kosong.");
   });
 
-  it("mengambil foto contoh lokal dan mengirimkannya ke endpoint deteksi", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(new Response(new Blob(["contoh"], { type: "image/jpeg" }), { status: 200 }))
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            diagnosis: { kecerahan: 110, kontras: 38.2, ketajaman: 25.1, status: "Baik" },
-            citra_asli: "data:image/jpeg;base64,a",
-            citra_grayscale: "data:image/jpeg;base64,b",
-            citra_perbaikan: "data:image/jpeg;base64,c",
-            daftar_objek: [],
-          }),
-          { status: 200 },
-        ),
-      );
-    vi.stubGlobal("fetch", fetchMock);
-
-    await deteksiDariUrlContoh("/media/contoh_pct/contoh_1.jpg", "contoh_1.jpg", "median");
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(fetchMock.mock.calls[0][0]).toBe("/media/contoh_pct/contoh_1.jpg");
-    expect(fetchMock.mock.calls[1][0]).toBe("/api/deteksi-gambar");
-  });
 });

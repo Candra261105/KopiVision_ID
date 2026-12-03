@@ -1,6 +1,6 @@
-# FRUITSCAN
+# KopiVision ID
 
-Aplikasi web lokal untuk mendeteksi buah kopi dan mengklasifikasikan 5 tingkat kematangan menggunakan segmentasi instance `YOLO26n-seg`, perbaikan citra adaptif berbasis grayscale, serta analisis warna `RGB`, `HSV`, dan `CIELAB`.
+Aplikasi web lokal untuk membaca kematangan buah kopi dari foto. KopiVision ID memakai segmentasi instance `YOLO26n-seg`, perbaikan citra adaptif berbasis grayscale, serta analisis warna `RGB`, `HSV`, dan `CIELAB`.
 
 Seluruh logika inferensi dan klasifikasi mengikuti notebook proyek `coffee_fruit_ripeness.ipynb` dengan bobot model `backend/model/yolo26n_seg_kopi.pt` (1 kelas `kopi`, `imgsz=640`, `conf=0.45`).
 
@@ -13,6 +13,15 @@ Seluruh logika inferensi dan klasifikasi mengikuti notebook proyek `coffee_fruit
 | `ripe` | Matang | Dominan merah cerah (`R > G`, `R > B`, `a* > 15`) |
 | `overripe` | Lewat Matang | Merah gelap keunguan (`V` rendah, `L*` rendah) |
 | `dry` | Kering / Cacat | Saturasi dan kecerahan rendah (`S` rendah, `V` gelap) |
+
+## Struktur halaman
+
+- `/` adalah landing editorial dengan urutan hero, manifesto, proses, showcase deteksi, cerita kopi, lima fase kematangan, anggota, dan footer.
+- `/deteksi` adalah workspace untuk unggah foto, membuka kamera, memilih denoise, melihat diagnosis, dan memeriksa hasil.
+- Route yang tidak dikenal diarahkan kembali ke `/`.
+- Navigasi Back/Forward browser memakai History API. Tautan dari workspace ke section landing akan menggulir setelah landing selesai dirender.
+- Overlay hasil memakai satu outline poligon per objek dan nomor buah di tengah polygon. Tidak ada bounding box atau label yang menutupi foto; seluruh area polygon menjadi hit-area untuk memilih buah.
+- Panel pada hero dan showcase hanya pratinjau statis bentuk laporan. Panel itu tidak menampilkan confidence, akurasi, diagnosis, atau persentase hasil pengguna.
 
 ## Prasyarat
 
@@ -37,7 +46,7 @@ cmd /c npm install --prefix frontend
 run_all.cmd
 ```
 
-Dua jendela Command Prompt akan terbuka untuk backend dan frontend.
+Dua jendela Command Prompt akan terbuka untuk backend dan frontend. Buka `http://127.0.0.1:5173/` untuk landing atau langsung `http://127.0.0.1:5173/deteksi` untuk workspace.
 
 | Layanan | Alamat |
 |---|---|
@@ -61,14 +70,23 @@ curl.exe -X POST `
   http://127.0.0.1:8000/api/deteksi-gambar
 ```
 
-Respons JSON memuat daftar `buah` (poligon SVG ternormalisasi, `kelas_kematangan`, skor `confidence`, nilai `rgb`, `hsv`, `cielab`, dan `catatan_fisik`), `ringkasan_kelas`, `perbaikan_citra`, serta preview base64 citra grayscale sebelum/sesudah perbaikan.
+Respons JSON memiliki tiga kelompok field di level teratas:
+
+- `diagnosis`: nilai `kecerahan`, `kontras`, `ketajaman`, dan `status` perbaikan citra.
+- `citra_asli`, `citra_grayscale`, dan `citra_perbaikan`: data URL JPEG untuk preview pada frontend.
+- `daftar_objek`: daftar objek terdeteksi. Setiap item memuat `id`, `objek`, `confidence_pct`, `hasil_deteksi`, `keterangan_objek`, `verifikasi_pengguna`, `ukuran_citra`, dan `poligon`.
+- `hasil_deteksi` berada di dalam setiap item `daftar_objek`. Isinya mencakup ruang `RGB`, `HSV`, dan `CIELAB`, dengan `persentase`, `kategori_akhir`, dan `kelas_kode` pada masing-masing ruang.
+
+## Kamera dan media
+
+Tombol `Buka Kamera` meminta izin kamera browser. Jika kamera tidak tersedia atau izin ditolak, KopiVision ID menampilkan pesan dan membuka jalur pemilihan file sebagai fallback. Foto utama landing dan workspace disimpan lokal di `frontend/public/media/`, dengan sumber dan lisensi dicatat di [`frontend/public/media/ATTRIBUTION.md`](frontend/public/media/ATTRIBUTION.md). Aset yang provenance-nya belum terverifikasi ditandai di file atribusi tersebut.
 
 ## Konfigurasi backend
 
 | Environment variable | Default | Fungsi |
 |---|---|---|
-| `FRUITSCAN_MODEL_PATH` | `backend/model/yolo26n_seg_kopi.pt` | Path file bobot model `.pt` alternatif |
-| `FRUITSCAN_CORS` | `http://127.0.0.1:5173,http://localhost:5173` | Daftar origin CORS dipisah koma |
+| `FRUITSCAN_MODEL_PATH` | `backend/model/yolo26n_seg_kopi.pt` | Path file bobot model `.pt` alternatif. Nama variabel dipertahankan untuk kompatibilitas konfigurasi internal. |
+| `FRUITSCAN_CORS` | `http://127.0.0.1:5173,http://localhost:5173` | Daftar origin CORS dipisah koma. Nama variabel dipertahankan untuk kompatibilitas konfigurasi internal. |
 
 ## Pengujian
 
@@ -85,6 +103,8 @@ cmd /c npm --prefix frontend run build
 | `npm.ps1 cannot be loaded` di PowerShell | Kebijakan eksekusi PowerShell memblokir skrip | Jalankan lewat `cmd /c npm ...` |
 | Frontend gagal memanggil API | Backend belum berjalan atau port `8000` terpakai | Jalankan `run_backend.cmd` lalu cek `http://127.0.0.1:8000/kesehatan` |
 | Error `No module named 'app'` | `PYTHONPATH` atau `--app-dir backend` tidak dipasang | Jalankan `uvicorn app.utama:app --app-dir backend` |
+| Kamera ditolak atau tidak tersedia | Browser tidak memberi `getUserMedia` atau izin kamera ditolak | Gunakan pesan fallback lalu pilih `Upload Foto` |
+| Refresh langsung `/deteksi` pada server development | Server statis perlu fallback ke `index.html` | Gunakan `run_frontend.cmd` atau `npm run dev` Vite lokal |
 
 ## Struktur direktori utama
 
@@ -102,10 +122,11 @@ backend/
   model/yolo26n_seg_kopi.pt   Bobot model YOLO26n-seg
   tests/                      Unit test dan API test backend
 frontend/
-  src/komponen/               Komponen UI FRUITSCAN (Beranda, Kopi Arabika, Fase, Deteksi, Anggota, Tentang Kami)
-  src/data/kontenSitus.ts     Konten statis, daftar anggota, dan deskripsi 5 fase
-  src/pustaka/                Klien API deteksi dan utilitas overlay poligon
+  src/animasi/                Hook GSAP dengan cleanup dan dukungan reduced motion
+  src/komponen/               Komponen landing, workspace deteksi, dan overlay polygon
+  src/data/kontenFruitscan.ts Konten statis, daftar anggota, dan deskripsi 5 fase
+  src/api.ts                  Klien API deteksi
   public/media/               Foto sampel buah kopi dan aset lokal
-DESIGN.md                     Spesifikasi desain dan token antarmuka FRUITSCAN
-PRODUCT.md                    Dokumen konteks dan prinsip produk FRUITSCAN
+DESIGN.md                     Spesifikasi sistem visual KopiVision ID
+PRODUCT.md                    Dokumen konteks dan prinsip produk KopiVision ID
 ```

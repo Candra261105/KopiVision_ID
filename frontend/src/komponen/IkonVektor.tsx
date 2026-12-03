@@ -4,7 +4,7 @@ interface PropertiIkon {
   className?: string;
 }
 
-export function LogoFruitscan({ className = "" }: PropertiIkon) {
+export function LogoKopiVision({ className = "" }: PropertiIkon) {
   return (
     <span
       className={className}
@@ -17,26 +17,12 @@ export function LogoFruitscan({ className = "" }: PropertiIkon) {
         fill="none"
         aria-hidden="true"
       >
-        <path
-          d="M35 12C35 6 42 3 47 5C46 11 41 15 35 12Z"
-          fill="#74CE20"
-        />
-        <path
-          d="M32 10C32 6 34 4 36 3"
-          stroke="#1B5E27"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <circle cx="31" cy="36" r="22" fill="#1B5E27" />
-        <circle cx="31" cy="36" r="18.5" fill="#FFFFFF" />
-        <circle cx="31" cy="36" r="15.5" fill="#F68B1F" />
-        <path d="M31 20.5V51.5" stroke="#FFFFFF" strokeWidth="2.2" />
-        <path d="M15.5 36H46.5" stroke="#FFFFFF" strokeWidth="2.2" />
-        <path d="M20 25L42 47" stroke="#FFFFFF" strokeWidth="2.2" />
-        <path d="M42 25L20 47" stroke="#FFFFFF" strokeWidth="2.2" />
-        <circle cx="31" cy="36" r="3" fill="#FFFFFF" />
-        <circle cx="48" cy="14" r="2.2" fill="#74CE20" />
-        <circle cx="53" cy="20" r="1.5" fill="#F68B1F" />
+        <path d="M32 11C35 6 42 4 47 6C45 12 39 15 32 11Z" fill="var(--warna-limau)" />
+        <path d="M32 11C33 7 35 5 38 3" stroke="var(--warna-hijau)" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M13 28H48V42C48 50 42 55 30.5 55C19 55 13 50 13 42V28Z" fill="#6B3E26" />
+        <path d="M13 31H48" stroke="#F5E6C8" strokeWidth="3" />
+        <path d="M48 34H52C57 34 59 38 57 42C55 46 52 47 48 46" stroke="#6B3E26" strokeWidth="3.5" fill="none" />
+        <path d="M21 21C18 18 18 15 21 12M31 21C28 18 28 15 31 12" stroke="#F5E6C8" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
       <span
         style={{
@@ -46,8 +32,8 @@ export function LogoFruitscan({ className = "" }: PropertiIkon) {
           lineHeight: 1,
         }}
       >
-        <span style={{ color: "#1B5E27" }}>FRUIT</span>
-        <span style={{ color: "#74CE20" }}>SCAN</span>
+        <span style={{ color: "var(--warna-hijau-tua)" }}>Kopi</span>
+        <span style={{ color: "var(--warna-cokelat)" }}>Vision ID</span>
       </span>
     </span>
   );
@@ -66,6 +52,24 @@ export function IkonJenisBuah() {
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M15.5 4.2C14.1 4.2 12.9 4.9 12.2 6C11.4 4.8 10.1 4.2 8.7 4.2C6 4.2 4 6.7 4 10.1C4 14.6 7.5 20.5 10.4 20.5C11.3 20.5 11.7 20 12.2 20C12.7 20 13.1 20.5 14 20.5C16.9 20.5 20.4 14.6 20.4 10.1C20.4 6.7 18.4 4.2 15.5 4.2Z" />
       <path d="M12.5 4.2C12.8 2.6 14.1 1.5 15.8 1.5C15.8 3.2 14.3 4.5 12.5 4.2Z" />
+    </svg>
+  );
+}
+
+export function IkonProses() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 7H20M4 12H16M4 17H12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M17 15L20 18L17 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function IkonFaseKopi() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="2" />
+      <path d="M12 7V12L15.5 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -103,9 +107,9 @@ export function IkonTentangKami() {
 export function IkonKacaPembesar() {
   return (
     <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="29" cy="19" r="11" stroke="#74CE20" strokeWidth="4" />
-      <circle cx="29" cy="19" r="7.2" stroke="#1B5E27" strokeWidth="1.5" strokeOpacity="0.35" />
-      <path d="M21 27L10 38" stroke="#74CE20" strokeWidth="5.5" strokeLinecap="round" />
+      <circle cx="29" cy="19" r="11" stroke="var(--warna-limau)" strokeWidth="4" />
+      <circle cx="29" cy="19" r="7.2" stroke="var(--warna-hijau-tua)" strokeWidth="1.5" strokeOpacity="0.35" />
+      <path d="M21 27L10 38" stroke="var(--warna-limau)" strokeWidth="5.5" strokeLinecap="round" />
     </svg>
   );
 }
@@ -115,8 +119,8 @@ export function IkonPetir() {
     <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <path
         d="M27 5L11 26H23L20 43L37 21H25L27 5Z"
-        fill="#74CE20"
-        stroke="#74CE20"
+        fill="var(--warna-limau)"
+        stroke="var(--warna-limau)"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
@@ -129,13 +133,13 @@ export function IkonPerisai() {
     <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <path
         d="M24 6L9 12V23C9 32.5 15.4 40.3 24 43C32.6 40.3 39 32.5 39 23V12L24 6Z"
-        stroke="#74CE20"
+        stroke="var(--warna-limau)"
         strokeWidth="3.6"
         strokeLinejoin="round"
       />
       <path
         d="M17.5 24.5L22 29L31 19"
-        stroke="#74CE20"
+        stroke="var(--warna-limau)"
         strokeWidth="3.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -153,7 +157,7 @@ export function IkonUnggah() {
       />
       <path
         d="M12 10.5V16.5M12 10.5L9.5 13M12 10.5L14.5 13"
-        stroke="#74CE20"
+        stroke="var(--warna-limau)"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -169,8 +173,8 @@ export function IkonKamera() {
         d="M4 7.5C4 6.4 4.9 5.5 6 5.5H8.3L9.6 4H14.4L15.7 5.5H18C19.1 5.5 20 6.4 20 7.5V18C20 19.1 19.1 20 18 20H6C4.9 20 4 19.1 4 18V7.5Z"
         fill="#FFFFFF"
       />
-      <circle cx="12" cy="12.8" r="3.4" fill="#1B5E27" />
-      <circle cx="17.2" cy="8.5" r="0.9" fill="#1B5E27" />
+      <circle cx="12" cy="12.8" r="3.4" fill="var(--warna-hijau-tua)" />
+      <circle cx="17.2" cy="8.5" r="0.9" fill="var(--warna-hijau-tua)" />
     </svg>
   );
 }
@@ -197,11 +201,11 @@ export function IlustrasiKartuAnggota() {
       />
       <path
         d="M0 132C35 124 68 128 102 139C135 150 168 134 200 138V200H0V132Z"
-        fill="#99CA4E"
+        fill="var(--warna-limau)"
       />
       <path
         d="M0 156C40 166 72 152 110 144C146 136 174 146 200 154V200H0V156Z"
-        fill="#5F7D2C"
+        fill="var(--warna-hijau)"
       />
     </svg>
   );
