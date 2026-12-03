@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { BagianAnggota } from "../komponen/BagianAnggota";
 import { BagianCeritaKopi } from "../komponen/BagianCeritaKopi";
 import { BagianFaseKopi } from "../komponen/BagianFaseKopi";
+import { BagianManifestoKopi } from "../komponen/BagianManifestoKopi";
 import { BagianPenjelasanDeteksi } from "../komponen/BagianPenjelasanDeteksi";
 import { BagianProsesKopiVision } from "../komponen/BagianProsesKopiVision";
 import { BagianTentangKami } from "../komponen/BagianTentangKami";
@@ -24,6 +25,7 @@ export function HalamanBeranda({ saatPindah, itemModal, saatBukaInfo, saatTutupI
   return (
     <div ref={halamanRef} className="halaman-beranda-kopivision">
       <HeroKopiVision saatPindah={saatPindah} />
+      <BagianManifestoKopi />
       <BagianCeritaKopi saatBukaInfo={saatBukaInfo} />
       <BagianFaseKopi />
       <BagianPenjelasanDeteksi saatPindah={saatPindah} />
