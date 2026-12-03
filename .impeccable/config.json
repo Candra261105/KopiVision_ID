@@ -1,0 +1,16 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "reference/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "createdAt": "2026-12-03T13:27:08.611Z",
+        "reason": "Pop spring disengaja untuk centang checklist, mengikuti keyframe check-pop referensi apocalypse"
+      }
+    ]
+  }
+}

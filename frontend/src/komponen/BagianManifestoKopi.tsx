@@ -17,13 +17,19 @@ export function BagianManifestoKopi() {
         </h2>
 
         <div className="manifesto-kaki">
+          <div className="manifesto-progres-baris">
+            <span className="manifesto-gulir-label">GULIR UNTUK MEMBACA</span>
+            <div className="manifesto-progres-track" aria-hidden="true">
+              <div className="manifesto-progres-isi" />
+            </div>
+            <span className="manifesto-penghitung" aria-live="off">
+              0/9 KATA
+            </span>
+          </div>
           <p className="manifesto-editorial-catatan">
             KopiVision ID menerjemahkan foto buah kopi menjadi pengamatan yang lebih mudah
             diikuti, tanpa mengubah foto aslinya.
           </p>
-          <span className="manifesto-cap" aria-hidden="true">
-            KOPIVISION — ID
-          </span>
         </div>
       </div>
     </section>

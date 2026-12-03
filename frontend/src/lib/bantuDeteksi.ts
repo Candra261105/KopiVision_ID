@@ -40,3 +40,35 @@ export function hitungTitikTengah(poligon: [number, number][]): { x: number; y: 
     y: Number((totalY / poligon.length).toFixed(1)),
   };
 }
+
+// Point-in-polygon (ray casting). Klik di SELURUH area buah, bukan hanya tepi.
+export function titikDalamPoligon(
+  x: number,
+  y: number,
+  poligon: [number, number][],
+): boolean {
+  if (poligon.length < 3) return false;
+  let dalam = false;
+  for (let i = 0, j = poligon.length - 1; i < poligon.length; j = i, i += 1) {
+    const [xi, yi] = poligon[i];
+    const [xj, yj] = poligon[j];
+    const perpotongan =
+      yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi;
+    if (perpotongan) dalam = !dalam;
+  }
+  return dalam;
+}
+
+// Cari id buah yang memuat titik. Kembalikan null kalau di luar buah.
+export function cariIdBuahPadaTitik(
+  x: number,
+  y: number,
+  daftarObjek: ObjekKopi[],
+): number | null {
+  // Buah kecil di atas buah besar menang; periksa id terbesar dulu.
+  const urut = [...daftarObjek].sort((a, b) => b.id - a.id);
+  for (const objek of urut) {
+    if (titikDalamPoligon(x, y, objek.poligon)) return objek.id;
+  }
+  return null;
+}

@@ -2188,3 +2188,12 @@ footer {
     will-change: auto;
   }
 }
+
+/* Buah bisa diklik di SELURUH area; tanpa kotak/bounding-box saat klik/focus. */
+.lapisan-poligon-svg { pointer-events: auto; }
+.grup-buah-kopi { pointer-events: all; cursor: pointer; outline: none !important; }
+.grup-buah-kopi:focus, .grup-buah-kopi:focus-visible, .grup-buah-kopi:focus-within { outline: none !important; box-shadow: none !important; }
+.grup-buah-kopi:focus-visible .poligon-kopi { stroke: var(--kv-orange, #cf5a24); stroke-opacity: 1; stroke-width: 3.4; }
+.poligon-kopi { pointer-events: all; fill: transparent; }
+.nomor-buah { pointer-events: none; user-select: none; }
+.lapisan-poligon-svg rect, .grup-buah-kopi rect { display: none !important; }

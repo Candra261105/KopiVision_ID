@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+﻿import React, { useEffect, useState } from "react";
 import { KAMUS_MODAL_INFORMASI } from "./data/kontenFruitscan";
 import { BagianDeteksiBuah } from "./komponen/BagianDeteksiBuah";
 import { BilahNavigasi } from "./komponen/BilahNavigasi";
@@ -53,7 +53,7 @@ export function App() {
 
   if (rute === "deteksi") {
     return (
-      <div className="wadah-kopivision">
+      <div className="wadah-kopivision halaman-beranda-kopivision">
         <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
         <div className="kepala-situs">
           <PitaPengumumanKopi saatPindah={() => pindahKeRute("deteksi")} />

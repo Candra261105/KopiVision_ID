@@ -455,7 +455,7 @@ export function BagianDeteksiBuah() {
                           marginBottom: "8px",
                         }}
                       >
-                        <h3 style={{ margin: 0, color: "var(--warna-hijau-tua)" }}>
+                        <h3 style={{ margin: 0, color: "var(--aksen-inspeksi, var(--warna-hijau-tua))" }}>
                           Buah #{objekTerpilih.id} · {objekTerpilih.objek}
                         </h3>
                         <span
@@ -512,7 +512,7 @@ export function BagianDeteksiBuah() {
                     </div>
 
                     <div className="kartu-inspeksi-objek">
-                      <h4 style={{ margin: "0 0 10px", color: "var(--warna-hijau-tua)" }}>
+                      <h4 style={{ margin: "0 0 10px", color: "var(--aksen-inspeksi, var(--warna-hijau-tua))" }}>
                         Daftar Objek Terdeteksi (klik baris atau poligon)
                       </h4>
                       <table className="tabel-daftar-objek">
@@ -567,7 +567,7 @@ export function BagianDeteksiBuah() {
                   </>
                 ) : (
                   <div className="kartu-inspeksi-objek">
-                    <h3 style={{ margin: "0 0 8px", color: "var(--warna-hijau-tua)" }}>
+                    <h3 style={{ margin: "0 0 8px", color: "var(--aksen-inspeksi, var(--warna-hijau-tua))" }}>
                       Tidak Ada Buah Terdeteksi
                     </h3>
                     <p style={{ margin: 0 }}>

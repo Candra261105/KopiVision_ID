@@ -28,8 +28,8 @@ export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
           </p>
           <h1 id="judul-hero-kopivision">
             <span className="hero-baris-script">Baca buahnya.</span>
-            <span className="hero-baris">Pahami</span>
-            <span className="hero-baris hero-baris--outline">panennya.</span>
+            <span className="hero-baris hero-baris--oranye">Pahami</span>
+            <span className="hero-baris">panennya.</span>
           </h1>
           <p className="hero-kopivision-deskripsi">
             Satu foto ranting kopi menjadi peta bentuk, warna, dan fase kematangan. Bukan dugaan
@@ -50,28 +50,37 @@ export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
         </div>
 
         <div className="hero-editorial-media" aria-label="Komposisi foto kopi dan pratinjau laporan">
-          <span className="hero-editorial-stempel">KEBUN / 01</span>
-          <span className="hero-editorial-jam">PCT 106 — 2026</span>
+          <div className="hero-kolase-kartu">
+            <figure className="hero-editorial-image hero-editorial-image--front">
+              <img src="/media/hero/hero-1.jpg" alt="Ceri kopi merah dan hijau di ranting" />
+              <span className="hero-foto-kapsul">DOMPOLAN LAPANGAN</span>
+            </figure>
+            <figure className="hero-editorial-image hero-editorial-image--back">
+              <img src="/media/hero/hero-6.jpg" alt="" aria-hidden="true" />
+              <span className="hero-foto-kapsul">UNRIPE · SEMI-RIPE</span>
+            </figure>
+            <figure className="hero-editorial-image hero-editorial-image--kecil">
+              <img
+                src="/media/phases/action-view.jpg"
+                alt="Buah kopi merah yang siap dipetik"
+                loading="lazy"
+              />
+              <span className="hero-foto-kapsul">RIPE · SIAP PETIK</span>
+            </figure>
+            <div className="hero-kolase-panel">
+              <PanelPratinjauLaporan varian="hero" />
+            </div>
+          </div>
 
-          <figure className="hero-editorial-image hero-editorial-image--back">
-            <img src="/media/hero/hero-6.jpg" alt="" aria-hidden="true" />
-          </figure>
-          <figure className="hero-editorial-image hero-editorial-image--front">
-            <img src="/media/hero/hero-1.jpg" alt="Ceri kopi merah dan hijau di ranting" />
-          </figure>
-          <figure className="hero-editorial-image hero-editorial-image--kecil">
-            <img
-              src="/media/phases/action-view.jpg"
-              alt="Buah kopi merah yang siap dipetik"
-              loading="lazy"
-            />
-          </figure>
-
-          <PanelPratinjauLaporan varian="hero" />
-
-          <img className="hero-biji hero-biji--satu" src="/media/beans/bean-1.webp" alt="" aria-hidden="true" />
-          <img className="hero-biji hero-biji--dua" src="/media/beans/bean-3.webp" alt="" aria-hidden="true" />
-          <img className="hero-biji hero-biji--tiga" src="/media/beans/bean-6.webp" alt="" aria-hidden="true" />
+          <span className="hero-biji-lapisan hero-biji-lapisan--satu" aria-hidden="true">
+            <img className="hero-biji hero-biji--satu" src="/media/beans/bean-1.webp" alt="" />
+          </span>
+          <span className="hero-biji-lapisan hero-biji-lapisan--dua" aria-hidden="true">
+            <img className="hero-biji hero-biji--dua" src="/media/beans/bean-3.webp" alt="" />
+          </span>
+          <span className="hero-biji-lapisan hero-biji-lapisan--tiga" aria-hidden="true">
+            <img className="hero-biji hero-biji--tiga" src="/media/beans/bean-6.webp" alt="" />
+          </span>
         </div>
       </div>
 
