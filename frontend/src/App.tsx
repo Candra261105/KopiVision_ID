@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { KAMUS_MODAL_INFORMASI } from "./data/kontenFruitscan";
 import { BagianDeteksiBuah } from "./komponen/BagianDeteksiBuah";
 import { BilahNavigasi } from "./komponen/BilahNavigasi";
+import { PitaPengumumanKopi } from "./komponen/PitaPengumumanKopi";
 import { HalamanBeranda } from "./halaman/HalamanBeranda";
 import { HalamanDeteksi } from "./halaman/HalamanDeteksi";
 import { BacaRute, gulirKeBagian, judulUntukRute, pindahKeRute, type NamaRute } from "./rute";
@@ -63,9 +64,10 @@ export function App() {
   }
 
   return (
-    <div className="wadah-kopivision">
-      <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
-      <BilahNavigasi ruteAktif="beranda" saatPindah={pindahKeRute} />
+      <div className="wadah-kopivision">
+        <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
+        <PitaPengumumanKopi saatPindah={bukaDeteksi} />
+        <BilahNavigasi ruteAktif="beranda" saatPindah={pindahKeRute} />
       <main id="konten-utama">
         <HalamanBeranda
           saatPindah={bukaDeteksi}
