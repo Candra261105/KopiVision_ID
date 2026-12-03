@@ -1,6 +1,6 @@
 import React from "react";
 import { WARNA_KELAS, ambilLabelSingkat } from "../api";
-import { bentukTitikSvg } from "../lib/bantuDeteksi";
+import { bentukTitikSvg, hitungTitikTengah } from "../lib/bantuDeteksi";
 import type { ObjekKopi, RuangWarna } from "../tipe";
 
 interface PropertiKanvasSegmentasi {
@@ -19,6 +19,8 @@ export function KanvasSegmentasi({
   saatPilihObjek,
 }: PropertiKanvasSegmentasi) {
   const ukuran = daftarObjek[0]?.ukuran_citra ?? { width: 640, height: 640 };
+  const sisiTerkecil = Math.min(ukuran.width, ukuran.height);
+  const ukuranNomor = Math.min(96, Math.max(12, sisiTerkecil * 0.028));
 
   return (
     <div className="pembungkus-kanvas-svg">
@@ -41,6 +43,7 @@ export function KanvasSegmentasi({
             const warna = WARNA_KELAS[hasilRuang.kelas_kode];
             const terpilih = objek.id === idTerpilih;
             const titik = bentukTitikSvg(objek.poligon);
+            const pusat = hitungTitikTengah(objek.poligon);
             const labelSingkat = ambilLabelSingkat(hasilRuang.kelas_kode);
 
             return (
@@ -48,7 +51,7 @@ export function KanvasSegmentasi({
                 key={objek.id}
                 role="button"
                 tabIndex={0}
-                aria-label={`Buah #${objek.id}, ${labelSingkat}, kepercayaan ${objek.confidence_pct}%`}
+                aria-label={`Buah nomor ${objek.id}, ${labelSingkat}`}
                 data-terpilih={terpilih}
                 onClick={() => saatPilihObjek(objek.id)}
                 onKeyDown={(event) => {
@@ -61,11 +64,23 @@ export function KanvasSegmentasi({
                 <polygon
                   points={titik}
                   className="poligon-kopi"
-                  fill="none"
+                  fill="transparent"
                   stroke={terpilih ? "#FFF7E8" : warna}
-                  strokeOpacity={terpilih ? 1 : 0.72}
-                  strokeWidth={terpilih ? 4 : 1.6}
+                  strokeOpacity={terpilih ? 1 : 0.78}
+                  strokeWidth={terpilih ? 3.2 : 1.6}
+                  vectorEffect="non-scaling-stroke"
                 />
+                <text
+                  x={pusat.x}
+                  y={pusat.y}
+                  className="nomor-buah"
+                  fontSize={ukuranNomor}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  aria-hidden="true"
+                >
+                  {objek.id}
+                </text>
               </g>
             );
           })}

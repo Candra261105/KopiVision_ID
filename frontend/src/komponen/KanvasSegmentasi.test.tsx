@@ -60,7 +60,7 @@ const OBJEK_UJI: ObjekKopi[] = [
 ];
 
 describe("KanvasSegmentasi", () => {
-  it("hanya merender outline polygon dan menonjolkan objek yang dipilih", () => {
+  it("membuat seluruh area polygon bisa diklik dan menampilkan nomor buah", () => {
     const markup = renderToStaticMarkup(
       <KanvasSegmentasi
         gambarSrc="data:image/jpeg;base64,gambar"
@@ -75,11 +75,15 @@ describe("KanvasSegmentasi", () => {
     expect(markup).toContain('data-terpilih="true"');
     expect(markup).toContain('data-terpilih="false"');
     expect(markup).toContain('role="group"');
+    expect(markup).toContain('role="button"');
     expect(markup).not.toContain('role="img"');
-    expect(markup).toMatch(/<polygon[^>]*fill="none"/g);
+    expect(markup).toMatch(/<polygon[^>]*fill="transparent"/g);
+    expect(markup).not.toMatch(/<polygon[^>]*fill="none"/g);
     expect(markup).not.toContain("fill-opacity");
     expect(markup).not.toContain("<circle");
-    expect(markup).not.toContain("<text");
+    expect(markup).toContain('class="nomor-buah"');
+    expect(markup).toContain(">1</text>");
+    expect(markup).toContain(">2</text>");
     expect(markup).not.toContain("<rect");
     expect(markup).not.toContain("kotak-bounding");
   });
