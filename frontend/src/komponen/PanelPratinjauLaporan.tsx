@@ -8,7 +8,10 @@ interface PropertiPanelPratinjauLaporan {
 
 export function PanelPratinjauLaporan({ varian }: PropertiPanelPratinjauLaporan) {
   return (
-    <aside className={`panel-pratinjau-laporan panel-pratinjau-laporan--${varian}`} aria-label="Pratinjau laporan">
+    <aside
+      className={`panel-pratinjau-laporan panel-pratinjau-laporan--${varian}${varian === "hero" ? " hero-editorial-panel" : ""}`}
+      aria-label="Pratinjau laporan"
+    >
       <img
         className="panel-pratinjau-gambar"
         src="/media/hero/hero-8.jpg"

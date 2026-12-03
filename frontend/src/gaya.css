@@ -638,6 +638,14 @@ footer {
   filter: saturate(0.88) contrast(1.04);
 }
 
+.hero-editorial-image--back,
+.hero-editorial-image--front,
+.hero-editorial-panel,
+.manifesto-editorial,
+.proses-editorial-track {
+  will-change: transform;
+}
+
 .hero-editorial-image--back {
   top: 4%;
   right: 4%;
@@ -2033,6 +2041,14 @@ footer {
     min-height: 430px;
   }
 
+  .hero-editorial-image--back,
+  .hero-editorial-image--front,
+  .hero-editorial-panel,
+  .manifesto-editorial,
+  .proses-editorial-track {
+    will-change: auto;
+  }
+
   .hero-editorial-media .panel-pratinjau-laporan {
     width: calc(100% - 46px);
   }
@@ -2166,5 +2182,14 @@ footer {
 
   .hero-kopivision-latar {
     transform: none !important;
+  }
+
+  .hero-editorial-image--back,
+  .hero-editorial-image--front,
+  .hero-editorial-panel,
+  .manifesto-editorial,
+  .proses-editorial-track {
+    transform: none !important;
+    will-change: auto;
   }
 }
