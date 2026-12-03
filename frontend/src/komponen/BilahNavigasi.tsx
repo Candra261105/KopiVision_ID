@@ -3,8 +3,9 @@ import { DAFTAR_NAVIGASI, type TautanNavigasi } from "../data/kontenFruitscan";
 import {
   IkonBeranda,
   IkonDeteksi,
+  IkonFaseKopi,
   IkonJenisBuah,
-  IkonKelompok,
+  IkonProses,
   IkonTentangKami,
   LogoKopiVision,
 } from "./IkonVektor";
@@ -27,10 +28,12 @@ function pilihIkonNav(id: IdSeksi) {
       return <IkonBeranda />;
     case "jenis-buah":
       return <IkonJenisBuah />;
+    case "proses":
+      return <IkonProses />;
+    case "fase-kopi":
+      return <IkonFaseKopi />;
     case "deteksi":
       return <IkonDeteksi />;
-    case "kelompok":
-      return <IkonKelompok />;
     case "tentang-kami":
       return <IkonTentangKami />;
   }

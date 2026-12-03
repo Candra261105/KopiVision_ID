@@ -3,15 +3,16 @@ import type { DataAnggota, DataFaseKopi, ItemInfoModal } from "../tipe";
 export const NAMA_MEREK = "KopiVision ID";
 
 export interface TautanNavigasi {
-  id: "beranda" | "jenis-buah" | "deteksi" | "kelompok" | "tentang-kami";
+  id: "beranda" | "jenis-buah" | "proses" | "fase-kopi" | "deteksi" | "tentang-kami";
   label: string;
 }
 
 export const DAFTAR_NAVIGASI: TautanNavigasi[] = [
   { id: "beranda", label: "Beranda" },
-  { id: "jenis-buah", label: "Jenis Buah" },
+  { id: "jenis-buah", label: "Cerita Kopi" },
+  { id: "proses", label: "Proses" },
+  { id: "fase-kopi", label: "Fase Kematangan" },
   { id: "deteksi", label: "Deteksi" },
-  { id: "kelompok", label: "Kelompok" },
   { id: "tentang-kami", label: "Tentang Kami" },
 ];
 

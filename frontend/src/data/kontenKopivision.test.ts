@@ -8,4 +8,23 @@ describe("identitas KopiVision ID", () => {
     expect(teksNavigasi).not.toContain("FRUITSCAN");
     expect(teksNavigasi).not.toMatch(/Contoh [1-4]/);
   });
+
+  it("menyediakan anchor yang mengikuti struktur editorial landing", () => {
+    expect(DAFTAR_NAVIGASI.map((item) => item.id)).toEqual([
+      "beranda",
+      "jenis-buah",
+      "proses",
+      "fase-kopi",
+      "deteksi",
+      "tentang-kami",
+    ]);
+    expect(DAFTAR_NAVIGASI.map((item) => item.label)).toEqual([
+      "Beranda",
+      "Cerita Kopi",
+      "Proses",
+      "Fase Kematangan",
+      "Deteksi",
+      "Tentang Kami",
+    ]);
+  });
 });
