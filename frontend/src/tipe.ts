@@ -63,6 +63,7 @@ export interface ItemInfoModal {
   subjudul: string;
   paragraf: string[];
   poin: string[];
+  sumber?: { label: string; url: string };
 }
 
 export interface DataFaseKopi {

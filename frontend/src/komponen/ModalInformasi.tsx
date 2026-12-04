@@ -108,6 +108,14 @@ export function ModalInformasi({ item, saatTutup }: PropertiModalInformasi) {
             ))}
           </ul>
         ) : null}
+        {item.sumber ? (
+          <div className="sumber-modal">
+            <a href={item.sumber.url} target="_blank" rel="noopener noreferrer">
+              {item.sumber.label}
+            </a>
+            <p>Sumber lanjutan berbahasa Inggris. Dibuka di tab baru.</p>
+          </div>
+        ) : null}
       </div>
     </div>
   );

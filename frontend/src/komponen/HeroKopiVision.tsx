@@ -17,9 +17,12 @@ function jarakPutar(posisi: number, aktif: number, jumlah: number): number {
 
 export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
   const [indeks, setIndeks] = useState(0);
-  const [berhenti, setBerhenti] = useState(false);
+  const [putaran, setPutaran] = useState(0);
+  const [disorot, setDisorot] = useState(false);
+  const [difokuskan, setDifokuskan] = useState(false);
+  const [dijeda, setDijeda] = useState(false);
+  const [kurangiGerak, setKurangiGerak] = useState(false);
   const indeksRef = useRef(0);
-  const daerahRef = useRef<HTMLDivElement | null>(null);
   const slide = SLIDE_HERO[indeks];
 
   const ganti = useCallback((tujuan: number) => {
@@ -27,20 +30,28 @@ export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
     const baru = ((tujuan % SLIDE_HERO.length) + SLIDE_HERO.length) % SLIDE_HERO.length;
     if (baru === lama) return;
     indeksRef.current = baru;
+    setPutaran((nilai) => nilai + jarakPutar(baru, lama, SLIDE_HERO.length));
     setIndeks(baru);
   }, []);
 
   const geser = useCallback((arah: number) => ganti(indeksRef.current + arah), [ganti]);
 
   useEffect(() => {
-    if (berhenti) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const perbarui = () => setKurangiGerak(media.matches);
+    perbarui();
+    media.addEventListener("change", perbarui);
+    return () => media.removeEventListener("change", perbarui);
+  }, []);
+
+  useEffect(() => {
+    if (disorot || difokuskan || dijeda || kurangiGerak) return;
     const pengatur = window.setInterval(() => {
       if (document.visibilityState === "hidden") return;
       ganti(indeksRef.current + 1);
     }, JEDA_SLIDE_MS);
     return () => window.clearInterval(pengatur);
-  }, [berhenti, ganti]);
+  }, [disorot, difokuskan, dijeda, kurangiGerak, ganti]);
 
   function tanganiTombol(event: React.KeyboardEvent<HTMLDivElement>) {
     if (event.key === "ArrowLeft") {
@@ -65,10 +76,6 @@ export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
 
       <div className="wadah-konten hero-grid">
         <div className="hero-copy">
-          <p className="hero-chip-baris">
-            <span className="hero-chip">LAB PANEN KOPI</span>
-            <span className="hero-chip">SORTASI DARI FOTO</span>
-          </p>
           <h1 id="judul-hero-kopivision">
             <span className="hero-baris-script">Kenali cerinya…</span>
             <span>Sebelum petik.</span>
@@ -103,12 +110,13 @@ export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
 
         <div
           className="hero-media"
-          ref={daerahRef}
-          onPointerEnter={() => setBerhenti(true)}
-          onPointerLeave={() => setBerhenti(false)}
-          onFocus={() => setBerhenti(true)}
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "touch") setDisorot(true);
+          }}
+          onPointerLeave={() => setDisorot(false)}
+          onFocus={() => setDifokuskan(true)}
           onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setBerhenti(false);
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDifokuskan(false);
           }}
         >
           <div
@@ -128,12 +136,17 @@ export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
                     key={item.gambar}
                     className={aktif ? "hero-slide hero-slide--aktif" : "hero-slide"}
                     data-posisi={posisi}
+                    style={{
+                      "--sudut-orbit": `${(urutan - putaran) * (360 / SLIDE_HERO.length)}deg`,
+                      "--sudut-balik": `${(putaran - urutan) * (360 / SLIDE_HERO.length)}deg`,
+                      "--kemiringan": `${posisi * -40}deg`,
+                    } as React.CSSProperties}
                     src={item.gambar}
                     alt={aktif ? item.alt : ""}
                     aria-hidden={aktif ? undefined : "true"}
                     width="600"
                     height="800"
-                    loading={aktif ? "eager" : "lazy"}
+                    loading="eager"
                     decoding="async"
                   />
                 );
@@ -147,20 +160,33 @@ export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
             </p>
             <a href="#fase-kopi">Lihat fasenya →</a>
           </div>
+          <div className="hero-kontrol">
+            <div className="hero-titik-latar" aria-label="Pilih foto">
+              {SLIDE_HERO.map((item, urutan) => (
+                <button
+                  key={item.gambar}
+                  type="button"
+                  className={urutan === indeks ? "aktif" : ""}
+                  aria-label={`Tampilkan foto ${urutan + 1}: ${item.judul}`}
+                  aria-current={urutan === indeks ? "true" : undefined}
+                  onClick={() => ganti(urutan)}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              className="hero-jeda"
+              aria-label={kurangiGerak ? "Putar otomatis tidak tersedia saat gerak dikurangi" :
+                dijeda ? "Putar foto otomatis" : "Jeda foto otomatis"}
+              aria-disabled={kurangiGerak}
+              onClick={() => {
+                if (!kurangiGerak) setDijeda((nilai) => !nilai);
+              }}
+            >
+              {kurangiGerak ? "Manual" : dijeda ? "Putar" : "Jeda"}
+            </button>
+          </div>
         </div>
-      </div>
-
-      <div className="hero-titik-latar" aria-label="Pilih foto">
-        {SLIDE_HERO.map((item, urutan) => (
-          <button
-            key={item.gambar}
-            type="button"
-            className={urutan === indeks ? "aktif" : ""}
-            aria-label={`Tampilkan foto ${urutan + 1}: ${item.judul}`}
-            aria-current={urutan === indeks ? "true" : undefined}
-            onClick={() => ganti(urutan)}
-          />
-        ))}
       </div>
 
       <TepiGelombang atas="var(--kv-paper)" bawah="var(--kv-gelap)" tinggi={78} />

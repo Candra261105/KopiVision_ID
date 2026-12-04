@@ -12,15 +12,15 @@ describe("identitas KopiVision ID", () => {
   it("menyediakan anchor yang mengikuti struktur editorial landing", () => {
     expect(DAFTAR_NAVIGASI.map((item) => item.id)).toEqual([
       "beranda",
-      "jenis-buah",
       "fase-kopi",
+      "jenis-buah",
       "deteksi",
       "tentang-kami",
     ]);
     expect(DAFTAR_NAVIGASI.map((item) => item.label)).toEqual([
       "Beranda",
-      "Cerita Kopi",
       "Fase Kematangan",
+      "Cerita Kopi",
       "Deteksi",
       "Tentang Kami",
     ]);

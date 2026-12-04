@@ -10,8 +10,8 @@ export interface TautanNavigasi {
 
 export const DAFTAR_NAVIGASI: TautanNavigasi[] = [
   { id: "beranda", label: "Beranda" },
-  { id: "jenis-buah", label: "Cerita Kopi" },
   { id: "fase-kopi", label: "Fase Kematangan" },
+  { id: "jenis-buah", label: "Cerita Kopi" },
   { id: "deteksi", label: "Deteksi" },
   { id: "tentang-kami", label: "Tentang Kami" },
 ];
@@ -136,16 +136,22 @@ export const KAMUS_MODAL_INFORMASI: Record<string, ItemInfoModal> = {
   "selengkapnya-arabika": {
     kunci: "selengkapnya-arabika",
     judul: "Karakteristik Kopi Arabika",
-    subjudul: "Mengapa pemilahan kematangan buah kopi arabika krusial",
+    subjudul: "Asal-usul, varietas, dan hal yang perlu diperhatikan saat membaca buah",
     paragraf: [
-      "Kopi arabika tumbuh baik pada ketinggian 600–2.000 mdpl dan menghasilkan profil rasa paling bersih ketika dipetik pada fase merah matang sempurna.",
-      "Pemetikan buah mentah atau lewat matang secara bersamaan dapat menurunkan konsistensi cita rasa serta memperbanyak cacat seduhan.",
+      "Arabika (Coffea arabica) berasal dari Ethiopia, tempat sebagian besar keragaman genetik spesies ini ditemukan. Menurut World Coffee Research, bijinya kemudian dibawa ke Yaman dan dibudidayakan sebagai tanaman pertanian.",
+      "Arabika bukan satu varietas tunggal. Petani dan pemulia telah menyeleksi serta mengembangkan puluhan varietas dengan sifat dan adaptasi yang berbeda. Katalog World Coffee Research mencatat karakter seperti potensi hasil, mutu seduhan, dan ketahanan terhadap penyakit.",
+      "Di KopiVision, yang diperiksa adalah tampilan buah pada foto: kontur dan komposisi warnanya. Hasil fase kematangan bukan identifikasi varietas, penilaian rasa seduhan, atau diagnosis penyakit. Kondisi buah tetap perlu diperiksa langsung.",
     ],
     poin: [
-      "Deteksi dini membantu petani memilah buah hijau, kuning-jingga, merah matang, hingga kering.",
-      "Segmentasi poligon memisahkan tiap buah di ranting meskipun posisinya saling berdekatan.",
-      "Pengukuran warna memakai 3 ruang warna (RGB, HSV, CIELAB) agar konsisten terhadap perubahan pencahayaan.",
+      "Kenali varietas yang ditanam. Kebutuhan lingkungan dan karakter buah tidak selalu sama antarvarietas.",
+      "Periksa buah satu per satu. Dalam satu ranting, beberapa buah dapat berada pada fase yang berbeda.",
+      "Gunakan foto tajam dengan cahaya merata. Bayangan, silau, dan buah yang saling menutupi dapat memengaruhi pembacaan warna.",
+      "Gunakan hasil sebagai bahan pemeriksaan, bukan pengganti keputusan petani atau uji mutu kopi.",
     ],
+    sumber: {
+      label: "Baca panduan Arabika di World Coffee Research",
+      url: "https://varieties.worldcoffeeresearch.org/arabica",
+    },
   },
   "tentang-kopivision": {
     kunci: "tentang-kopivision",
