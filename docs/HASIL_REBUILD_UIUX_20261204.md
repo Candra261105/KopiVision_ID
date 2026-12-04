@@ -4,7 +4,7 @@ Rebuild diarahkan ke situs live `apocalypsecoffee.com`: urutan bagian, tipografi
 
 ## Struktur halaman
 
-1. Hero krem: label kecil, baris aksen oranye, judul kondensat hitam, dua CTA, kotak fakta "5 fase", lokasi, carousel foto PNG yang berganti sendiri tiap 5 detik dengan transisi blur dan foto sebelum/berikutnya mengintip ter blur di sisi kiri-kanan (titik + keyboard, berhenti saat hover/fokus), ornamen biji bergerak, dan tepi gelombang ke bagian gelap.
+1. Hero krem: label kecil, baris aksen oranye, judul kondensat hitam, dua CTA, kotak fakta "5 fase", lokasi, carousel foto PNG yang berganti sendiri tiap 5 detik dengan putaran 3D: foto masuk dari sisi kanan/kiri sambil berotasi Y, foto lama berputar keluar ke sisi sebaliknya, dan dua foto tetangga tetap miring di belakang (titik + keyboard, berhenti saat hover/fokus), ornamen biji bergerak, dan tepi gelombang ke bagian gelap.
 2. Manifesto gelap: reveal kata per kata saat di-pin, kata kunci disorot oranye, kata yang dibuang dicoret.
 3. Fase kematangan: track horizontal 6 kartu (5 fase + laporan) yang di-pin di desktop. Kartu berisi foto, pil status, nomor `01 / 06`, judul, deskripsi mono, dan tautan.
 4. Showcase deteksi: salinan hasil (kontur, tiga ruang warna, fase) + panel pratinjau + CTA studio.
@@ -46,7 +46,7 @@ GSAP + ScrollTrigger di atas native scroll. Lenis tidak dipakai. Tidak ada state
 | Deep-link `#fase-kopi` | Mendarat 108 px (header 109 px) pada 1440×900 |
 | Deep-link lain | `#kelompok`, `#penjelasan-deteksi`, `#jenis-buah` mendarat tepat di bawah header, desktop dan 390×844 |
 | Korsel hero | Berganti sendiri setelah 5 dtk tanpa klik: judul foto dan `src` berubah; berhenti saat hover/fokus |
-| Format & gerak hero | `src` aktif berakhiran `.png`; dua foto tetangga tampil ter blur (`blur(9px)`, opasitas 0,58) di sisi kiri/kanan; transisi masuk/keluar memakai blur 18→0 px selama 0,9 dtk; disembunyikan di ≤1180 px |
+| Format & gerak hero | `src` aktif berakhiran `.png`; lima foto dirender sebagai kartu 3D dengan `rotateY` bertingkat; foto masuk/keluar bergerak `translateX` 54% + rotasi 38° + skala 0,8 selama 0,9 dtk; tetangga tetap miring di belakang (`blur(1.5px)`, opasitas 0,72); kartu ±2 transparan; tanpa animasi saat `prefers-reduced-motion` |
 | Titik & keyboard | Klik titik kembali ke foto 01; Arrow kanan/kiri tetap menggeser |
 | Ornamen biji | Animasi `running` tanpa toggle jeda |
 | Kartu anggota | 4 kartu, tinggi > 200 px, tanpa elemen `<details>` |

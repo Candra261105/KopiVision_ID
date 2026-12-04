@@ -41,8 +41,13 @@ def verifikasi():
         judul_awal = page.locator(".hero-keterangan-judul").inner_text()
         src_awal = page.locator(".hero-slide--aktif").get_attribute("src")
         assert src_awal.endswith(".png"), src_awal
-        assert page.locator(".hero-ekor-gambar").count() == 2
-        assert "blur" in page.locator(".hero-ekor-gambar").first.evaluate(
+        assert page.locator(".hero-slide").count() == 5
+        assert page.locator('.hero-slide[data-posisi="0"]').count() == 1
+        transform_kiri = page.locator('.hero-slide[data-posisi="-1"]').evaluate(
+            "(el)=>getComputedStyle(el).transform"
+        )
+        assert transform_kiri != "none" and "matrix3d" in transform_kiri, transform_kiri
+        assert "blur" in page.locator('.hero-slide[data-posisi="-1"]').evaluate(
             "(el)=>getComputedStyle(el).filter"
         )
         assert page.locator(".hero-panah").count() == 0
@@ -56,7 +61,17 @@ def verifikasi():
             "(el)=>getComputedStyle(el).animationPlayState"
         ) == "running"
         page.locator(".hero-titik-latar button").nth(0).click()
-        page.wait_for_timeout(300)
+        page.wait_for_timeout(220)
+        putaran_masuk = page.locator('.hero-slide[data-posisi="0"]').evaluate(
+            "(el)=>getComputedStyle(el).transform"
+        )
+        putaran_keluar = page.locator('.hero-slide[data-posisi="-1"]').evaluate(
+            "(el)=>getComputedStyle(el).transform"
+        )
+        assert "matrix3d" in putaran_masuk, putaran_masuk
+        assert "matrix3d" in putaran_keluar, putaran_keluar
+        laporan["hero_putaran"] = {"masuk": putaran_masuk[:48], "keluar": putaran_keluar[:48]}
+        page.wait_for_timeout(900)
         assert page.locator(".hero-keterangan-judul").inner_text() == judul_awal
         page.locator(".hero-korsel").focus()
         page.keyboard.press("ArrowRight")

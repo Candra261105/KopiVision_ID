@@ -13,8 +13,9 @@ describe("hero editorial KopiVision ID", () => {
     expect(markup).toContain("hero-media");
     expect(markup).toContain("hero-korsel");
     expect(markup).toContain("hero-bingkai");
-    expect(markup).toContain("hero-ekor-gambar--kiri");
-    expect(markup).toContain("hero-ekor-gambar--kanan");
+    expect(markup).toContain("hero-panggung");
+    expect((markup.match(/class="hero-slide[^"]*"/g) ?? []).length).toBe(5);
+    expect((markup.match(/data-posisi="0"/g) ?? []).length).toBe(1);
     expect(markup).not.toContain("hero-panah");
     expect(markup).not.toContain("Jeda gerak biji");
     expect(markup).toContain("Mulai Deteksi");

@@ -9,23 +9,24 @@ interface PropertiHeroKopiVision {
 
 const JEDA_SLIDE_MS = 5000;
 
+/** Jarak terpendek pada lingkaran: -2..2 untuk lima foto, supaya kartu berputar ke arah terdekat. */
+function jarakPutar(posisi: number, aktif: number, jumlah: number): number {
+  const setengah = Math.floor(jumlah / 2);
+  return ((posisi - aktif + jumlah + setengah) % jumlah) - setengah;
+}
+
 export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
   const [indeks, setIndeks] = useState(0);
-  const [indeksLama, setIndeksLama] = useState<number | null>(null);
   const [berhenti, setBerhenti] = useState(false);
   const indeksRef = useRef(0);
   const daerahRef = useRef<HTMLDivElement | null>(null);
   const slide = SLIDE_HERO[indeks];
-  const slideLama = indeksLama === null ? null : SLIDE_HERO[indeksLama];
-  const slideKiri = SLIDE_HERO[(indeks - 1 + SLIDE_HERO.length) % SLIDE_HERO.length];
-  const slideKanan = SLIDE_HERO[(indeks + 1) % SLIDE_HERO.length];
 
   const ganti = useCallback((tujuan: number) => {
     const lama = indeksRef.current;
     const baru = ((tujuan % SLIDE_HERO.length) + SLIDE_HERO.length) % SLIDE_HERO.length;
     if (baru === lama) return;
     indeksRef.current = baru;
-    setIndeksLama(lama);
     setIndeks(baru);
   }, []);
 
@@ -118,47 +119,25 @@ export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
             tabIndex={0}
             onKeyDown={tanganiTombol}
           >
-            <div className="hero-ekor" aria-hidden="true">
-              <img
-                key={`kiri-${slideKiri.gambar}`}
-                className="hero-ekor-gambar hero-ekor-gambar--kiri"
-                src={slideKiri.gambar}
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-              <img
-                key={`kanan-${slideKanan.gambar}`}
-                className="hero-ekor-gambar hero-ekor-gambar--kanan"
-                src={slideKanan.gambar}
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <figure className="hero-bingkai" aria-live="off">
-              {slideLama ? (
-                <img
-                  key={`lama-${slideLama.gambar}`}
-                  className="hero-slide hero-slide--lama"
-                  src={slideLama.gambar}
-                  alt=""
-                  aria-hidden="true"
-                  width="600"
-                  height="800"
-                  decoding="async"
-                />
-              ) : null}
-              <img
-                key={slide.gambar}
-                className="hero-slide hero-slide--aktif"
-                src={slide.gambar}
-                alt={slide.alt}
-                width="600"
-                height="800"
-                loading="eager"
-                decoding="async"
-              />
+            <figure className="hero-bingkai hero-panggung" aria-live="off">
+              {SLIDE_HERO.map((item, urutan) => {
+                const posisi = jarakPutar(urutan, indeks, SLIDE_HERO.length);
+                const aktif = posisi === 0;
+                return (
+                  <img
+                    key={item.gambar}
+                    className={aktif ? "hero-slide hero-slide--aktif" : "hero-slide"}
+                    data-posisi={posisi}
+                    src={item.gambar}
+                    alt={aktif ? item.alt : ""}
+                    aria-hidden={aktif ? undefined : "true"}
+                    width="600"
+                    height="800"
+                    loading={aktif ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                );
+              })}
             </figure>
           </div>
           <div className="hero-keterangan">
