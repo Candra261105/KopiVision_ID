@@ -61,6 +61,9 @@ GSAP + ScrollTrigger di atas native scroll. Lenis tidak dipakai. Tidak ada state
 | Layar sempit | <1180 px satu kolom: kanvas, panel buah, sebaran (2 sel/baris di ponsel), lalu daftar tanpa header ganda |
 | Interaksi baru | Klik baris #5 dan poligon #7 mengganti panel ke buah tersebut; komposisi piksel ikut berubah |
 | Console browser | Tidak ada page error pada skenario uji |
+| Deploy GitHub Pages | `https://candra261105.github.io/KopiVision_ID/` status 200; hero PNG termuat (600 px); klik "Mulai Deteksi" membuka `/KopiVision_ID/deteksi`; deep link memakai `404.html` dan tetap merender; route asing kembali ke beranda |
+
+Deploy statis memakai `.github/workflows/deploy-pages.yml` (tes, build dengan base `/KopiVision_ID/`, lalu publish `frontend/dist`). Backend FastAPI tidak ikut ter-deploy, jadi unggah foto dan kamera di situs publik belum berfungsi sampai backend dipisah.
 
 Pemeriksaan manual dengan Playwright/Opera headless pada 1440×900 dan 390×844. Tangkapan layar tersimpan di `C:\Users\dragon\AppData\Local\Temp\opencode\kv-rebuild-20261204`.
 
