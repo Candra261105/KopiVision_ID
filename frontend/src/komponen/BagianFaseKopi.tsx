@@ -1,3 +1,4 @@
+import { aset } from "../aset";
 import React from "react";
 import { WARNA_KELAS } from "../api";
 import { DAFTAR_FASE_KOPI } from "../data/kontenFruitscan";
@@ -87,7 +88,7 @@ export function BagianFaseKopi() {
             <article className="kartu-fase kartu-fase--laporan">
               <div className="fase-foto">
                 <img
-                  src="/media/samples/sample-mixed.jpg"
+                  src={aset("/media/samples/sample-mixed.jpg")}
                   alt="Beberapa buah kopi dengan fase kematangan berbeda"
                   width="640"
                   height="640"

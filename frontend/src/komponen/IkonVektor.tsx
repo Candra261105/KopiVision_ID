@@ -1,3 +1,4 @@
+import { aset } from "../aset";
 import React from "react";
 
 interface PropertiIkon {
@@ -11,7 +12,7 @@ export function LogoKopiVision({ className = "" }: PropertiIkon) {
       style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}
     >
       <img
-        src="/media/beans/bean-3.webp"
+        src={aset("/media/beans/bean-3.webp")}
         width="38"
         height="38"
         alt=""

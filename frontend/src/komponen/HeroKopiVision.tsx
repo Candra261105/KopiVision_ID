@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { aset } from "../aset";
 import { SLIDE_HERO } from "../data/kontenFruitscan";
 import { TepiGelombang } from "./TepiGelombang";
 
@@ -56,7 +57,7 @@ export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
       <div className="hero-ornamen" aria-hidden="true">
         {[1, 2, 3, 6].map((nomor, urutan) => (
           <span className={`hero-biji-lapisan hero-biji-lapisan--${urutan + 1}`} key={nomor}>
-            <img className="hero-biji" src={`/media/beans/bean-${nomor}.webp`} alt="" width="72" height="80" />
+            <img className="hero-biji" src={aset(`/media/beans/bean-${nomor}.webp`)} alt="" width="72" height="80" />
           </span>
         ))}
       </div>

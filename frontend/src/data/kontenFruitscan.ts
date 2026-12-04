@@ -1,3 +1,4 @@
+import { aset } from "../aset";
 import type { DataAnggota, DataFaseKopi, ItemInfoModal } from "../tipe";
 
 export const NAMA_MEREK = "KopiVision ID";
@@ -31,7 +32,7 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
     judul: "Matang (Ripe)",
     deskripsi:
       "Puncak kematangan optimal ditandai oleh warna merah cerah hingga merah tua yang siap dipanen karena memiliki keseimbangan gula, keasaman, dan aroma terbaik.",
-    gambar: "/media/phases/ripe.jpg",
+    gambar: aset("/media/phases/ripe.jpg"),
     posisiTeks: "kanan",
   },
   {
@@ -39,7 +40,7 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
     judul: "Setengah Matang (Semi-Ripe)",
     deskripsi:
       "Selanjutnya, warna berubah menjadi kuning hingga jingga kemerahan pada fase setengah matang saat akumulasi gula dan aroma mulai terbentuk.",
-    gambar: "/media/phases/semi_ripe.jpg",
+    gambar: aset("/media/phases/semi_ripe.jpg"),
     posisiTeks: "kanan",
   },
   {
@@ -47,7 +48,7 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
     judul: "Lewat Matang (Overripe)",
     deskripsi:
       "Jika dibiarkan melewati masa panen, buah akan berubah menjadi merah gelap kehitaman hingga hitam (overripe), menandakan buah mulai mengering atau mengalami fermentasi berlebih sehingga mutu rasanya menurun.",
-    gambar: "/media/phases/overripe.jpg",
+    gambar: aset("/media/phases/overripe.jpg"),
     posisiTeks: "kanan",
   },
   {
@@ -55,7 +56,7 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
     judul: "Mentah (Unripe)",
     deskripsi:
       "Pada fase awal, buah berwarna hijau yang menandakan buah masih muda atau belum matang dengan kadar gula rendah dan rasa yang cenderung sepat.",
-    gambar: "/media/phases/unripe.jpg",
+    gambar: aset("/media/phases/unripe.jpg"),
     posisiTeks: "kiri",
   },
   {
@@ -63,16 +64,16 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
     judul: "Kering / Cacat (Dry)",
     deskripsi:
       "Buah kopi berwarna cokelat tua hingga hitam kusam dengan permukaan berkerut menandakan biji telah mengering di pohon atau cacat pascapanen sehingga perlu dipisahkan saat sortasi.",
-    gambar: "/media/samples/sample-overripe.jpg",
+    gambar: aset("/media/samples/sample-overripe.jpg"),
     posisiTeks: "kanan",
   },
 ];
 
 export const DAFTAR_ANGGOTA: DataAnggota[] = [
-  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: "/media/anggota/anggota-1.jpg", peran: "Peran kelompok" },
-  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: "/media/anggota/anggota-2.jpg", peran: "Peran kelompok" },
-  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: "/media/anggota/anggota-3.jpg", peran: "Peran kelompok" },
-  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: "/media/anggota/anggota-4.jpg", peran: "Peran kelompok" },
+  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: aset("/media/anggota/anggota-1.jpg"), peran: "Peran kelompok" },
+  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: aset("/media/anggota/anggota-2.jpg"), peran: "Peran kelompok" },
+  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: aset("/media/anggota/anggota-3.jpg"), peran: "Peran kelompok" },
+  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: aset("/media/anggota/anggota-4.jpg"), peran: "Peran kelompok" },
 ];
 
 export interface SlideHero {
@@ -85,31 +86,31 @@ export interface SlideHero {
 // Foto lapangan yang tersedia di repo. Bukan hasil generate, bukan ilustrasi kode.
 export const SLIDE_HERO: SlideHero[] = [
   {
-    gambar: "/media/hero/hero-1.png",
+    gambar: aset("/media/hero/hero-1.png"),
     judul: "DOMBOLAN MERAH",
     keterangan: "Ceri siap petik · foto lapangan",
     alt: "Dompolan ceri kopi merah dan hijau di ranting",
   },
   {
-    gambar: "/media/hero/hero-3.png",
+    gambar: aset("/media/hero/hero-3.png"),
     judul: "KUNING TRANSISI",
     keterangan: "Fase setengah matang",
     alt: "Ceri kopi kuning memanjang di ranting",
   },
   {
-    gambar: "/media/hero/hero-4.png",
+    gambar: aset("/media/hero/hero-4.png"),
     judul: "SANGRAI KECIL",
     keterangan: "Dari ceri ke biji",
     alt: "Mesin sangrai kopi dengan biji di dalam drum",
   },
   {
-    gambar: "/media/hero/hero-6.png",
+    gambar: aset("/media/hero/hero-6.png"),
     judul: "BIJI KERING",
     keterangan: "Sebelum digiling",
     alt: "Tumpukan biji kopi hijau kering",
   },
   {
-    gambar: "/media/hero/hero-8.png",
+    gambar: aset("/media/hero/hero-8.png"),
     judul: "DINGIN CEPAT",
     keterangan: "Biji setelah sangrai",
     alt: "Biji kopi sangrai diaduk di drum pendingin",

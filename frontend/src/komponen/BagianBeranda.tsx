@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { aset } from "../aset";
 import { KEUNGGULAN_HERO } from "../data/kontenFruitscan";
 import { IkonKacaPembesar, IkonPerisai, IkonPetir } from "./IkonVektor";
 
@@ -47,7 +48,7 @@ export function BagianBeranda() {
       <div
         ref={latarRef}
         className="latar-beranda"
-        style={{ backgroundImage: 'url("/media/hero/hero-7.jpg")' }}
+        style={{ backgroundImage: `url("${aset("/media/hero/hero-7.jpg")}")` }}
         aria-hidden="true"
       />
       <div className="lapisan-gelap-beranda" aria-hidden="true" />

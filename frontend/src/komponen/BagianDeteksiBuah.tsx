@@ -1,3 +1,4 @@
+import { aset } from "../aset";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   WARNA_KELAS,
@@ -325,7 +326,7 @@ export function BagianDeteksiBuah() {
                   <video ref={videoRef} autoPlay playsInline muted className="video-kamera-langsung" />
                 ) : (
                   <div className="studio-kanvas-kosong">
-                    <img src="/media/beans/bean-3.webp" alt="" aria-hidden="true" width="58" height="76" />
+                    <img src={aset("/media/beans/bean-3.webp")} alt="" aria-hidden="true" width="58" height="76" />
                     <p>{sedangProses ? "Foto sedang diproses. Tunggu hasil pemetaan buah." : "Belum ada foto di kanvas inspeksi."}</p>
                     <small>Unggah foto ranting kopi atau gunakan kamera perangkat.</small>
                   </div>

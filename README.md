@@ -55,6 +55,17 @@ Dua jendela Command Prompt akan terbuka untuk backend dan frontend. Buka `http:/
 | Cek kesehatan | http://127.0.0.1:8000/kesehatan |
 | Info model | http://127.0.0.1:8000/api/info-model |
 
+## Deploy statis ke GitHub Pages
+
+Workflow `.github/workflows/deploy-pages.yml` menjalankan tes, membangun `frontend/`, lalu menerbitkannya ke GitHub Pages setiap push ke `main`.
+
+- URL: https://candra261105.github.io/KopiVision_ID/
+- Base build diambil dari nama repo (`/KopiVision_ID/`). Semua path media dan rute memakai `import.meta.env.BASE_URL` lewat helper `src/aset.ts` dan `src/rute.ts`.
+- Rute `/deteksi` memakai salinan `index.html` sebagai `404.html` agar deep link tetap membuka aplikasi.
+- GitHub Pages hanya menyajikan frontend statis. Backend FastAPI tidak ikut ter-deploy, jadi unggah foto dan kamera di situs publik akan gagal sampai backend dipisah dan diarahkan. Landing, fase, proses, dan tampilan halaman deteksi tetap bisa dibuka.
+
+Aktifkan sekali di **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+
 ## Alur pemrosesan citra
 
 1. **Perbaikan citra grayscale:** Denoising 3x3 (`median`, `gaussian`, atau `none`), diagnosis kecerahan/kontras/ketajaman, lalu koreksi adaptif `Gamma` (`<95` atau `>175`), `CLAHE` pada kanal `L*` (`<45`), dan `Sharpen` (`<100`).

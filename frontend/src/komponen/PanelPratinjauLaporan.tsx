@@ -1,3 +1,4 @@
+import { aset } from "../aset";
 import React from "react";
 
 export type VarianPanelPratinjau = "hero" | "showcase";
@@ -14,7 +15,7 @@ export function PanelPratinjauLaporan({ varian }: PropertiPanelPratinjauLaporan)
     >
       <img
         className="panel-pratinjau-gambar"
-        src="/media/hero/hero-8.png"
+        src={aset("/media/hero/hero-8.png")}
         alt="Detail biji kopi untuk pratinjau laporan"
       />
       <div className="panel-pratinjau-kepala">

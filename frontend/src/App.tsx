@@ -4,7 +4,7 @@ import { BilahNavigasi } from "./komponen/BilahNavigasi";
 import { PitaPengumumanKopi } from "./komponen/PitaPengumumanKopi";
 import { HalamanBeranda } from "./halaman/HalamanBeranda";
 import { HalamanDeteksi } from "./halaman/HalamanDeteksi";
-import { BacaRute, judulUntukRute, pindahKeRute, type NamaRute } from "./rute";
+import { AKAR_APLIKASI, ApakahRuteDikenal, BacaRute, judulUntukRute, pindahKeRute, type NamaRute } from "./rute";
 
 export function App() {
   const [rute, setRute] = useState<NamaRute>(() => BacaRute());
@@ -14,8 +14,8 @@ export function App() {
   useEffect(() => {
     const saatRuteBerubah = () => {
       const ruteBerikutnya = BacaRute();
-      if (window.location.pathname !== "/" && window.location.pathname !== "/deteksi") {
-        window.history.replaceState({}, "", "/");
+      if (!ApakahRuteDikenal()) {
+        window.history.replaceState({}, "", `${AKAR_APLIKASI}/`);
         setRute("beranda");
         return;
       }

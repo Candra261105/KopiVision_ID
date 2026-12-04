@@ -1,31 +1,32 @@
+import { aset } from "../aset";
 import React from "react";
 
 const LANGKAH_PROSES = [
   {
     nomor: "01",
     judul: "Unggah foto",
-    gambar: "/media/story/step-1.jpg",
+    gambar: aset("/media/story/step-1.jpg"),
     alt: "Petani memetik ceri kopi di kebun",
     teks: "Pilih foto ranting kopi yang ingin diperiksa. Foto lapangan tetap menjadi acuan utama.",
   },
   {
     nomor: "02",
     judul: "Perbaiki citra",
-    gambar: "/media/story/step-2.jpg",
+    gambar: aset("/media/story/step-2.jpg"),
     alt: "Ceri kopi di ranting sebelum diolah",
     teks: "Denoise dan koreksi cahaya menyiapkan citra agar warna serta bentuk lebih terbaca.",
   },
   {
     nomor: "03",
     judul: "Pisahkan buah",
-    gambar: "/media/story/step-3.jpg",
+    gambar: aset("/media/story/step-3.jpg"),
     alt: "Biji kopi kering siap digiling",
     teks: "Model segmentasi mengikuti kontur setiap buah, bukan kotak persegi di sekelilingnya.",
   },
   {
     nomor: "04",
     judul: "Baca kematangan",
-    gambar: "/media/story/step-4.jpg",
+    gambar: aset("/media/story/step-4.jpg"),
     alt: "Mesin pengupas biji kopi",
     teks: "RGB, HSV, dan CIELAB disusun menjadi satu laporan yang bisa Anda telusuri per buah.",
   },

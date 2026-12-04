@@ -1,3 +1,4 @@
+import { aset } from "../aset";
 import React from "react";
 import { PanelPratinjauLaporan } from "./PanelPratinjauLaporan";
 
@@ -45,7 +46,7 @@ export function BagianPenjelasanDeteksi({ saatPindah }: PropertiBagianPenjelasan
 
         <div className="visual-penjelasan-deteksi showcase-deteksi-media">
           <img
-            src="/media/samples/sample-mixed.jpg"
+            src={aset("/media/samples/sample-mixed.jpg")}
             alt="Buah kopi dengan beberapa fase kematangan"
             loading="lazy"
             decoding="async"
