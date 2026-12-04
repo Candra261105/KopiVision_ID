@@ -29,9 +29,9 @@ def verifikasi():
         browser = p.chromium.launch(**opsi)
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.on("pageerror", lambda err: laporan["galat"].append(str(err)))
-        page.goto(f"{URL}/#proses", wait_until="networkidle")
+        page.goto(f"{URL}/#fase-kopi", wait_until="networkidle")
         page.wait_for_timeout(1200)
-        posisi_anchor = page.locator("#proses").evaluate("(el)=>el.getBoundingClientRect().top")
+        posisi_anchor = page.locator("#fase-kopi").evaluate("(el)=>el.getBoundingClientRect().top")
         assert 0 <= posisi_anchor <= 160, posisi_anchor
         laporan["deep_link"] = posisi_anchor
         page.goto(URL, wait_until="networkidle")

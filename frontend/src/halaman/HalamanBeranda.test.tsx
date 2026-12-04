@@ -48,14 +48,13 @@ describe("HalamanBeranda", () => {
     expect(markup).not.toContain("peran-anggota");
   });
 
-  it("mengikuti referensi: manifesto, spektrum fase, empat proses, showcase, lalu informasi", () => {
+  it("mengikuti referensi: manifesto, spektrum fase, showcase, lalu informasi", () => {
     const markup = renderHalaman();
     const posisi = (teks: string) => markup.indexOf(teks);
 
     expect(posisi('id="beranda"')).toBeLessThan(posisi("manifesto-editorial"));
     expect(posisi("manifesto-editorial")).toBeLessThan(posisi('id="fase-kopi"'));
-    expect(posisi('id="fase-kopi"')).toBeLessThan(posisi('id="proses"'));
-    expect(posisi('id="proses"')).toBeLessThan(posisi('id="penjelasan-deteksi"'));
+    expect(posisi('id="fase-kopi"')).toBeLessThan(posisi('id="penjelasan-deteksi"'));
     expect(posisi('id="penjelasan-deteksi"')).toBeLessThan(posisi('id="jenis-buah"'));
     expect(posisi('id="jenis-buah"')).toBeLessThan(posisi('id="kelompok"'));
     expect(posisi('id="kelompok"')).toBeLessThan(posisi('id="tentang-kami"'));

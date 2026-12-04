@@ -7,11 +7,10 @@ Rebuild diarahkan ke situs live `apocalypsecoffee.com`: urutan bagian, tipografi
 1. Hero krem: label kecil, baris aksen oranye, judul kondensat hitam, dua CTA, kotak fakta "5 fase", lokasi, carousel foto PNG yang berganti sendiri tiap 5 detik dengan transisi blur dan foto sebelum/berikutnya mengintip ter blur di sisi kiri-kanan (titik + keyboard, berhenti saat hover/fokus), ornamen biji bergerak, dan tepi gelombang ke bagian gelap.
 2. Manifesto gelap: reveal kata per kata saat di-pin, kata kunci disorot oranye, kata yang dibuang dicoret.
 3. Fase kematangan: track horizontal 6 kartu (5 fase + laporan) yang di-pin di desktop. Kartu berisi foto, pil status, nomor `01 / 06`, judul, deskripsi mono, dan tautan.
-4. Proses: empat langkah dalam grid kartu foto + teks.
-5. Showcase deteksi: salinan hasil (kontur, tiga ruang warna, fase) + panel pratinjau + CTA studio.
-6. Cerita kopi: dua kolom catatan yang bergulir pelan.
-7. Anggota: bagian oranye berisi 4 kartu anggota yang terlihat langsung (foto, nama, NPM, peran) tanpa toggle `<details>`, plus teks raksasa "ANGGOTA" yang bergeser halus.
-8. Penutup: hanya bar hak cipta. Blok "Mulai dari sini", dua kartu studio/fase, empat kartu spesifikasi, tautan informasi, dan baris atribusi dihapus atas permintaan.
+4. Showcase deteksi: salinan hasil (kontur, tiga ruang warna, fase) + panel pratinjau + CTA studio.
+5. Cerita kopi: dua kolom catatan yang bergulir pelan.
+6. Anggota: bagian oranye berisi 4 kartu anggota yang terlihat langsung (foto, nama, NPM) tanpa toggle `<details>`, plus teks raksasa "ANGGOTA" yang bergeser halus.
+7. Penutup: hanya bar hak cipta. Blok "Mulai dari sini", dua kartu studio/fase, empat kartu spesifikasi, tautan informasi, dan baris atribusi dihapus atas permintaan.
 
 Tidak ada bagian ulasan/rating karangan, tidak ada `Contoh [1-4]`, tidak ada input unggah di landing.
 
@@ -44,8 +43,8 @@ GSAP + ScrollTrigger di atas native scroll. Lenis tidak dipakai. Tidak ada state
 | Build produksi | `tsc --noEmit` dan `vite build` lulus |
 | Viewport | 9 ukuran 320×568 s/d 1820×840, overflow horizontal 0 |
 | Panggung pin fase | 714/791/663/579 px pada 1820×840, 1440×900, 1366×768, 1280×680; tidak melebihi layar dikurangi header |
-| Deep-link `#proses` | Mendarat 108 px (header 109 px) pada 1440×900 |
-| Deep-link lain | `#fase-kopi`, `#kelompok`, `#penjelasan-deteksi`, `#jenis-buah` mendarat tepat di bawah header, desktop dan 390×844 |
+| Deep-link `#fase-kopi` | Mendarat 108 px (header 109 px) pada 1440×900 |
+| Deep-link lain | `#kelompok`, `#penjelasan-deteksi`, `#jenis-buah` mendarat tepat di bawah header, desktop dan 390×844 |
 | Korsel hero | Berganti sendiri setelah 5 dtk tanpa klik: judul foto dan `src` berubah; berhenti saat hover/fokus |
 | Format & gerak hero | `src` aktif berakhiran `.png`; dua foto tetangga tampil ter blur (`blur(9px)`, opasitas 0,58) di sisi kiri/kanan; transisi masuk/keluar memakai blur 18→0 px selama 0,9 dtk; disembunyikan di ≤1180 px |
 | Titik & keyboard | Klik titik kembali ke foto 01; Arrow kanan/kiri tetap menggeser |

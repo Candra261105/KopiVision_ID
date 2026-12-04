@@ -163,13 +163,6 @@ export function buatGerakKopiVision(root: HTMLElement, mesinOverride: unknown = 
       }).fromTo(raksasa, { xPercent: 4 }, { xPercent: -4, ease: "none" });
     }
 
-    const proses = cari(root, ".proses-editorial-track");
-    if (proses) {
-      mesin.timeline({
-        scrollTrigger: { trigger: proses, start: "top 92%", end: "top 55%", scrub: .4 },
-      }).fromTo(cariSemua(root, ".kartu-proses-kopivision"), { y: 26 }, { y: 0, stagger: .08, ease: "none" });
-    }
-
     const kartuCerita = cariSemua(root, ".kartu-catatan");
     if (kartuCerita.length) {
       mesin.timeline({

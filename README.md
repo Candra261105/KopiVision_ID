@@ -16,7 +16,7 @@ Seluruh logika inferensi dan klasifikasi mengikuti notebook proyek `coffee_fruit
 
 ## Struktur halaman
 
-- `/` adalah landing editorial dengan urutan hero, manifesto, proses, showcase deteksi, cerita kopi, lima fase kematangan, anggota, dan footer.
+- `/` adalah landing editorial dengan urutan hero, manifesto, fase kematangan, showcase deteksi, cerita kopi, anggota, dan footer.
 - `/deteksi` adalah workspace untuk unggah foto, membuka kamera, memilih denoise, melihat diagnosis, dan memeriksa hasil.
 - Route yang tidak dikenal diarahkan kembali ke `/`.
 - Navigasi Back/Forward browser memakai History API. Tautan dari workspace ke section landing akan menggulir setelah landing selesai dirender.
@@ -62,7 +62,7 @@ Workflow `.github/workflows/deploy-pages.yml` menjalankan tes, membangun `fronte
 - URL: https://candra261105.github.io/KopiVision_ID/
 - Base build diambil dari nama repo (`/KopiVision_ID/`). Semua path media dan rute memakai `import.meta.env.BASE_URL` lewat helper `src/aset.ts` dan `src/rute.ts`.
 - Rute `/deteksi` memakai salinan `index.html` sebagai `404.html` agar deep link tetap membuka aplikasi.
-- GitHub Pages hanya menyajikan frontend statis. Backend FastAPI tidak ikut ter-deploy, jadi unggah foto dan kamera di situs publik akan gagal sampai backend dipisah dan diarahkan. Landing, fase, proses, dan tampilan halaman deteksi tetap bisa dibuka.
+- GitHub Pages hanya menyajikan frontend statis. Backend FastAPI tidak ikut ter-deploy, jadi unggah foto dan kamera di situs publik akan gagal sampai backend dipisah dan diarahkan. Landing, fase, dan tampilan halaman deteksi tetap bisa dibuka.
 
 Aktifkan sekali di **Settings > Pages > Build and deployment > Source: GitHub Actions**.
 

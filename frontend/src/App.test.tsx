@@ -42,7 +42,7 @@ describe("shell route KopiVision ID", () => {
 
     const markup = renderToStaticMarkup(<App />);
 
-    expect(markup).toContain("Baca kematangan");
+    expect(markup).toContain("Lihat buahnya.");
     expect(markup).not.toContain("Deteksi Buah Kopi");
   });
 });

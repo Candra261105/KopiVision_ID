@@ -5,7 +5,6 @@ import {
   IkonDeteksi,
   IkonFaseKopi,
   IkonJenisBuah,
-  IkonProses,
   IkonTentangKami,
   LogoKopiVision,
 } from "./IkonVektor";
@@ -28,8 +27,6 @@ function pilihIkonNav(id: IdSeksi) {
       return <IkonBeranda />;
     case "jenis-buah":
       return <IkonJenisBuah />;
-    case "proses":
-      return <IkonProses />;
     case "fase-kopi":
       return <IkonFaseKopi />;
     case "deteksi":

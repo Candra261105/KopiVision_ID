@@ -13,7 +13,6 @@ describe("identitas KopiVision ID", () => {
     expect(DAFTAR_NAVIGASI.map((item) => item.id)).toEqual([
       "beranda",
       "jenis-buah",
-      "proses",
       "fase-kopi",
       "deteksi",
       "tentang-kami",
@@ -21,7 +20,6 @@ describe("identitas KopiVision ID", () => {
     expect(DAFTAR_NAVIGASI.map((item) => item.label)).toEqual([
       "Beranda",
       "Cerita Kopi",
-      "Proses",
       "Fase Kematangan",
       "Deteksi",
       "Tentang Kami",

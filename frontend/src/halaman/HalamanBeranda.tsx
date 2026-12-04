@@ -4,7 +4,6 @@ import { BagianCeritaKopi } from "../komponen/BagianCeritaKopi";
 import { BagianFaseKopi } from "../komponen/BagianFaseKopi";
 import { BagianManifestoKopi } from "../komponen/BagianManifestoKopi";
 import { BagianPenjelasanDeteksi } from "../komponen/BagianPenjelasanDeteksi";
-import { BagianProsesKopiVision } from "../komponen/BagianProsesKopiVision";
 import { BagianTentangKami } from "../komponen/BagianTentangKami";
 import { HeroKopiVision } from "../komponen/HeroKopiVision";
 import { ModalInformasi } from "../komponen/ModalInformasi";
@@ -27,7 +26,6 @@ export function HalamanBeranda({ saatPindah, itemModal, saatBukaInfo, saatTutupI
       <HeroKopiVision saatPindah={saatPindah} />
       <BagianManifestoKopi />
       <BagianFaseKopi />
-      <BagianProsesKopiVision saatPindah={saatPindah} />
       <BagianPenjelasanDeteksi saatPindah={saatPindah} />
       <BagianCeritaKopi saatBukaInfo={saatBukaInfo} />
       <BagianAnggota />

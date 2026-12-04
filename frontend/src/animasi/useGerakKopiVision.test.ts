@@ -47,7 +47,6 @@ describe("gerak KopiVision ID", () => {
     const heroCopy = buatElemen(".hero-copy");
     const heroMedia = buatElemen(".hero-media");
     const manifesto = buatElemen(".manifesto-editorial");
-    const prosesTrack = buatElemen(".proses-editorial-track");
 
     const timeline = {
       from: vi.fn().mockReturnThis(),
@@ -82,7 +81,7 @@ describe("gerak KopiVision ID", () => {
       expect.objectContaining({ y: -24 }),
       0,
     );
-    for (const target of [heroMedia, manifesto, prosesTrack]) {
+    for (const target of [heroMedia, manifesto]) {
       expect(
         konfigurasiTimeline.some(
           (vars) =>

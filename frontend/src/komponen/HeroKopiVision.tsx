@@ -166,7 +166,7 @@ export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
               <span className="hero-keterangan-judul">{slide.judul}</span>
               <span>{slide.keterangan}</span>
             </p>
-            <a href="#proses">Lihat alurnya →</a>
+            <a href="#fase-kopi">Lihat fasenya →</a>
           </div>
         </div>
       </div>

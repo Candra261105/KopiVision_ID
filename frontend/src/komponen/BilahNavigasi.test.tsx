@@ -11,7 +11,7 @@ describe("state navigasi KopiVision ID", () => {
   it("merender tautan section editorial tanpa label legacy", () => {
     const markup = renderToStaticMarkup(<BilahNavigasi ruteAktif="beranda" />);
 
-    expect(markup).toContain('href="#proses"');
+    expect(markup).not.toContain('href="#proses"');
     expect(markup).toContain('href="#fase-kopi"');
     expect(markup).toContain("Cerita Kopi");
     expect(markup).toContain("Fase Kematangan");
