@@ -4,6 +4,12 @@ Aplikasi web lokal untuk membaca kematangan buah kopi dari foto. KopiVision ID m
 
 Seluruh logika inferensi dan klasifikasi mengikuti notebook proyek `coffee_fruit_ripeness.ipynb` dengan bobot model `backend/model/yolo26n_seg_kopi.pt` (1 kelas `kopi`, `imgsz=640`, `conf=0.45`).
 
+## Isi repo: proyek kopi saja
+
+Repo ini berisi frontend, backend, model kopi, foto dan font web, pengujian aplikasi kopi, serta workflow deploy. Dataset tomat/labu/lemon, model buah lain, hasil training, dan skrip riset lama tidak diperlukan untuk menjalankan KopiVision dan sudah dikeluarkan dari isi terbaru.
+
+Paket ZIP proyek sekitar 13 MB tanpa dependensi. Setelah ekstraksi, pasang dependensi sesuai petunjuk di bawah. Riwayat Git lama tetap dipertahankan, sehingga ukuran clone lengkap dapat lebih besar daripada ZIP terbaru. Pembersihan ini tidak mengubah source deteksi, bobot model kopi, atau tampilan web.
+
 ## Lima fase kematangan
 
 | Kelas | Label di web | Dasar penentuan utama |
