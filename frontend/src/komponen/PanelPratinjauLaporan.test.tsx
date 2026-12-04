@@ -12,7 +12,7 @@ describe("panel editorial KopiVision ID", () => {
     expect(markup).toContain("Segmentasi bentuk");
     expect(markup).toContain("Fase kematangan");
     expect(markup).toContain("RGB · HSV · CIELAB");
-    expect(markup).toContain('src="/media/hero/hero-8.jpg"');
+    expect(markup).toContain('src="/media/hero/hero-8.png"');
     expect(markup).toContain('alt="Detail biji kopi untuk pratinjau laporan"');
     expect(markup).not.toMatch(/confidence|akurasi|diagnosis|\d+%/i);
   });

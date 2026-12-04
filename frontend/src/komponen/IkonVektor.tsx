@@ -10,20 +10,13 @@ export function LogoKopiVision({ className = "" }: PropertiIkon) {
       className={className}
       style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}
     >
-      <svg
+      <img
+        src="/media/beans/bean-3.webp"
         width="38"
         height="38"
-        viewBox="0 0 64 64"
-        fill="none"
+        alt=""
         aria-hidden="true"
-      >
-        <path d="M32 11C35 6 42 4 47 6C45 12 39 15 32 11Z" fill="var(--warna-limau)" />
-        <path d="M32 11C33 7 35 5 38 3" stroke="var(--warna-hijau)" strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M13 28H48V42C48 50 42 55 30.5 55C19 55 13 50 13 42V28Z" fill="#6B3E26" />
-        <path d="M13 31H48" stroke="#F5E6C8" strokeWidth="3" />
-        <path d="M48 34H52C57 34 59 38 57 42C55 46 52 47 48 46" stroke="#6B3E26" strokeWidth="3.5" fill="none" />
-        <path d="M21 21C18 18 18 15 21 12M31 21C28 18 28 15 31 12" stroke="#F5E6C8" strokeWidth="2.2" strokeLinecap="round" />
-      </svg>
+      />
       <span
         style={{
           fontSize: "1.35rem",

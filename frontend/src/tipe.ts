@@ -77,4 +77,5 @@ export interface DataAnggota {
   nama: string;
   npm: string;
   foto: string;
+  peran: string;
 }

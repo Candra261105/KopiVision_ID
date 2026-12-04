@@ -69,10 +69,67 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
 ];
 
 export const DAFTAR_ANGGOTA: DataAnggota[] = [
-  { nama: "NAMA", npm: "NPM", foto: "/media/story/step-1.jpg" },
-  { nama: "NAMA", npm: "NPM", foto: "/media/phases/action-view.jpg" },
-  { nama: "NAMA", npm: "NPM", foto: "/media/hero/hero-1.jpg" },
-  { nama: "NAMA", npm: "NPM", foto: "/media/story/step-2.jpg" },
+  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: "/media/anggota/anggota-1.jpg", peran: "Peran kelompok" },
+  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: "/media/anggota/anggota-2.jpg", peran: "Peran kelompok" },
+  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: "/media/anggota/anggota-3.jpg", peran: "Peran kelompok" },
+  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: "/media/anggota/anggota-4.jpg", peran: "Peran kelompok" },
+];
+
+export interface SlideHero {
+  gambar: string;
+  judul: string;
+  keterangan: string;
+  alt: string;
+}
+
+// Foto lapangan yang tersedia di repo. Bukan hasil generate, bukan ilustrasi kode.
+export const SLIDE_HERO: SlideHero[] = [
+  {
+    gambar: "/media/hero/hero-1.png",
+    judul: "DOMBOLAN MERAH",
+    keterangan: "Ceri siap petik · foto lapangan",
+    alt: "Dompolan ceri kopi merah dan hijau di ranting",
+  },
+  {
+    gambar: "/media/hero/hero-3.png",
+    judul: "KUNING TRANSISI",
+    keterangan: "Fase setengah matang",
+    alt: "Ceri kopi kuning memanjang di ranting",
+  },
+  {
+    gambar: "/media/hero/hero-4.png",
+    judul: "SANGRAI KECIL",
+    keterangan: "Dari ceri ke biji",
+    alt: "Mesin sangrai kopi dengan biji di dalam drum",
+  },
+  {
+    gambar: "/media/hero/hero-6.png",
+    judul: "BIJI KERING",
+    keterangan: "Sebelum digiling",
+    alt: "Tumpukan biji kopi hijau kering",
+  },
+  {
+    gambar: "/media/hero/hero-8.png",
+    judul: "DINGIN CEPAT",
+    keterangan: "Biji setelah sangrai",
+    alt: "Biji kopi sangrai diaduk di drum pendingin",
+  },
+];
+
+export interface CatatanCerita {
+  tag: string;
+  teks: string;
+}
+
+export const CATATAN_CERITA: CatatanCerita[] = [
+  { tag: "PANEN", teks: "Ceri matang dipetik satu per satu, bukan dipanen sekaligus." },
+  { tag: "WARNA", teks: "Kulit buah bergerak dari hijau, kuning, merah, lalu merah tua." },
+  { tag: "LAPANGAN", teks: "Satu dompolan bisa memuat beberapa fase dalam satu foto." },
+  { tag: "RGB", teks: "Tiga kanal dibaca apa adanya: merah, hijau, biru." },
+  { tag: "HSV", teks: "Rona dipisahkan dari terang cahaya agar bayangan tidak menipu." },
+  { tag: "CIELAB", teks: "Terang dan warna dibaca mendekati cara mata membedakannya." },
+  { tag: "KONTUR", teks: "Batas buah mengikuti bentuk aslinya, bukan kotak persegi." },
+  { tag: "BATAS", teks: "Buah kecil, bertumpuk, atau buram tetap perlu diperiksa ulang." },
 ];
 
 export const KAMUS_MODAL_INFORMASI: Record<string, ItemInfoModal> = {

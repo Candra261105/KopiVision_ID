@@ -1,11 +1,10 @@
 ﻿import React, { useEffect, useState } from "react";
 import { KAMUS_MODAL_INFORMASI } from "./data/kontenFruitscan";
-import { BagianDeteksiBuah } from "./komponen/BagianDeteksiBuah";
 import { BilahNavigasi } from "./komponen/BilahNavigasi";
 import { PitaPengumumanKopi } from "./komponen/PitaPengumumanKopi";
 import { HalamanBeranda } from "./halaman/HalamanBeranda";
 import { HalamanDeteksi } from "./halaman/HalamanDeteksi";
-import { BacaRute, gulirKeBagian, judulUntukRute, pindahKeRute, type NamaRute } from "./rute";
+import { BacaRute, judulUntukRute, pindahKeRute, type NamaRute } from "./rute";
 
 export function App() {
   const [rute, setRute] = useState<NamaRute>(() => BacaRute());
@@ -32,32 +31,18 @@ export function App() {
     document.title = judulUntukRute(rute);
   }, [rute]);
 
-  useEffect(() => {
-    if (rute !== "beranda" || !window.location.hash) return;
-    const bagian = decodeURIComponent(window.location.hash.slice(1));
-    const frame = window.requestAnimationFrame(() => gulirKeBagian(bagian));
-    return () => window.cancelAnimationFrame(frame);
-  }, [rute]);
-
   function bukaDeteksi() {
     pindahKeRute("deteksi");
     setRute("deteksi");
   }
 
-  function pindahDariNavigasi(ruteBerikutnya: NamaRute, bagian?: string) {
-    pindahKeRute(ruteBerikutnya, bagian);
-    if (ruteBerikutnya === "beranda" && bagian) {
-      window.requestAnimationFrame(() => gulirKeBagian(bagian));
-    }
-  }
-
   if (rute === "deteksi") {
     return (
-      <div className="wadah-kopivision halaman-beranda-kopivision">
+      <div className="wadah-kopivision tema-deteksi">
         <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
         <div className="kepala-situs">
           <PitaPengumumanKopi saatPindah={() => pindahKeRute("deteksi")} />
-          <BilahNavigasi ruteAktif="deteksi" saatPindah={pindahDariNavigasi} />
+          <BilahNavigasi ruteAktif="deteksi" saatPindah={pindahKeRute} />
         </div>
         <main id="konten-utama">
           <HalamanDeteksi saatKembali={() => pindahKeRute("beranda")} />
@@ -67,7 +52,7 @@ export function App() {
   }
 
   return (
-    <div className="wadah-kopivision">
+    <div className="wadah-kopivision" data-home-m>
       <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
       <div className="kepala-situs">
         <PitaPengumumanKopi saatPindah={bukaDeteksi} />

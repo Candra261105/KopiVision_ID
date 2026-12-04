@@ -33,7 +33,7 @@ describe("gerak KopiVision ID", () => {
     expect(revert).toHaveBeenCalledTimes(1);
   });
 
-  it("membuat entrance dan scrub parallax untuk struktur editorial baru", () => {
+  it("membuat entrance hero dan scrub parallax untuk struktur referensi baru", () => {
     const elemen = new Map<string, Element>();
     const buatElemen = (selector: string) => {
       const hasil = {} as Element;
@@ -44,19 +44,11 @@ describe("gerak KopiVision ID", () => {
       querySelector: (selector: string) => elemen.get(selector) ?? null,
       querySelectorAll: () => [],
     } as unknown as HTMLElement;
-    buatElemen(".eyebrow-kopivision");
-    buatElemen(".hero-kopivision h1");
-    buatElemen(".hero-kopivision-deskripsi");
-    buatElemen(".hero-kopivision-aksi");
-    const heroMedia = buatElemen(".hero-editorial-media");
-    const imageBack = buatElemen(".hero-editorial-image--back");
-    buatElemen(".hero-editorial-image--front");
-    buatElemen(".hero-editorial-panel");
+    const heroCopy = buatElemen(".hero-copy");
+    const heroMedia = buatElemen(".hero-media");
     const manifesto = buatElemen(".manifesto-editorial");
     const prosesTrack = buatElemen(".proses-editorial-track");
-    buatElemen(".visual-penjelasan-deteksi");
-    buatElemen(".kartu-fase");
-    buatElemen(".kartu-proses-kopivision");
+
     const timeline = {
       from: vi.fn().mockReturnThis(),
       fromTo: vi.fn().mockReturnThis(),
@@ -76,35 +68,27 @@ describe("gerak KopiVision ID", () => {
     buatGerakKopiVision(root, animasi);
 
     expect(timeline.from).toHaveBeenCalledWith(
+      heroCopy,
+      expect.objectContaining({ opacity: expect.any(Number) }),
+    );
+    expect(timeline.from).toHaveBeenCalledWith(
       heroMedia,
-      expect.objectContaining({ autoAlpha: 0 }),
-      expect.anything(),
+      expect.objectContaining({ y: 34 }),
+      0,
     );
-    expect(
-      konfigurasiTimeline.some(
-        (vars) =>
-          (vars.scrollTrigger as { trigger?: Element } | undefined)?.trigger ===
-          heroMedia,
-      ),
-    ).toBe(true);
-    expect(
-      konfigurasiTimeline.some(
-        (vars) =>
-          (vars.scrollTrigger as { trigger?: Element } | undefined)?.trigger ===
-          manifesto,
-      ),
-    ).toBe(true);
-    expect(
-      konfigurasiTimeline.some(
-        (vars) =>
-          (vars.scrollTrigger as { trigger?: Element } | undefined)?.trigger ===
-          prosesTrack,
-      ),
-    ).toBe(true);
     expect(timeline.fromTo).toHaveBeenCalledWith(
-      imageBack,
-      expect.objectContaining({ y: -22 }),
-      expect.objectContaining({ y: 22 }),
+      heroMedia,
+      expect.objectContaining({ y: 0 }),
+      expect.objectContaining({ y: -24 }),
+      0,
     );
+    for (const target of [heroMedia, manifesto, prosesTrack]) {
+      expect(
+        konfigurasiTimeline.some(
+          (vars) =>
+            (vars.scrollTrigger as { trigger?: Element } | undefined)?.trigger === target,
+        ),
+      ).toBe(true);
+    }
   });
 });

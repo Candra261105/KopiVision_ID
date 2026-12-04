@@ -14,7 +14,7 @@ export function BagianKopiArabika({ saatBukaInfo }: PropertiBagianKopiArabika) {
         <article className="kartu-arabika">
           <div className="bingkai-foto-arabika">
             <img
-              src="/media/hero/hero-8.jpg"
+              src="/media/hero/hero-8.png"
               alt="Biji kopi Arabika sangrai"
               loading="lazy"
             />

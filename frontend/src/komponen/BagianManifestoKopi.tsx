@@ -1,36 +1,56 @@
 import React from "react";
 
+type JenisKata = "biasa" | "sorot" | "coret";
+
+const KATA_MANIFESTO: Array<{ teks: string; jenis: JenisKata }> = [
+  { teks: "Dibuat", jenis: "biasa" },
+  { teks: "untuk", jenis: "biasa" },
+  { teks: "yang", jenis: "biasa" },
+  { teks: "membaca,", jenis: "sorot" },
+  { teks: "bukan", jenis: "biasa" },
+  { teks: "menebak.", jenis: "biasa" },
+  { teks: "Kami", jenis: "biasa" },
+  { teks: "mengganti", jenis: "biasa" },
+  { teks: "sortasi", jenis: "biasa" },
+  { teks: "kira-kira", jenis: "coret" },
+  { teks: "dengan", jenis: "biasa" },
+  { teks: "kontur,", jenis: "sorot" },
+  { teks: "warna,", jenis: "sorot" },
+  { teks: "dan", jenis: "biasa" },
+  { teks: "catatan", jenis: "biasa" },
+  { teks: "yang", jenis: "biasa" },
+  { teks: "bisa", jenis: "biasa" },
+  { teks: "diperiksa.", jenis: "sorot" },
+  { teks: "Tanpa", jenis: "biasa" },
+  { teks: "angka", jenis: "biasa" },
+  { teks: "karangan,", jenis: "coret" },
+  { teks: "tanpa", jenis: "biasa" },
+  { teks: "kotak", jenis: "biasa" },
+  { teks: "yang", jenis: "biasa" },
+  { teks: "menutupi", jenis: "biasa" },
+  { teks: "daun.", jenis: "biasa" },
+];
+
+export const KALIMAT_MANIFESTO = KATA_MANIFESTO.map((kata) => kata.teks).join(" ");
+export const JUMLAH_KATA_MANIFESTO = KATA_MANIFESTO.length;
+
 export function BagianManifestoKopi() {
   return (
-    <section className="bagian-manifesto-kopi manifesto-editorial" aria-labelledby="judul-manifesto-kopi">
-      <div className="wadah-konten">
-        <div className="manifesto-atas">
-          <p className="manifesto-editorial-label">02 / MANIFESTO</p>
-          <span className="manifesto-kode">KOPI · WARNA · WAKTU</span>
-        </div>
-
-        <h2 id="judul-manifesto-kopi">
-          <span className="manifesto-baris">Warna bukan sekadar warna.</span>
-          <span className="manifesto-baris">
-            Ia adalah <em>tanda</em> untuk dibaca.
-          </span>
+    <section className="seksi-manifesto manifesto-editorial" aria-labelledby="judul-manifesto-kopi">
+      <div className="wadah-konten manifesto-pin">
+        <p className="pil-bagian pil-tengah">Untuk siapa layar ini</p>
+        <h2 id="judul-manifesto-kopi" aria-label={KALIMAT_MANIFESTO}>
+          {KATA_MANIFESTO.map((kata, indeks) => (
+            <React.Fragment key={`${kata.teks}-${indeks}`}>
+              <span
+                className={`manifesto-kata${kata.jenis === "biasa" ? "" : ` manifesto-kata--${kata.jenis}`}`}
+                aria-hidden="true"
+              >
+                {kata.teks}
+              </span>{" "}
+            </React.Fragment>
+          ))}
         </h2>
-
-        <div className="manifesto-kaki">
-          <div className="manifesto-progres-baris">
-            <span className="manifesto-gulir-label">GULIR UNTUK MEMBACA</span>
-            <div className="manifesto-progres-track" aria-hidden="true">
-              <div className="manifesto-progres-isi" />
-            </div>
-            <span className="manifesto-penghitung" aria-live="off">
-              0/9 KATA
-            </span>
-          </div>
-          <p className="manifesto-editorial-catatan">
-            KopiVision ID menerjemahkan foto buah kopi menjadi pengamatan yang lebih mudah
-            diikuti, tanpa mengubah foto aslinya.
-          </p>
-        </div>
       </div>
     </section>
   );

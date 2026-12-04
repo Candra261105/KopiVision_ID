@@ -198,6 +198,16 @@ export function BagianDeteksiBuah() {
     return hitungRingkasanKelas(hasilDeteksi.daftar_objek, ruangWarna);
   }, [hasilDeteksi, ruangWarna]);
 
+  const daftarSemuaObjek = hasilDeteksi?.daftar_objek ?? [];
+  const tengahDaftar = Math.ceil(daftarSemuaObjek.length / 2);
+  const kelompokObjek =
+    daftarSemuaObjek.length > 0
+      ? [
+          daftarSemuaObjek.slice(0, tengahDaftar),
+          daftarSemuaObjek.slice(tengahDaftar),
+        ].filter((bagian) => bagian.length > 0)
+      : [];
+
   return (
     <section id="deteksi" className="seksi-deteksi" aria-labelledby="judul-deteksi-buah">
       <div className="wadah-konten">
@@ -226,33 +236,9 @@ export function BagianDeteksiBuah() {
         />
 
         {!hasilDeteksi ? (
-          <div className="kisi-deteksi-awal">
-            <div className="bingkai-pratinjau-deteksi">
-              {kameraAktif ? (
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  playsInline
-                  muted
-                  className="video-kamera-langsung"
-                />
-              ) : (
-                <img
-                  src="/media/samples/sample-mixed.jpg"
-                  alt="Buah kopi dengan beberapa fase kematangan"
-                  loading="lazy"
-                />
-              )}
-            </div>
-
-            <div>
-              <h2 id="judul-deteksi-buah" className="judul-deteksi-besar">
-                Deteksi Buah
-              </h2>
-              <p className="subjudul-deteksi">
-                Unggah gambar atau gunakan kamera untuk mendeteksi buah secara otomatis.
-              </p>
-
+          <div className="kisi-deteksi-awal" aria-busy={sedangProses}>
+            <h2 id="judul-deteksi-buah" className="studio-label">Foto Anda, pembacaan per buah.</h2>
+            <div className="studio-kontrol">
               <div className="baris-tombol-deteksi">
                 {kameraAktif ? (
                   <>
@@ -315,7 +301,47 @@ export function BagianDeteksiBuah() {
                   ))}
                 </div>
               </div>
-              <p className="catatan-fallback-kamera">
+            </div>
+            {!kameraAktif ? (
+              <div
+                className="studio-unggah"
+                onDragOver={(event) => event.preventDefault()}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  const berkas = event.dataTransfer.files[0];
+                  if (berkas && !sedangProses) void jalankanDeteksiBerkas(berkas);
+                }}
+              >
+                <p>Seret foto dompolan kopi ke sini, atau pilih foto dari perangkat Anda.</p>
+                <button type="button" className="tombol-unggah-studio" disabled={sedangProses} onClick={() => inputFileRef.current?.click()}>
+                  {sedangProses ? "Memproses foto..." : "Pilih foto dari perangkat"}
+                </button>
+              </div>
+            ) : null}
+            <div className="studio-awal">
+              <div className="studio-kanvas">
+                <span className="studio-label">KANVAS DETEKSI · KONTUR BUAH</span>
+                {kameraAktif ? (
+                  <video ref={videoRef} autoPlay playsInline muted className="video-kamera-langsung" />
+                ) : (
+                  <div className="studio-kanvas-kosong">
+                    <img src="/media/beans/bean-3.webp" alt="" aria-hidden="true" width="58" height="76" />
+                    <p>{sedangProses ? "Foto sedang diproses. Tunggu hasil pemetaan buah." : "Belum ada foto di kanvas inspeksi."}</p>
+                    <small>Unggah foto ranting kopi atau gunakan kamera perangkat.</small>
+                  </div>
+                )}
+              </div>
+              <aside className="studio-petunjuk" aria-label="Petunjuk membaca hasil">
+                <span className="studio-label">HASIL YANG BISA DITELUSURI</span>
+                <p>Pilih foto untuk melihat kontur, fase kematangan, dan hasil pembacaan warna pada tiap buah.</p>
+                <ol>
+                  <li>Pilih metode denoise sebelum mengunggah.</li>
+                  <li>Bandingkan hasil RGB, HSV, dan CIELAB.</li>
+                  <li>Klik poligon atau baris tabel untuk memilih buah.</li>
+                </ol>
+              </aside>
+            </div>
+            <p className="catatan-fallback-kamera">
                 Jika kamera tidak tersedia, Anda tetap dapat memilih foto dari perangkat.
               </p>
 
@@ -344,7 +370,6 @@ export function BagianDeteksiBuah() {
                   ) : null}
                 </>
               ) : null}
-            </div>
           </div>
         ) : (
           <div className="wadah-hasil-deteksi">
@@ -418,29 +443,16 @@ export function BagianDeteksiBuah() {
               </div>
             </div>
 
-            {ringkasanKelas && hasilDeteksi.daftar_objek.length > 0 ? (
-              <div className="kelompok-pil-kecil" style={{ marginBottom: "18px" }}>
-                <span className="label-kecil-deteksi">Ringkasan ({ruangWarna}):</span>
-                {URUTAN_KELAS.map((kode) => (
-                  <span
-                    key={kode}
-                    className="lencana-kelas"
-                    style={{ backgroundColor: WARNA_KELAS[kode] }}
-                  >
-                    {ambilLabelSingkat(kode)}: {ringkasanKelas[kode]}
-                  </span>
-                ))}
-              </div>
-            ) : null}
-
             <div className="kisi-kerja-deteksi">
-              <KanvasSegmentasi
-                gambarSrc={hasilDeteksi[tampilanCitra]}
-                daftarObjek={hasilDeteksi.daftar_objek}
-                ruangWarna={ruangWarna}
-                idTerpilih={objekTerpilih?.id ?? null}
-                saatPilihObjek={setIdObjekTerpilih}
-              />
+              <div className="bingkai-kanvas-deteksi">
+                <KanvasSegmentasi
+                  gambarSrc={hasilDeteksi[tampilanCitra]}
+                  daftarObjek={hasilDeteksi.daftar_objek}
+                  ruangWarna={ruangWarna}
+                  idTerpilih={objekTerpilih?.id ?? null}
+                  saatPilihObjek={setIdObjekTerpilih}
+                />
+              </div>
 
               <div className="panel-inspeksi-kanan">
                 {objekTerpilih ? (
@@ -482,7 +494,6 @@ export function BagianDeteksiBuah() {
                           <tr>
                             <th>Metode</th>
                             <th>Kategori Akhir</th>
-                            <th>Rincian Piksel</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -501,68 +512,43 @@ export function BagianDeteksiBuah() {
                                     {ambilLabelSingkat(entri.kelas_kode)}
                                   </span>
                                 </td>
-                                <td style={{ fontFamily: "var(--font-mono)", fontSize: "0.78rem" }}>
-                                  M:{entri.persentase.unripe}% · SM:{entri.persentase.semi_ripe}% · Mt:{entri.persentase.ripe}% · LM:{entri.persentase.overripe}% · K:{entri.persentase.dry}%
-                                </td>
                               </tr>
                             );
                           })}
                         </tbody>
                       </table>
-                    </div>
 
-                    <div className="kartu-inspeksi-objek">
-                      <h4 style={{ margin: "0 0 10px", color: "var(--aksen-inspeksi, var(--warna-hijau-tua))" }}>
-                        Daftar Objek Terdeteksi (klik baris atau poligon)
-                      </h4>
-                      <table className="tabel-daftar-objek">
-                        <thead>
-                          <tr>
-                            <th>#</th>
-                            <th>Conf</th>
-                            <th>{ruangWarna}</th>
-                            <th>Kondisi</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {hasilDeteksi.daftar_objek.map((objek) => {
-                            const terpilih = objek.id === objekTerpilih.id;
-                            const entri = objek.hasil_deteksi[ruangWarna];
-                            return (
-                              <tr
-                                key={objek.id}
-                                className={`baris-objek-klik${terpilih ? " terpilih" : ""}`}
-                                tabIndex={0}
-                                role="button"
-                                aria-label={`Pilih buah nomor ${objek.id}`}
-                                onClick={() => setIdObjekTerpilih(objek.id)}
-                                onKeyDown={(event) => {
-                                  if (event.key === "Enter" || event.key === " ") {
-                                    event.preventDefault();
-                                    setIdObjekTerpilih(objek.id);
-                                  }
-                                }}
-                              >
-                                <td>
-                                  <strong>#{objek.id}</strong>
-                                </td>
-                                <td style={{ fontFamily: "var(--font-mono)" }}>
-                                  {objek.confidence_pct}%
-                                </td>
-                                <td>
-                                  <span
-                                    className="lencana-kelas"
-                                    style={{ backgroundColor: WARNA_KELAS[entri.kelas_kode] }}
-                                  >
-                                    {ambilLabelSingkat(entri.kelas_kode)}
-                                  </span>
-                                </td>
-                                <td>{objek.keterangan_objek[0]}</td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
+                      <span className="studio-label label-komposisi-objek">
+                        Komposisi piksel buah #{objekTerpilih.id} · {ruangWarna}
+                      </span>
+                      <ul className="daftar-komposisi-objek">
+                        {URUTAN_KELAS.map((kode) => {
+                          const persen =
+                            objekTerpilih.hasil_deteksi[ruangWarna].persentase[kode];
+                          return (
+                            <li key={kode}>
+                              <span
+                                className="titik-sebaran"
+                                style={{ backgroundColor: WARNA_KELAS[kode] }}
+                                aria-hidden="true"
+                              />
+                              <span className="label-sebaran">{ambilLabelSingkat(kode)}</span>
+                              <span className="bar-sebaran" aria-hidden="true">
+                                <span
+                                  style={{
+                                    width: `${Math.min(100, persen)}%`,
+                                    backgroundColor: WARNA_KELAS[kode],
+                                  }}
+                                />
+                              </span>
+                              <span className="angka-sebaran">{persen}%</span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      <p className="catatan-inspeksi">
+                        Klik poligon di kanvas atau baris daftar di bawah untuk mengganti buah.
+                      </p>
                     </div>
                   </>
                 ) : (
@@ -577,6 +563,111 @@ export function BagianDeteksiBuah() {
                 )}
               </div>
             </div>
+
+            {ringkasanKelas && hasilDeteksi.daftar_objek.length > 0 ? (
+              <div className="kartu-sebaran-fase">
+                <div className="kepala-sebaran-fase">
+                  <span className="studio-label">Sebaran fase · {ruangWarna}</span>
+                  <span className="jumlah-sebaran-fase">
+                    {hasilDeteksi.daftar_objek.length} buah
+                  </span>
+                </div>
+                <ul className="daftar-sebaran-fase">
+                  {URUTAN_KELAS.map((kode) => {
+                    const jumlah = ringkasanKelas[kode];
+                    const persen = Math.round(
+                      (jumlah / hasilDeteksi.daftar_objek.length) * 100,
+                    );
+                    return (
+                      <li key={kode}>
+                        <span
+                          className="titik-sebaran"
+                          style={{ backgroundColor: WARNA_KELAS[kode] }}
+                          aria-hidden="true"
+                        />
+                        <span className="label-sebaran">{ambilLabelSingkat(kode)}</span>
+                        <span className="bar-sebaran" aria-hidden="true">
+                          <span
+                            style={{
+                              width: `${persen}%`,
+                              backgroundColor: WARNA_KELAS[kode],
+                            }}
+                          />
+                        </span>
+                        <span className="angka-sebaran">{jumlah}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="catatan-sebaran-fase">
+                  Dihitung dari kelas akhir tiap buah pada ruang {ruangWarna}. Ganti ruang warna
+                  di atas untuk membandingkan.
+                </p>
+              </div>
+            ) : null}
+
+            {objekTerpilih && hasilDeteksi.daftar_objek.length > 0 ? (
+              <div className="kartu-daftar-objek">
+                <div className="kepala-daftar-objek">
+                  <span className="studio-label">Daftar objek terdeteksi</span>
+                  <span className="jumlah-daftar-objek">
+                    {hasilDeteksi.daftar_objek.length} buah · klik baris untuk memilih
+                  </span>
+                </div>
+                <div className="kisi-daftar-objek">
+                  {kelompokObjek.map((kelompok, urutan) => (
+                    <table className="tabel-daftar-objek" key={urutan}>
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Conf</th>
+                          <th>{ruangWarna}</th>
+                          <th>Kondisi</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {kelompok.map((objek) => {
+                          const terpilih = objek.id === objekTerpilih.id;
+                          const entri = objek.hasil_deteksi[ruangWarna];
+                          return (
+                            <tr
+                              key={objek.id}
+                              className={`baris-objek-klik${terpilih ? " terpilih" : ""}`}
+                              tabIndex={0}
+                              role="button"
+                              aria-label={`Pilih buah nomor ${objek.id}`}
+                              onClick={() => setIdObjekTerpilih(objek.id)}
+                              onKeyDown={(event) => {
+                                if (event.key === "Enter" || event.key === " ") {
+                                  event.preventDefault();
+                                  setIdObjekTerpilih(objek.id);
+                                }
+                              }}
+                            >
+                              <td>
+                                <strong>#{objek.id}</strong>
+                              </td>
+                              <td style={{ fontFamily: "var(--font-mono)" }}>
+                                {objek.confidence_pct}%
+                              </td>
+                              <td>
+                                <span
+                                  className="lencana-kelas"
+                                  style={{ backgroundColor: WARNA_KELAS[entri.kelas_kode] }}
+                                >
+                                  {ambilLabelSingkat(entri.kelas_kode)}
+                                </span>
+                              </td>
+                              <td>{objek.keterangan_objek[0]}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
         )}
       </div>

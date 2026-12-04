@@ -4,17 +4,24 @@ import { HeroKopiVision } from "./HeroKopiVision";
 import { BagianManifestoKopi } from "./BagianManifestoKopi";
 
 describe("hero editorial KopiVision ID", () => {
-  it("memisahkan headline di kiri dari media berlapis dan panel di kanan", () => {
+  it("memakai komposisi hero referensi: copy kiri, carousel foto asli di kanan", () => {
     const markup = renderToStaticMarkup(<HeroKopiVision saatPindah={() => undefined} />);
 
-    expect(markup).toContain("hero-editorial-split");
-    expect(markup).toContain("hero-editorial-copy");
-    expect(markup).toContain("hero-editorial-media");
-    expect(markup).toContain("hero-editorial-image--back");
-    expect(markup).toContain("hero-editorial-image--front");
-    expect(markup).toContain("Pratinjau laporan");
+    expect(markup).toContain('id="beranda"');
+    expect(markup).toContain("hero-grid");
+    expect(markup).toContain("hero-copy");
+    expect(markup).toContain("hero-media");
+    expect(markup).toContain("hero-korsel");
+    expect(markup).toContain("hero-bingkai");
+    expect(markup).toContain("hero-ekor-gambar--kiri");
+    expect(markup).toContain("hero-ekor-gambar--kanan");
+    expect(markup).not.toContain("hero-panah");
+    expect(markup).not.toContain("Jeda gerak biji");
     expect(markup).toContain("Mulai Deteksi");
-    expect(markup).toContain('src="/media/hero/hero-6.jpg"');
+    expect(markup).toContain("Kenali cerinya");
+    expect(markup).toContain('src="/media/hero/hero-1.png"');
+    expect(markup).not.toContain("hero-foto-cap");
+    expect((markup.match(/aria-label="Tampilkan foto /g) ?? []).length).toBe(5);
     expect(markup).not.toContain('type="file"');
   });
 
@@ -22,8 +29,9 @@ describe("hero editorial KopiVision ID", () => {
     const markup = renderToStaticMarkup(<BagianManifestoKopi />);
 
     expect(markup).toContain("manifesto-editorial");
-    expect(markup).toContain("Warna bukan sekadar warna.");
-    expect(markup).toContain("tanda");
+    expect(markup).toContain("Dibuat untuk yang membaca, bukan menebak.");
+    expect(markup).toContain("manifesto-kata--sorot");
+    expect(markup).toContain("manifesto-kata--coret");
     expect(markup).not.toMatch(/akurasi|confidence|\d+%/i);
   });
 });

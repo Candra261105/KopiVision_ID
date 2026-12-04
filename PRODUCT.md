@@ -32,7 +32,7 @@ Menggabungkan segmentasi poligon per buah (1 kelas `kopi`) dengan analisis warna
 
 ## Brand Commitments
 
-- Merek antarmuka: `KopiVision ID` dengan landing editorial coffee-brand yang memakai foto kopi lokal, navigasi mengambang, palet espresso-krema-hijau, dan workspace deteksi terpisah di `/deteksi`.
+- Merek antarmuka: `KopiVision ID`, mengikuti komposisi screenshot `Downloads/uiux`: poster kapital, fotografi kopi, navigasi sticky, palet paper-hitam-oranye, dan workspace gelap terpisah di `/deteksi`.
 - Penamaan di seluruh kode sumber (komponen, fungsi, kelas CSS, variabel, skema) menggunakan Bahasa Indonesia yang umum, ringkas, dan mudah dibaca.
 
 ## Evidence on Hand

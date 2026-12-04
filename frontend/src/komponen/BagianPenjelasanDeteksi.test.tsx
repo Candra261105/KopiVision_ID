@@ -10,7 +10,7 @@ describe("showcase deteksi landing", () => {
     expect(markup).toContain("showcase-deteksi-copy");
     expect(markup).toContain("showcase-deteksi-media");
     expect(markup).toContain("Pratinjau laporan");
-    expect(markup).toContain("Buka Halaman Deteksi");
+    expect(markup).toContain("Buka studio deteksi");
     expect(markup).toContain('src="/media/samples/sample-mixed.jpg"');
     expect(markup).not.toMatch(/confidence|akurasi|\d+%/i);
     expect(markup).not.toContain('type="file"');

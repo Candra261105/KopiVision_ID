@@ -15,12 +15,14 @@ Media pada folder ini disimpan lokal agar halaman tidak bergantung pada hotlink 
 - `action-view.jpg`: *Red coffee beans ripe for picking, Boquete, Panama* oleh **Happy Sleepy** (Flickr, CC BY-NC-SA 2.0) — `https://live.staticflickr.com/87/253651638_2355438b3a.jpg`
 
 ## `hero/` & `story/`
-- `hero-1.jpg`: *Colombia - Coffee Triangle 049* oleh **mckaysavage** (Flickr, CC BY 2.0) — `https://live.staticflickr.com/3725/8806269330_451f299a29_b.jpg`
+Lima foto carousel (1, 3, 4, 6, 8) disimpan sebagai PNG lossless hasil konversi dari file JPG yang sama, tanpa perubahan piksel.
+
+- `hero-1.png`: *Colombia - Coffee Triangle 049* oleh **mckaysavage** (Flickr, CC BY 2.0) — `https://live.staticflickr.com/3725/8806269330_451f299a29_b.jpg`
 - `hero-2.jpg`: catatan aset awal menyebut *Coffee cherries - ripe* (Flickr, CC BY 2.0). Pemetaan file ini ke URL sumber belum diverifikasi ulang.
-- `hero-3.jpg`: *Yellow Catui* (Flickr, CC0)
-- `hero-4.jpg`: *Eugene Oregon organic roasted coffee beans* oleh **Don Hankins** (Flickr, CC BY 2.0) — `https://live.staticflickr.com/170/426262906_363f9144e0_b.jpg`
-- `hero-6.jpg`, `story/step-3.jpg`: *Guatemalan Premium Huehue* oleh **naotoj** (Flickr, CC BY-NC-SA 2.0) — `https://live.staticflickr.com/65535/50207938298_c7ca6268f8_b.jpg`
-- `hero-8.jpg`: *Coffee beans cooling* oleh **particle-wave** (Flickr, CC BY-NC-ND 2.0) — `https://live.staticflickr.com/2/3414852_fa00937721_b.jpg`
+- `hero-3.png`: *Yellow Catui* (Flickr, CC0)
+- `hero-4.png`: *Eugene Oregon organic roasted coffee beans* oleh **Don Hankins** (Flickr, CC BY 2.0) — `https://live.staticflickr.com/170/426262906_363f9144e0_b.jpg`
+- `hero-6.png`, `story/step-3.jpg`: *Guatemalan Premium Huehue* oleh **naotoj** (Flickr, CC BY-NC-SA 2.0) — `https://live.staticflickr.com/65535/50207938298_c7ca6268f8_b.jpg`
+- `hero-8.png`: *Coffee beans cooling* oleh **particle-wave** (Flickr, CC BY-NC-ND 2.0) — `https://live.staticflickr.com/2/3414852_fa00937721_b.jpg`
 - `story/step-1.jpg`: *Coffee farmers in Bantaeng and Gowa* oleh **World Agroforestry** (Flickr, CC BY-NC-SA 2.0) — `https://live.staticflickr.com/2944/15222101740_d35da9a2a1_b.jpg`
 - `story/step-2.jpg`: *Coffee Cherries on the Plant* (Flickr, CC BY 2.0) — `https://live.staticflickr.com/3386/3670923122_9e98416bf3_b.jpg`
 - `story/step-4.jpg`: *drum-type coffee bean roaster* oleh **detsugu** (Flickr, CC BY-NC 2.0) — `https://live.staticflickr.com/2192/2059915882_5c1b236828_b.jpg`
@@ -34,3 +36,8 @@ Media pada folder ini disimpan lokal agar halaman tidak bergantung pada hotlink 
 
 ## `contoh_pct/`
 - `contoh_1.jpg` sampai `contoh_4.jpg`: aset lama tugas PCT yang masih tersimpan di repository. Folder ini tidak dirender sebagai selector foto contoh pada UI KopiVision ID. Sumber dan lisensinya tidak divalidasi ulang pada redesign ini.
+
+## `optimized/`
+- Versi WebP dari foto asli pada `hero/`, `phases/`, dan `story/`, maksimal 1000 piksel, kualitas 85. Lisensi dan sumber mengikuti file asal di atas. File asli tidak diubah atau dihapus.
+- Tidak ada foto buatan AI atau ilustrasi kode yang menggantikan foto kebun. Potongan transparan tetap berasal dari fotografi yang sudah tercatat di `beans/`.
+- Font Google disimpan lokal di `public/fonts/`. URL asal setiap berkas tercatat di `public/fonts/SOURCES.json`.

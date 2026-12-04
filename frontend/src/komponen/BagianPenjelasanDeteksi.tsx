@@ -15,16 +15,16 @@ export function BagianPenjelasanDeteksi({ saatPindah }: PropertiBagianPenjelasan
   return (
     <section
       id="penjelasan-deteksi"
-      className="bagian-penjelasan-deteksi showcase-deteksi-editorial"
+      className="seksi-showcase bagian-penjelasan-deteksi showcase-deteksi-editorial"
       aria-labelledby="judul-penjelasan-deteksi"
     >
       <div className="wadah-konten showcase-deteksi-grid">
         <div className="isi-penjelasan-deteksi showcase-deteksi-copy">
-          <p className="label-bagian-kopivision">04 / HASIL YANG DIBACA</p>
+          <p className="pil-bagian">Hasil yang dibaca</p>
           <h2 id="judul-penjelasan-deteksi">
             Lihat buahnya.
             <br />
-            <span>Baca fasenya.</span>
+            <em className="tulisan-script">Baca fasenya.</em>
           </h2>
           <p>
             Unggah foto atau gunakan kamera perangkat. KopiVision ID memetakan bentuk tiap buah,
@@ -38,19 +38,17 @@ export function BagianPenjelasanDeteksi({ saatPindah }: PropertiBagianPenjelasan
               </li>
             ))}
           </ul>
-          <button type="button" className="tombol-utama-kopivision" onClick={saatPindah}>
-            Buka Halaman Deteksi <span aria-hidden="true">↗</span>
+          <button type="button" className="tombol-krem-kopivision" onClick={saatPindah}>
+            Buka studio deteksi <span aria-hidden="true">↗</span>
           </button>
         </div>
 
         <div className="visual-penjelasan-deteksi showcase-deteksi-media">
-          <span className="showcase-label" aria-hidden="true">
-            FRAME / 01
-          </span>
           <img
             src="/media/samples/sample-mixed.jpg"
             alt="Buah kopi dengan beberapa fase kematangan"
             loading="lazy"
+            decoding="async"
           />
           <PanelPratinjauLaporan varian="showcase" />
           <p className="showcase-catatan">

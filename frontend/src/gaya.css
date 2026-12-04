@@ -1,26 +1,43 @@
 :root {
-  --warna-crema: #f5e6c8;
-  --warna-crema-lembut: #fffaf0;
-  --warna-espresso: #271912;
+  /* Palet referensi apocalypsecoffee.com */
+  --kv-cream: #f0ede8;
+  --kv-ink: #1a1a1a;
+  --kv-black: #090705;
+  --kv-d0: #0d0d0d;
+  --kv-d1: #141414;
+  --kv-d2: #1a1a1a;
+  --kv-ac: #e06d2d;
+  --kv-green: #30a050;
+  --kv-green-deep: #1f7a42;
+  --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", monospace;
+  --radius-sm: 10px;
+  --radius-xl: 30px;
+  --bayangan-keras: 5px 5px 0 var(--kv-ink);
+  --bayangan-lembut: 0 18px 48px rgba(9, 7, 5, 0.35);
+  --bayangan-dalam: 0 28px 72px rgba(9, 7, 5, 0.5);
+  --shell-max: 1704px;
+  --pad-x: clamp(20px, 4.5vw, 84px);
+  --warna-crema: #f0ede8;
+  --warna-crema-lembut: #f0ede8;
+  --warna-espresso: #1a1a1a;
   --warna-cokelat: #6b3e26;
-  --warna-hijau-tua: #214c35;
+  --warna-hijau-tua: #20382a;
   --warna-hijau: #3c7650;
-  --warna-limau: #d7e87a;
+  --warna-limau: #e06d2d;
   --warna-merah-ceri: #b74735;
   --warna-kuning-matang: #d79a2b;
-  --warna-ink: #2c241e;
-  --warna-muted: #75695d;
-  --warna-putih: #ffffff;
-  --warna-garis: rgba(44, 36, 30, 0.16);
-  --warna-garis-terang: rgba(255, 250, 240, 0.24);
-  --bayangan-lembut: 0 18px 48px rgba(39, 25, 18, 0.12);
-  --bayangan-dalam: 0 28px 72px rgba(39, 25, 18, 0.24);
+  --warna-ink: #1a1a1a;
+  --warna-muted: #625e56;
+  --warna-putih: #fff;
+  --warna-garis: rgba(26, 26, 26, 0.16);
+  --warna-garis-terang: rgba(240, 237, 232, 0.2);
   --radius-kecil: 10px;
   --radius-sedang: 18px;
   --radius-besar: 30px;
-  --font-utama: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
-  --font-mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  --font-utama: "Manrope", sans-serif;
+  --font-body: "Manrope", sans-serif;
 }
 
 *,
@@ -38,10 +55,10 @@ body {
   margin: 0;
   min-width: 320px;
   overflow-x: hidden;
-  background: var(--warna-crema-lembut);
-  color: var(--warna-ink);
-  font-family: var(--font-utama);
-  line-height: 1.6;
+  background: var(--kv-cream);
+  color: var(--kv-ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -242,7 +259,7 @@ footer {
   display: inline-flex;
   align-items: center;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-xl);
   background: var(--warna-limau);
   color: var(--warna-espresso);
   font-size: 0.82rem;
@@ -275,7 +292,7 @@ footer {
   justify-content: space-between;
   gap: 18px;
   border: 1px solid rgba(255, 250, 240, 0.7);
-  border-radius: 999px;
+  border-radius: var(--radius-xl);
   background: rgba(255, 250, 240, 0.94);
   box-shadow: 0 14px 36px rgba(39, 25, 18, 0.18);
   pointer-events: auto;
@@ -313,7 +330,7 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-xl);
   color: var(--warna-ink);
   font-size: 0.78rem;
   font-weight: 800;
@@ -466,7 +483,7 @@ footer {
   justify-content: center;
   gap: 10px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-xl);
   font-size: 0.88rem;
   font-weight: 800;
   letter-spacing: 0.01em;
@@ -476,15 +493,17 @@ footer {
 
 .tombol-utama-kopivision {
   padding: 12px 23px;
-  background: var(--warna-limau);
-  color: var(--warna-espresso);
-  box-shadow: 0 10px 24px rgba(215, 232, 122, 0.18);
+  background: var(--kv-ac);
+  color: var(--kv-black);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .tombol-utama-kopivision:hover,
 .tombol-utama-kopivision:focus-visible {
-  background: #e5f49a;
-  box-shadow: 0 14px 28px rgba(215, 232, 122, 0.28);
+  background: var(--kv-orange-terang);
   transform: translateY(-2px);
 }
 
@@ -1425,7 +1444,7 @@ footer {
   min-height: 40px;
   padding: 8px 12px;
   border: 1px solid rgba(33, 76, 53, 0.28);
-  border-radius: 999px;
+  border-radius: var(--radius-xl);
   background: rgba(255, 250, 240, 0.76);
   color: var(--warna-ink);
   font-size: 0.75rem;
@@ -1672,7 +1691,7 @@ footer {
   display: inline-flex;
   align-items: center;
   padding: 4px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-xl);
   color: var(--warna-putih);
   font-size: 0.62rem;
   font-weight: 800;
