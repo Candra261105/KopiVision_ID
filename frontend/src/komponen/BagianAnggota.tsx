@@ -14,7 +14,7 @@ export function BagianAnggota() {
               Empat orang, <em className="tulisan-script">satu alat baca.</em>
             </h2>
             <p className="catatan-anggota">
-              Nama, NPM, dan foto masih placeholder sampai data kelompok diisi.
+              Nama dan NPM sudah data kelompok. Foto masih placeholder.
             </p>
           </div>
         </div>
@@ -41,7 +41,6 @@ export function BagianAnggota() {
                   <span className="tag-anggota">Anggota {String(indeks + 1).padStart(2, "0")}</span>
                   <h3>{anggota.nama}</h3>
                   <p className="npm-anggota">{anggota.npm}</p>
-                  <p className="peran-anggota">{anggota.peran}</p>
                 </div>
               </article>
             ))}

@@ -70,10 +70,10 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
 ];
 
 export const DAFTAR_ANGGOTA: DataAnggota[] = [
-  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: aset("/media/anggota/anggota-1.jpg"), peran: "Peran kelompok" },
-  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: aset("/media/anggota/anggota-2.jpg"), peran: "Peran kelompok" },
-  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: aset("/media/anggota/anggota-3.jpg"), peran: "Peran kelompok" },
-  { nama: "NAMA ANGGOTA", npm: "NPM —", foto: aset("/media/anggota/anggota-4.jpg"), peran: "Peran kelompok" },
+  { nama: "Candra Prayoga", npm: "1062309", foto: aset("/media/anggota/anggota-1.jpg") },
+  { nama: "Giovani Siburian", npm: "1062315", foto: aset("/media/anggota/anggota-2.jpg") },
+  { nama: "Monika", npm: "1062320", foto: aset("/media/anggota/anggota-3.jpg") },
+  { nama: "Igus Wiyandi", npm: "1062211", foto: aset("/media/anggota/anggota-4.jpg") },
 ];
 
 export interface SlideHero {

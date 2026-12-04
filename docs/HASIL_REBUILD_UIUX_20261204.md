@@ -75,7 +75,7 @@ Regresi browser ada di `tests/browser/verify_landing.py`:
 
 ## Batas verifikasi
 
-- Nama, NPM, dan peran anggota masih placeholder. Potretnya stok Unsplash, bukan foto kelompok.
+- Nama dan NPM sudah diisi (Candra Prayoga 1062309, Giovani Siburian 1062315, Monika 1062320, Igus Wiyandi 1062211). Kolom peran dihapus. Potret masih stok Unsplash, bukan foto kelompok.
 - Belum diuji di perangkat iOS/Android fisik; kamera fisik tidak diuji pada sesi ini.
 - Tidak ada jaminan kesamaan piksel, 60 FPS, atau skor Core Web Vitals.
 - Backend, bobot model, dan `KanvasSegmentasi.tsx` tidak diubah. Kontur interior, sinkron tabel, RGB/HSV/CIELAB, mode denoise, dan fallback kamera tetap seperti sebelumnya.

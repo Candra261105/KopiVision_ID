@@ -41,6 +41,11 @@ describe("HalamanBeranda", () => {
     expect(markup).not.toContain("<details");
     expect(markup).toContain("kartu-anggota");
     expect((markup.match(/class="kartu-anggota"/g) ?? []).length).toBe(4);
+    expect(markup).toContain("Candra Prayoga");
+    expect(markup).toContain("1062309");
+    expect(markup).toContain("Igus Wiyandi");
+    expect(markup).not.toContain("Peran kelompok");
+    expect(markup).not.toContain("peran-anggota");
   });
 
   it("mengikuti referensi: manifesto, spektrum fase, empat proses, showcase, lalu informasi", () => {
