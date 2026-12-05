@@ -1,12 +1,30 @@
 from __future__ import annotations
 
 import asyncio
+from typing import Any
 
 import anyio
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 
 from app.layanan.analisis_warna import KELAS_KEMATANGAN, LABEL_KEMATANGAN_ID
 from app.skema.deteksi import InfoModel, ResponsDeteksi, StatusKesehatan
+
+try:
+    import spaces
+
+    dekorator_gpu = spaces.GPU(duration=30)
+except ImportError:
+
+    def dekorator_gpu(fungsi):
+        return fungsi
+
+
+@dekorator_gpu
+def _jalankan_deteksi_sinkron(
+    layanan: Any, isi_file: bytes, metode_denoise: str
+) -> dict[str, Any]:
+    return layanan.deteksi_dari_bytes(isi_file, metode_denoise)
+
 
 router = APIRouter()
 METODE_DENOISE_VALID = {"median", "gaussian", "none"}
@@ -64,7 +82,7 @@ async def deteksi_gambar(
     async with semafor:
         try:
             hasil = await anyio.to_thread.run_sync(
-                layanan.deteksi_dari_bytes, isi_file, metode_denoise
+                _jalankan_deteksi_sinkron, layanan, isi_file, metode_denoise
             )
         except ValueError as err:
             raise HTTPException(status_code=400, detail=str(err)) from err

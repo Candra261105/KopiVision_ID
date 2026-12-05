@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { aset } from "../aset";
-import { SLIDE_HERO } from "../data/kontenFruitscan";
+import { SLIDE_HERO } from "../data/kontenKopivision";
 import { TepiGelombang } from "./TepiGelombang";
 
 interface PropertiHeroKopiVision {
@@ -81,8 +81,7 @@ export function HeroKopiVision({ saatPindah }: PropertiHeroKopiVision) {
             <span>Sebelum petik.</span>
           </h1>
           <p className="hero-deskripsi">
-            Satu foto ranting. Setiap buah dipetakan konturnya, dibaca warnanya di RGB, HSV, dan
-            CIELAB, lalu ditandai fase kematangannya. Anda yang memutuskan petikan.
+            Cukup satu foto ranting. Setiap buah kopi dipetakan konturnya, dianalisis lewat ruang warna RGB, HSV, dan CIELAB, lalu diklasifikasikan fase kematangannya secara otomatis.
           </p>
           <div className="hero-aksi">
             <button type="button" className="tombol-utama-kopivision" onClick={saatPindah}>

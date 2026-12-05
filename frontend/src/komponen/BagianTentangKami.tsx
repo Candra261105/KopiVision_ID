@@ -5,7 +5,7 @@ export function BagianTentangKami() {
     <footer id="tentang-kami" className="seksi-tentang">
       <div className="wadah-konten">
         <div className="footer-bawah">
-          <p className="hak-cipta-footer">KOPIVISION ID · LAB PANEN KOPI · 2026</p>
+          <p className="hak-cipta-footer">KOPIVISION ID · PENGOLAHAN CITRA · 2026</p>
         </div>
       </div>
     </footer>

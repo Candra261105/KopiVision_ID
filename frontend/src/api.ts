@@ -1,3 +1,4 @@
+import { Client } from "@gradio/client";
 import type {
   KodeKelasKematangan,
   MetodeDenoise,
@@ -5,6 +6,7 @@ import type {
 } from "./tipe";
 
 const URL_API = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+const ID_SPACE_HF = "monikahung/kopivision-id";
 
 export const WARNA_KELAS: Record<KodeKelasKematangan, string> = {
   unripe: "rgb(46, 204, 113)",
@@ -38,12 +40,43 @@ async function bacaGalat(respons: Response): Promise<never> {
   }
 }
 
+function sedangDiHuggingFace(): boolean {
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname;
+  return (
+    window.location.protocol === "srcdoc:" ||
+    host.endsWith(".hf.space") ||
+    host.endsWith("huggingface.co")
+  );
+}
+
 export async function deteksiGambar(
   berkas: Blob,
   metodeDenoise: MetodeDenoise = "median",
   namaBerkas = "buah-kopi.jpg",
   signal?: AbortSignal,
 ): Promise<ResponsDeteksi> {
+  if (sedangDiHuggingFace()) {
+    const nama = berkas instanceof File && berkas.name ? berkas.name : namaBerkas;
+    const fileKirim =
+      berkas instanceof File
+        ? berkas
+        : new File([berkas], nama, { type: berkas.type || "image/jpeg" });
+
+    const client = await Client.connect(ID_SPACE_HF);
+    const hasil = await client.predict("/deteksi_kopi", {
+      path_gambar: fileKirim,
+      metode_denoise: metodeDenoise,
+    });
+
+    const teksJson = (hasil.data as string[])[0];
+    const data = JSON.parse(teksJson) as ResponsDeteksi & { error?: string };
+    if (data.error) {
+      throw new Error(data.error);
+    }
+    return data;
+  }
+
   const formulir = new FormData();
   const nama = berkas instanceof File && berkas.name ? berkas.name : namaBerkas;
   formulir.append("gambar", berkas, nama);
@@ -61,4 +94,3 @@ export async function deteksiGambar(
 
   return (await respons.json()) as ResponsDeteksi;
 }
-

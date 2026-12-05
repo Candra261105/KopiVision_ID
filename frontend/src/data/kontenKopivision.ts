@@ -38,7 +38,7 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
     kode: "semi_ripe",
     judul: "Setengah Matang (Semi-Ripe)",
     deskripsi:
-      "Selanjutnya, warna berubah menjadi kuning hingga jingga kemerahan pada fase setengah matang saat akumulasi gula dan aroma mulai terbentuk.",
+      "Selanjutnya, warna kulit berubah menjadi kuning hingga jingga kemerahan pada fase setengah matang saat akumulasi gula dan aroma khas mulai terbentuk.",
     gambar: aset("/media/phases/semi_ripe.jpg"),
     posisiTeks: "kanan",
   },
@@ -46,7 +46,7 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
     kode: "overripe",
     judul: "Lewat Matang (Overripe)",
     deskripsi:
-      "Jika dibiarkan melewati masa panen, buah akan berubah menjadi merah gelap kehitaman hingga hitam (overripe), menandakan buah mulai mengering atau mengalami fermentasi berlebih sehingga mutu rasanya menurun.",
+      "Jika dibiarkan melewati masa panen, buah menjadi merah gelap kehitaman hingga hitam, menandakan buah mulai mengering atau mengalami fermentasi berlebih sehingga mutu rasanya menurun.",
     gambar: aset("/media/phases/overripe.jpg"),
     posisiTeks: "kanan",
   },
@@ -63,7 +63,7 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
     judul: "Kering / Cacat (Dry)",
     deskripsi:
       "Buah kopi berwarna cokelat tua hingga hitam kusam dengan permukaan berkerut menandakan biji telah mengering di pohon atau cacat pascapanen sehingga perlu dipisahkan saat sortasi.",
-    gambar: aset("/media/samples/sample-overripe.jpg"),
+    gambar: aset("/media/phases/diseased.jpg"),
     posisiTeks: "kanan",
   },
 ];
@@ -71,8 +71,8 @@ export const DAFTAR_FASE_KOPI: DataFaseKopi[] = [
 export const DAFTAR_ANGGOTA: DataAnggota[] = [
   { nama: "Candra Prayoga", npm: "1062309", foto: aset("/media/anggota/anggota-1.jpg") },
   { nama: "Giovani Siburian", npm: "1062315", foto: aset("/media/anggota/anggota-2.jpg") },
-  { nama: "Monika", npm: "1062320", foto: aset("/media/anggota/anggota-3.jpg") },
-  { nama: "Igus Wiyandi", npm: "1062211", foto: aset("/media/anggota/anggota-4.jpg") },
+  { nama: "Igus Wiyandi", npm: "1062211", foto: aset("/media/anggota/anggota-3.jpg") },
+  { nama: "Monika", npm: "1062320", foto: aset("/media/anggota/anggota-4.jpg") },
 ];
 
 export interface SlideHero {
@@ -86,33 +86,33 @@ export interface SlideHero {
 export const SLIDE_HERO: SlideHero[] = [
   {
     gambar: aset("/media/hero/hero-1.png"),
-    judul: "DOMBOLAN MERAH",
+    judul: "DOMPOLAN MERAH",
     keterangan: "Ceri siap petik · foto lapangan",
-    alt: "Dompolan ceri kopi merah dan hijau di ranting",
+    alt: "Dompolan ceri kopi merah, kuning, dan hijau di ranting",
   },
   {
     gambar: aset("/media/hero/hero-3.png"),
     judul: "KUNING TRANSISI",
-    keterangan: "Fase setengah matang",
-    alt: "Ceri kopi kuning memanjang di ranting",
-  },
-  {
-    gambar: aset("/media/hero/hero-4.png"),
-    judul: "SANGRAI KECIL",
-    keterangan: "Dari ceri ke biji",
-    alt: "Mesin sangrai kopi dengan biji di dalam drum",
+    keterangan: "Fase setengah matang · foto lapangan",
+    alt: "Ceri kopi kuning dan hijau di ranting",
   },
   {
     gambar: aset("/media/hero/hero-6.png"),
     judul: "BIJI KERING",
-    keterangan: "Sebelum digiling",
-    alt: "Tumpukan biji kopi hijau kering",
+    keterangan: "Sebelum sangrai · hasil kupas kulit",
+    alt: "Tumpukan biji kopi kering yang sudah dikupas kulitnya",
+  },
+  {
+    gambar: aset("/media/hero/hero-4.png"),
+    judul: "SANGRAI KECIL",
+    keterangan: "Biji matang sangrai · keluar dari drum",
+    alt: "Mesin sangrai kopi menuangkan biji cokelat matang ke wadah pendingin",
   },
   {
     gambar: aset("/media/hero/hero-8.png"),
     judul: "DINGIN CEPAT",
-    keterangan: "Biji setelah sangrai",
-    alt: "Biji kopi sangrai diaduk di drum pendingin",
+    keterangan: "Biji setelah sangrai · wadah pendingin",
+    alt: "Biji kopi sangrai diaduk di wadah pendingin",
   },
 ];
 

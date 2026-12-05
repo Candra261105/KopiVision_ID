@@ -1,5 +1,5 @@
 import React from "react";
-import { DAFTAR_ANGGOTA } from "../data/kontenFruitscan";
+import { DAFTAR_ANGGOTA } from "../data/kontenKopivision";
 import { TepiGelombang } from "./TepiGelombang";
 
 export function BagianAnggota() {
@@ -13,9 +13,6 @@ export function BagianAnggota() {
             <h2 id="judul-anggota">
               Empat orang, <em className="tulisan-script">satu alat baca.</em>
             </h2>
-            <p className="catatan-anggota">
-              Nama dan NPM sudah data kelompok. Foto masih placeholder.
-            </p>
           </div>
         </div>
 
@@ -32,7 +29,6 @@ export function BagianAnggota() {
                     loading="lazy"
                     decoding="async"
                   />
-                  <span className="label-placeholder">Foto placeholder</span>
                   <span className="nomor-anggota" aria-hidden="true">
                     {String(indeks + 1).padStart(2, "0")}
                   </span>

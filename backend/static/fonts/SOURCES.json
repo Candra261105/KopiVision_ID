@@ -1,0 +1,17 @@
+[
+  {
+    "file": "bebas-neue-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXoo9Wlhyw.woff2",
+    "css": "https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+  },
+  {
+    "file": "dm-mono-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/dmmono/v16/aFTR7PB1QTsUX8KYvumzEYOtbQ.woff2",
+    "css": "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap"
+  },
+  {
+    "file": "manrope-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+    "css": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+  }
+]
