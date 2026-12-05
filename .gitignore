@@ -15,11 +15,6 @@ dist/
 *.zip
 models/*.pt
 models/*.onnx
-/models/
-/data/
-/research/
-/runs/
-/training_presets/
 data/raw/
 data/crops/
 data/processed/

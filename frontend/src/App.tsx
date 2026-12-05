@@ -1,5 +1,5 @@
 ﻿import React, { useEffect, useState } from "react";
-import { KAMUS_MODAL_INFORMASI } from "./data/kontenFruitscan";
+import { KAMUS_MODAL_INFORMASI } from "./data/kontenKopivision";
 import { BilahNavigasi } from "./komponen/BilahNavigasi";
 import { PitaPengumumanKopi } from "./komponen/PitaPengumumanKopi";
 import { HalamanBeranda } from "./halaman/HalamanBeranda";
@@ -31,9 +31,13 @@ export function App() {
     document.title = judulUntukRute(rute);
   }, [rute]);
 
+  function navigasiKe(ruteTujuan: NamaRute, bagian?: string) {
+    pindahKeRute(ruteTujuan, bagian);
+    setRute(ruteTujuan);
+  }
+
   function bukaDeteksi() {
-    pindahKeRute("deteksi");
-    setRute("deteksi");
+    navigasiKe("deteksi");
   }
 
   if (rute === "deteksi") {
@@ -41,11 +45,11 @@ export function App() {
       <div className="wadah-kopivision tema-deteksi">
         <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
         <div className="kepala-situs">
-          <PitaPengumumanKopi saatPindah={() => pindahKeRute("deteksi")} />
-          <BilahNavigasi ruteAktif="deteksi" saatPindah={pindahKeRute} />
+          <PitaPengumumanKopi saatPindah={bukaDeteksi} />
+          <BilahNavigasi ruteAktif="deteksi" saatPindah={navigasiKe} />
         </div>
         <main id="konten-utama">
-          <HalamanDeteksi saatKembali={() => pindahKeRute("beranda")} />
+          <HalamanDeteksi saatKembali={() => navigasiKe("beranda")} />
         </main>
       </div>
     );
@@ -56,7 +60,7 @@ export function App() {
       <a className="tautan-lewati" href="#konten-utama">Lewati ke konten utama</a>
       <div className="kepala-situs">
         <PitaPengumumanKopi saatPindah={bukaDeteksi} />
-        <BilahNavigasi ruteAktif="beranda" saatPindah={pindahKeRute} />
+        <BilahNavigasi ruteAktif="beranda" saatPindah={navigasiKe} />
       </div>
       <main id="konten-utama">
         <HalamanBeranda

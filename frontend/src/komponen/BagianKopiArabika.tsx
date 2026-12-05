@@ -1,6 +1,6 @@
 import { aset } from "../aset";
 import React from "react";
-import { DESKRIPSI_KOPI_ARABIKA } from "../data/kontenFruitscan";
+import { DESKRIPSI_KOPI_ARABIKA } from "../data/kontenKopivision";
 
 interface PropertiBagianKopiArabika {
   saatBukaInfo: (kunciModal: string) => void;

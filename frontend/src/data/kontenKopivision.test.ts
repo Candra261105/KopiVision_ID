@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DAFTAR_NAVIGASI, KEUNGGULAN_HERO, NAMA_MEREK } from "./kontenFruitscan";
+import { DAFTAR_NAVIGASI, KEUNGGULAN_HERO, NAMA_MEREK } from "./kontenKopivision";
 
 describe("identitas KopiVision ID", () => {
   it("memakai nama brand KopiVision dan tidak membawa label sample lama", () => {

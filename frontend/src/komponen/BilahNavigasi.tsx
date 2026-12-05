@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { DAFTAR_NAVIGASI, type TautanNavigasi } from "../data/kontenFruitscan";
+import { DAFTAR_NAVIGASI, type TautanNavigasi } from "../data/kontenKopivision";
 import {
   IkonBeranda,
   IkonDeteksi,
@@ -11,6 +11,15 @@ import {
 import type { NamaRute } from "../rute";
 
 type IdSeksi = TautanNavigasi["id"];
+
+const PETA_KE_NAV: Record<string, IdSeksi> = {
+  beranda: "beranda",
+  "fase-kopi": "fase-kopi",
+  "penjelasan-deteksi": "fase-kopi",
+  "jenis-buah": "jenis-buah",
+  kelompok: "tentang-kami",
+  "tentang-kami": "tentang-kami",
+};
 
 export function seksiAwalUntukRute(rute: NamaRute): IdSeksi {
   return rute === "deteksi" ? "deteksi" : "beranda";
@@ -47,37 +56,48 @@ export function BilahNavigasi({ ruteAktif = "beranda", saatPindah }: PropertiBil
   useEffect(() => {
     if (ruteAktif === "deteksi") return;
 
-    const elemenSeksi = DAFTAR_NAVIGASI.map((item) =>
-      document.getElementById(item.id),
-    ).filter((el): el is HTMLElement => el !== null);
+    const daftarId = Object.keys(PETA_KE_NAV);
 
-    if (elemenSeksi.length === 0 || typeof IntersectionObserver === "undefined") {
-      return;
+    function perbaruiSeksiAktif() {
+      const mentokBawah =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      if (mentokBawah) {
+        setSeksiAktif("tentang-kami");
+        return;
+      }
+
+      const titikBaca = window.innerHeight * 0.35;
+      let kandidatAktif: IdSeksi = "beranda";
+
+      for (const id of daftarId) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= titikBaca && rect.bottom > titikBaca) {
+          kandidatAktif = PETA_KE_NAV[id];
+          break;
+        }
+      }
+
+      setSeksiAktif(kandidatAktif);
     }
 
-    const pengamat = new IntersectionObserver(
-      (entri) => {
-        const terlihat = entri
-          .filter((item) => item.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (terlihat[0]?.target.id) {
-          setSeksiAktif(terlihat[0].target.id as IdSeksi);
-        }
-      },
-      {
-        rootMargin: "-25% 0px -45% 0px",
-        threshold: [0.15, 0.35, 0.6],
-      },
-    );
+    perbaruiSeksiAktif();
+    window.addEventListener("scroll", perbaruiSeksiAktif, { passive: true });
+    window.addEventListener("resize", perbaruiSeksiAktif);
 
-    elemenSeksi.forEach((el) => pengamat.observe(el));
-    return () => pengamat.disconnect();
+    return () => {
+      window.removeEventListener("scroll", perbaruiSeksiAktif);
+      window.removeEventListener("resize", perbaruiSeksiAktif);
+    };
   }, [ruteAktif]);
 
   function hrefUntuk(id: IdSeksi): string {
     if (id === "deteksi") return "/deteksi";
-    if (ruteAktif === "deteksi") return id === "beranda" ? "/" : `/#${id}`;
-    return `#${id}`;
+    const idTujuan = id === "tentang-kami" ? "kelompok" : id;
+    if (ruteAktif === "deteksi") return idTujuan === "beranda" ? "/" : `/#${idTujuan}`;
+    return `#${idTujuan}`;
   }
 
   function tanganiKlikTautan(event: React.MouseEvent<HTMLAnchorElement>, id: IdSeksi) {
@@ -87,12 +107,14 @@ export function BilahNavigasi({ ruteAktif = "beranda", saatPindah }: PropertiBil
       return;
     }
 
+    const idTujuan = id === "tentang-kami" ? "kelompok" : id;
+
     if (id === "deteksi") {
       event.preventDefault();
       saatPindah?.("deteksi");
     } else if (ruteAktif === "deteksi") {
       event.preventDefault();
-      saatPindah?.("beranda", id === "beranda" ? undefined : id);
+      saatPindah?.("beranda", idTujuan === "beranda" ? undefined : idTujuan);
     }
     setSeksiAktif(id);
     setMenuTerbuka(false);

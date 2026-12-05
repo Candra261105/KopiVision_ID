@@ -23,7 +23,7 @@ export function BagianPenjelasanDeteksi({ saatPindah }: PropertiBagianPenjelasan
         <div className="isi-penjelasan-deteksi showcase-deteksi-copy">
           <p className="pil-bagian">Hasil yang dibaca</p>
           <h2 id="judul-penjelasan-deteksi">
-            Lihat buahnya.
+            Lihat cerinya.
             <br />
             <em className="tulisan-script">Baca fasenya.</em>
           </h2>

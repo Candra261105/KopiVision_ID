@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { aset } from "../aset";
-import { KEUNGGULAN_HERO } from "../data/kontenFruitscan";
+import { KEUNGGULAN_HERO } from "../data/kontenKopivision";
 import { IkonKacaPembesar, IkonPerisai, IkonPetir } from "./IkonVektor";
 
 function ikonKeunggulan(id: (typeof KEUNGGULAN_HERO)[number]["id"]) {

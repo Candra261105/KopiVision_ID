@@ -1,5 +1,5 @@
 import React from "react";
-import { CATATAN_CERITA, DESKRIPSI_KOPI_ARABIKA } from "../data/kontenFruitscan";
+import { CATATAN_CERITA, DESKRIPSI_KOPI_ARABIKA } from "../data/kontenKopivision";
 
 interface PropertiBagianCeritaKopi {
   saatBukaInfo: (kunciModal: string) => void;
