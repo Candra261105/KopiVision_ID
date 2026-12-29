@@ -1,8 +1,8 @@
 # KopiVision ID
 
-**Website-based Arabica coffee bean ripeness detection system** combining `YOLO26n-seg` instance segmentation, adaptive grayscale-based image quality improvement, and color analysis in `RGB`, `HSV`, and `CIELAB` color spaces.
+KopiVision ID estimates the ripeness of individual Arabica coffee cherries in a photo. It uses `YOLO26n-seg` to separate the fruit, adjusts image quality using grayscale measurements, and compares colors in `RGB`, `HSV`, and `CIELAB`.
 
-Local web application to read coffee bean ripeness from photos. All inference and classification logic follows the project notebook `coffee_fruit_ripeness.ipynb` with model weights `backend/model/yolo26n_seg_kopi.pt` (1 class `kopi`, `imgsz=640`, `conf=0.45`).
+The local web app follows the inference and classification steps in `coffee_fruit_ripeness.ipynb`. It loads `backend/model/yolo26n_seg_kopi.pt` with one class (`kopi`), `imgsz=640`, and `conf=0.45`.
 
 | Access | Description |
 |---|---|
@@ -23,7 +23,7 @@ Local web application to read coffee bean ripeness from photos. All inference an
 - **Two access paths:** run locally on laptop/PC (FastAPI + React/Vite) or online via Hugging Face Space (Gradio Client).
 - **Responsive:** desktop and smartphone views, with photo upload or browser camera input.
 
-## Website display
+## Screenshots
 
 ### Home page
 
@@ -34,7 +34,7 @@ Local web application to read coffee bean ripeness from photos. All inference an
 
 ### Detection and results page
 
-| Upload photo and choose denoise | Per-fruit result |
+| Upload a photo and choose a denoising method | Per-fruit result |
 |---|---|
 | ![KopiVision ID detection workspace](docs/images/deteksi-unggah.png) | ![Per-fruit detection result](docs/images/hasil-deteksi.png) |
 | `/deteksi` workspace: upload photo or open camera, then choose denoise method Median, Gaussian, or no denoise. | Fruit #4 panel: numbered polygon on photo, image view and color space choices, confidence, physical condition, and RGB/HSV/CIELAB decision comparison. |
@@ -49,11 +49,11 @@ Local web application to read coffee bean ripeness from photos. All inference an
 | Home page | Detection page | Detection result |
 |---|---|---|
 | <img src="docs/images/mobile-beranda.jpg" alt="Mobile home page view" width="230"> | <img src="docs/images/mobile-deteksi.jpg" alt="Mobile detection page view" width="230"> | <img src="docs/images/mobile-hasil.jpg" alt="Mobile detection result view" width="230"> |
-| Same editorial nuance as desktop version. | Photo upload and denoise choice remain easily accessible. | Detection result displays polygonal image and fruit detail panel. |
+| The mobile view uses the desktop color palette and typography. | Photo upload and denoise choice remain easily accessible. | Detection result displays polygonal image and fruit detail panel. |
 
 ## Five ripeness phases
 
-| Class | Label on web | Main determination basis |
+| Class | Label in the app | Classification criteria |
 |---|---|---|
 | `unripe` | Unripe | Dominant green ratio (`G > R`, `H` in green range) |
 | `semi_ripe` | Semi Ripe | Green to yellow/orange transition (`H` 20–45) |
@@ -96,7 +96,7 @@ node --version
 cmd /c npm --version
 ```
 
-## Running after clone
+## Run locally after cloning
 
 ```powershell
 uv venv .venv --python 3.11
@@ -141,7 +141,7 @@ Enable once at **Settings > Pages > Build and deployment > Source: GitHub Action
 2. **Instance segmentation:** Model `YOLO26n-seg` detects polygon per fruit on `imgsz=640` and `conf=0.45`.
 3. **Erosion and color analysis:** Each bean mask is eroded 1 pixel to reduce background edge disturbance, then average `RGB`, `HSV`, `CIELAB` is calculated, and physical check (touching edge, small object, nearby object).
 
-### Adaptive image quality repair
+### Adaptive image enhancement
 
 ![Image quality repair flow chart](docs/images/alur-perbaikan-citra.png)
 
@@ -186,7 +186,7 @@ Testing on the report uses one Arabica coffee bean cluster image from test data 
 | Test image | Original ripeness label (Roboflow) |
 |---|---|
 | ![Coffee bean cluster test image](docs/images/contoh-kopi.jpg) | ![Roboflow label on test image](docs/images/label-roboflow.png) |
-| Test image contains 13 coffee beans close together. | Original dataset annotation: 5 unripe, 5 semi ripe, and 3 ripe. |
+| Test image contains 13 coffee cherries close together. | Original dataset annotation: 5 unripe, 5 semi ripe, and 3 ripe. |
 
 <img src="docs/images/hasil-uji-deteksi.png" alt="Detection test result image on KopiVision ID website" width="620">
 
