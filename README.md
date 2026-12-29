@@ -1,93 +1,93 @@
 # KopiVision ID
 
-**Sistem deteksi kematangan buah kopi Arabika berbasis website** yang menggabungkan segmentasi instans `YOLO26n-seg`, perbaikan kualitas citra adaptif berbasis grayscale, serta analisis warna pada ruang `RGB`, `HSV`, dan `CIELAB`.
+**Website-based Arabica coffee bean ripeness detection system** combining `YOLO26n-seg` instance segmentation, adaptive grayscale-based image quality improvement, and color analysis in `RGB`, `HSV`, and `CIELAB` color spaces.
 
-Aplikasi web lokal untuk membaca kematangan buah kopi dari foto. Seluruh logika inferensi dan klasifikasi mengikuti notebook proyek `coffee_fruit_ripeness.ipynb` dengan bobot model `backend/model/yolo26n_seg_kopi.pt` (1 kelas `kopi`, `imgsz=640`, `conf=0.45`).
+Local web application to read coffee bean ripeness from photos. All inference and classification logic follows the project notebook `coffee_fruit_ripeness.ipynb` with model weights `backend/model/yolo26n_seg_kopi.pt` (1 class `kopi`, `imgsz=640`, `conf=0.45`).
 
-| Akses | Keterangan |
+| Access | Description |
 |---|---|
-| [Demo online — Hugging Face Space](https://monikahung-kopivision-id.hf.space/) | Demo lengkap frontend dan backend; unggah foto dan deteksi dapat langsung dicoba. |
-| [Landing page — GitHub Pages](https://candra261105.github.io/KopiVision_ID/) | Tampilan statis landing dan halaman `/deteksi` (tanpa backend). |
+| [Online demo — Hugging Face Space](https://monikahung-kopivision-id.hf.space/) | Full frontend and backend demo; upload photo and try detection directly. |
+| [Landing page — GitHub Pages](https://candra261105.github.io/KopiVision_ID/) | Static landing page and `/deteksi` page (no backend). |
 
-![Halaman utama KopiVision ID](docs/images/beranda.png)
+![KopiVision ID main page](docs/images/beranda.png)
 
-*Halaman utama KopiVision ID: hero "Kenali cerinya... sebelum petik." dengan foto dompolan buah kopi dan ajakan mulai deteksi.*
+*KopiVision ID main page: hero "Know the bean... before picking." with a cluster of coffee beans photo and a call to start detection.*
 
-## Fitur utama
+## Main features
 
-- **Segmentasi tiap buah:** `YOLO26n-seg` memisahkan buah kopi dari latar belakang maupun dari buah lain dalam satu dompolan, lalu menggambar satu poligon untuk setiap buah.
-- **Perbaikan citra otomatis:** denoise 3x3 pilihan pengguna (`Median`, `Gaussian`, atau tanpa denoise), diagnosis grayscale, lalu koreksi adaptif `Gamma`, `CLAHE`, dan `Sharpen` hanya saat kondisi citra memenuhi ambang batas.
-- **Klasifikasi lima fase kematangan:** piksel di dalam tiap buah dianalisis paralel pada ruang warna `RGB`, `HSV`, dan `CIELAB`, lalu hasil ketiganya dapat dibandingkan.
-- **Hasil yang transparan:** setiap buah menampilkan tingkat kepercayaan model, komposisi piksel tiap fase, kategori akhir pada tiga ruang warna, catatan kondisi fisik, dan rekomendasi verifikasi lanjutan.
-- **Pemeriksaan kondisi fisik:** objek yang menyentuh tepi bingkai, berukuran kecil, atau berdekatan dengan buah lain ditandai otomatis.
-- **Dua jalur akses:** berjalan lokal di laptop/PC (FastAPI + React/Vite) atau online melalui Hugging Face Space (Gradio Client).
-- **Responsif:** tampilan desktop dan smartphone, dengan input unggah foto maupun kamera browser.
+- **Per-fruit segmentation:** `YOLO26n-seg` separates coffee beans from background or other beans in one cluster, then draws one polygon per bean.
+- **Automatic image repair:** user-selected 3x3 denoise (`Median`, `Gaussian`, or no denoise), grayscale diagnosis, then adaptive `Gamma`, `CLAHE`, and `Sharpen` correction only when image condition meets the threshold.
+- **Five ripeness phase classification:** pixels inside each bean are analyzed in parallel on `RGB`, `HSV`, and `CIELAB` color spaces, and the three results can be compared.
+- **Transparent results:** each bean displays model confidence level, pixel composition per phase, final category in three color spaces, physical condition notes, and further verification recommendation.
+- **Physical condition check:** objects touching the frame edge, small size, or close to another bean are automatically flagged.
+- **Two access paths:** run locally on laptop/PC (FastAPI + React/Vite) or online via Hugging Face Space (Gradio Client).
+- **Responsive:** desktop and smartphone views, with photo upload or browser camera input.
 
-## Tampilan website
+## Website display
 
-### Halaman utama
+### Home page
 
-| Fase kematangan | Cerita kopi |
+| Ripeness phase | Coffee story |
 |---|---|
-| ![Section fase kematangan](docs/images/fase-kematangan.png) | ![Section cerita kopi](docs/images/cerita-kopi.png) |
-| Alur baca "Lihat cerinya. Baca fasenya.": kontur setiap buah, warna di tiga ruang, lalu fase kematangan. | Bagian editorial "Dari bunga ke ceri." yang menjelaskan Kopi Arabika dan perjalanan dari biji hingga buah siap petik. |
+| ![Ripeness phase section](docs/images/fase-kematangan.png) | ![Coffee story section](docs/images/cerita-kopi.png) |
+| "Look at the bean. Read the phase." reading flow: bean contour, color in three spaces, then ripeness phase. | Editorial section "From flower to cherry." explaining Arabica coffee and the journey from bean to ripe fruit. |
 
-### Halaman deteksi dan hasil
+### Detection and results page
 
-| Unggah foto dan pilih denoise | Hasil per buah |
+| Upload photo and choose denoise | Per-fruit result |
 |---|---|
-| ![Workspace deteksi KopiVision ID](docs/images/deteksi-unggah.png) | ![Hasil deteksi per buah](docs/images/hasil-deteksi.png) |
-| Workspace `/deteksi`: unggah foto atau buka kamera, lalu pilih metode denoise Median, Gaussian, atau tanpa denoise. | Panel buah #4: poligon bernomor pada foto, pilihan tampilan citra dan ruang warna, confidence, kondisi fisik, serta perbandingan keputusan RGB, HSV, dan CIELAB. |
+| ![KopiVision ID detection workspace](docs/images/deteksi-unggah.png) | ![Per-fruit detection result](docs/images/hasil-deteksi.png) |
+| `/deteksi` workspace: upload photo or open camera, then choose denoise method Median, Gaussian, or no denoise. | Fruit #4 panel: numbered polygon on photo, image view and color space choices, confidence, physical condition, and RGB/HSV/CIELAB decision comparison. |
 
-| Ringkasan sebaran fase dan daftar objek |
+| Phase distribution summary and object list |
 |---|
-| ![Ringkasan sebaran fase dan daftar objek](docs/images/hasil-ringkasan.png) |
-| Ringkasan jumlah buah per fase kematangan pada ruang warna terpilih, diikuti tabel 13 objek berisi confidence, kategori, dan kondisi fisiknya. Baris tabel dapat diklik untuk memilih buah pada kanvas. |
+| ![Phase distribution summary and object list](docs/images/hasil-ringkasan.png) |
+| Summary of fruit count per ripeness phase in the selected color space, followed by a table of 13 objects with confidence, category, and physical condition. Table rows can be clicked to select a bean on the canvas. |
 
-### Tampilan smartphone
+### Smartphone view
 
-| Halaman utama | Halaman deteksi | Hasil deteksi |
+| Home page | Detection page | Detection result |
 |---|---|---|
-| <img src="docs/images/mobile-beranda.jpg" alt="Tampilan mobile halaman utama" width="230"> | <img src="docs/images/mobile-deteksi.jpg" alt="Tampilan mobile halaman deteksi" width="230"> | <img src="docs/images/mobile-hasil.jpg" alt="Tampilan mobile hasil deteksi" width="230"> |
-| Nuansa editorial yang sama dengan versi desktop. | Input foto dan pilihan denoise tetap mudah dijangkau. | Hasil deteksi menampilkan citra berpoligon dan panel rincian buah. |
+| <img src="docs/images/mobile-beranda.jpg" alt="Mobile home page view" width="230"> | <img src="docs/images/mobile-deteksi.jpg" alt="Mobile detection page view" width="230"> | <img src="docs/images/mobile-hasil.jpg" alt="Mobile detection result view" width="230"> |
+| Same editorial nuance as desktop version. | Photo upload and denoise choice remain easily accessible. | Detection result displays polygonal image and fruit detail panel. |
 
-## Lima fase kematangan
+## Five ripeness phases
 
-| Kelas | Label di web | Dasar penentuan utama |
+| Class | Label on web | Main determination basis |
 |---|---|---|
-| `unripe` | Mentah | Rasio hijau dominan (`G > R`, `H` di rentang hijau) |
-| `semi_ripe` | Setengah Matang | Transisi hijau ke kuning/jingga (`H` 20–45) |
-| `ripe` | Matang | Dominan merah cerah (`R > G`, `R > B`, `a* > 15`) |
-| `overripe` | Lewat Matang | Merah gelap keunguan (`V` rendah, `L*` rendah) |
-| `dry` | Kering / Cacat | Saturasi dan kecerahan rendah (`S` rendah, `V` gelap) |
+| `unripe` | Unripe | Dominant green ratio (`G > R`, `H` in green range) |
+| `semi_ripe` | Semi Ripe | Green to yellow/orange transition (`H` 20–45) |
+| `ripe` | Ripe | Dominant bright red (`R > G`, `R > B`, `a* > 15`) |
+| `overripe` | Overripe | Dark red to blackish (`V` low, `L*` low) |
+| `dry` | Dry / Defective | Low saturation and brightness (`S` low, `V` dark) |
 
-## Struktur halaman
+## Page structure
 
-- `/` adalah landing editorial dengan urutan hero, manifesto, fase kematangan, showcase deteksi, cerita kopi, anggota, dan footer.
-- `/deteksi` adalah workspace untuk unggah foto, membuka kamera, memilih denoise, melihat diagnosis, dan memeriksa hasil.
-- Route yang tidak dikenal diarahkan kembali ke `/`.
-- Navigasi Back/Forward browser memakai History API. Tautan dari workspace ke section landing akan menggulir setelah landing selesai dirender.
-- Overlay hasil memakai satu outline poligon per objek dan nomor buah di tengah polygon. Tidak ada bounding box atau label yang menutupi foto; seluruh area polygon menjadi hit-area untuk memilih buah.
-- Panel pada hero dan showcase hanya pratinjau statis bentuk laporan. Panel itu tidak menampilkan confidence, akurasi, diagnosis, atau persentase hasil pengguna.
+- `/` is the editorial landing page with hero, manifesto, ripeness phases, detection showcase, coffee story, members, and footer sequence.
+- `/deteksi` is the workspace for photo upload, opening camera, choosing denoise, viewing diagnosis, and checking results.
+- Unknown routes are redirected to `/`.
+- Browser Back/Forward navigation uses the History API. Links from workspace to landing section will scroll after the landing finishes rendering.
+- Result overlay uses one polygon outline per object and fruit number in the center of the polygon. No bounding box or label covering the photo; the entire polygon area becomes a hit-area to select a bean.
+- Panels on hero and showcase are static report previews only. Panels do not display confidence, accuracy, diagnosis, or user result percentages.
 
-## Arsitektur sistem
+## System architecture
 
-![Arsitektur dan dua jalur pengiriman KopiVision ID](docs/images/arsitektur.png)
+![KopiVision ID architecture and two delivery paths](docs/images/arsitektur.png)
 
-*Frontend React + TypeScript memilih jalur backend secara otomatis berdasarkan hostname: FastAPI saat lokal atau melalui `VITE_API_URL`, dan Gradio Client saat diakses di Hugging Face Space.*
+*Frontend React + TypeScript automatically chooses backend path based on hostname: FastAPI when local or via `VITE_API_URL`, and Gradio Client when accessed on Hugging Face Space.*
 
-1. Pengguna memilih foto atau mengambil gambar lewat kamera, memilih metode denoise, lalu mengirim permintaan.
-2. **Jalur lokal (HTTP):** frontend mengirim `multipart/form-data` ke `POST /api/deteksi-gambar` pada FastAPI dengan batas berkas 10 MB.
-3. **Jalur Hugging Face:** frontend memakai `@gradio/client` untuk memanggil endpoint `/deteksi_kopi` pada Space `monikahung/kopivision-id`.
-4. Kedua jalur memakai layanan yang sama, yaitu `LayananDeteksiKopi`: perbaikan citra grayscale adaptif, segmentasi instans `YOLO26n-seg`, lalu analisis warna tiap buah.
-5. Respons JSON berisi diagnosis kualitas citra, tiga citra JPEG (asli, grayscale, hasil perbaikan), serta daftar objek lengkap dengan poligon dan hasil tiga ruang warna. Frontend merendernya sebagai kanvas interaktif, panel diagnosis, dan tabel objek.
+1. User selects photo or takes picture via camera, chooses denoise method, then sends request.
+2. **Local path (HTTP):** frontend sends `multipart/form-data` to `POST /api/deteksi-gambar` on FastAPI with 10 MB file limit.
+3. **Hugging Face path:** frontend uses `@gradio/client` to call `/deteksi_kopi` endpoint on Space `monikahung/kopivision-id`.
+4. Both paths use the same service, namely `LayananDeteksiKopi`: adaptive grayscale image repair, instance segmentation `YOLO26n-seg`, then color analysis per bean.
+5. JSON response contains image quality diagnosis, three JPEG images (original, grayscale, repaired), and a complete object list with polygons and three color space results. Frontend renders it as an interactive canvas, diagnosis panel, and object table.
 
-## Prasyarat
+## Prerequisites
 
-- Windows 10 atau 11
-- Python 3.11, `uv`, Node.js, dan npm
+- Windows 10 or 11
+- Python 3.11, `uv`, Node.js, and npm
 
-Cek versi di PowerShell:
+Check versions in PowerShell:
 
 ```powershell
 py --version
@@ -96,7 +96,7 @@ node --version
 cmd /c npm --version
 ```
 
-## Menjalankan setelah clone
+## Running after clone
 
 ```powershell
 uv venv .venv --python 3.11
@@ -105,112 +105,112 @@ cmd /c npm install --prefix frontend
 run_all.cmd
 ```
 
-Dua jendela Command Prompt akan terbuka untuk backend dan frontend. Buka `http://127.0.0.1:5173/` untuk landing atau langsung `http://127.0.0.1:5173/deteksi` untuk workspace.
+Two Command Prompt windows will open for backend and frontend. Open `http://127.0.0.1:5173/` for landing or directly `http://127.0.0.1:5173/deteksi` for workspace.
 
-| Layanan | Alamat |
+| Service | Address |
 |---|---|
 | Frontend | http://127.0.0.1:5173 |
-| Dokumentasi API | http://127.0.0.1:8000/docs |
-| Cek kesehatan | http://127.0.0.1:8000/kesehatan |
-| Info model | http://127.0.0.1:8000/api/info-model |
+| API documentation | http://127.0.0.1:8000/docs |
+| Health check | http://127.0.0.1:8000/kesehatan |
+| Model info | http://127.0.0.1:8000/api/info-model |
 
-## Menjalankan di Hugging Face Space
+## Running on Hugging Face Space
 
-- File `app.py` di root adalah pintu masuk Space. Gradio menyajikan build frontend di `backend/static` layar penuh, sementara fungsinya diekspor sebagai endpoint `/deteksi_kopi` yang dipanggil frontend melalui `@gradio/client`.
-- Space aktif tersedia di <https://monikahung-kopivision-id.hf.space/>.
-- Frontend mendeteksi hostname `.hf.space` atau `huggingface.co` lalu otomatis memakai jalur Gradio, sehingga pengguna tidak perlu mengatur `VITE_API_URL`.
+- File `app.py` in root is the Space entry point. Gradio serves the frontend build in `backend/static` full screen, while its function is exported as endpoint `/deteksi_kopi` called by frontend via `@gradio/client`.
+- Active Space available at <https://monikahung-kopivision-id.hf.space/>.
+- Frontend detects hostname `.hf.space` or `huggingface.co` and automatically uses the Gradio path, so users do not need to set `VITE_API_URL`.
 
-## Deploy statis ke GitHub Pages
+## Static deployment to GitHub Pages
 
-Workflow `.github/workflows/deploy-pages.yml` menjalankan tes, membangun `frontend/`, lalu menerbitkannya ke GitHub Pages setiap push ke `main`.
+Workflow `.github/workflows/deploy-pages.yml` runs tests, builds `frontend/`, then publishes to GitHub Pages on every push to `main`.
 
 - URL: https://candra261105.github.io/KopiVision_ID/
-- Base build diambil dari nama repo (`/KopiVision_ID/`). Semua path media dan rute memakai `import.meta.env.BASE_URL` lewat helper `src/aset.ts` dan `src/rute.ts`.
-- Rute `/deteksi` memakai salinan `index.html` sebagai `404.html` agar deep link tetap membuka aplikasi.
-- GitHub Pages hanya menyajikan frontend statis. Backend FastAPI tidak ikut ter-deploy, jadi unggah foto dan kamera di situs publik akan gagal sampai backend dipisah dan diarahkan. Landing, fase, dan tampilan halaman deteksi tetap bisa dibuka.
+- Base build taken from repo name (`/KopiVision_ID/`). All media paths and routes use `import.meta.env.BASE_URL` via helper `src/aset.ts` and `src/rute.ts`.
+- Route `/deteksi` uses a copy of `index.html` as `404.html` so deep links keep opening the app.
+- GitHub Pages serves only the static frontend. FastAPI backend is not deployed, so photo upload and camera on the public site will fail until the backend is separated and directed. Landing, phases, and detection page views can still be opened.
 
-Aktifkan sekali di **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+Enable once at **Settings > Pages > Build and deployment > Source: GitHub Actions**.
 
-## Alur pemrosesan citra
+## Image processing flow
 
-![Flowchart utama alur deteksi kematangan buah kopi](docs/images/alur-deteksi.png)
+![Main flow chart of coffee bean ripeness detection](docs/images/alur-deteksi.png)
 
-*Alur utama: pilih denoise dan input citra, perbaiki kualitas citra secara adaptif, segmentasi `YOLO26n-seg`, erosi mask, analisis RGB/HSV/CIELAB, lalu tampilkan hasil.*
+*Main flow: choose denoise and input image, repair image quality adaptively, segment `YOLO26n-seg`, erode mask, analyze RGB/HSV/CIELAB, then display result.*
 
-1. **Perbaikan citra grayscale:** Denoising 3x3 (`median`, `gaussian`, atau `none`), diagnosis kecerahan/kontras/ketajaman, lalu koreksi adaptif `Gamma` (`<95` atau `>175`), `CLAHE` pada kanal `L*` (`<45`), dan `Sharpen` (`<100`).
-2. **Segmentasi instance:** Model `YOLO26n-seg` mendeteksi poligon per buah pada `imgsz=640` dan `conf=0.45`.
-3. **Erosi dan analisis warna:** Mask tiap buah dierosi 1 piksel untuk mengurangi gangguan latar tepi, lalu dihitung rata-rata `RGB`, `HSV`, `CIELAB`, dan pemeriksaan fisik (menyentuh tepi, objek kecil, objek berdekatan).
+1. **Grayscale image repair:** Denoising 3x3 (`median`, `gaussian`, or `none`), brightness/contrast/sharpness diagnosis, then adaptive correction `Gamma` (`<95` or `>175`), `CLAHE` on channel `L*` (`<45`), and `Sharpen` (`<100`).
+2. **Instance segmentation:** Model `YOLO26n-seg` detects polygon per fruit on `imgsz=640` and `conf=0.45`.
+3. **Erosion and color analysis:** Each bean mask is eroded 1 pixel to reduce background edge disturbance, then average `RGB`, `HSV`, `CIELAB` is calculated, and physical check (touching edge, small object, nearby object).
 
-### Perbaikan kualitas citra adaptif
+### Adaptive image quality repair
 
-![Flowchart perbaikan kualitas citra](docs/images/alur-perbaikan-citra.png)
+![Image quality repair flow chart](docs/images/alur-perbaikan-citra.png)
 
-*Tahapan perbaikan citra: denoise, diagnosis grayscale, lalu koreksi Gamma, CLAHE, dan Sharpen dijalankan terpisah sesuai ambang.*
+*Image quality repair stages: denoise, grayscale diagnosis, then Gamma, CLAHE, and Sharpen corrections run separately according to threshold.*
 
-- **Denoise:** `Median 3x3`, `Gaussian 3x3`, atau tanpa denoise.
-- **Diagnosis grayscale setelah denoise:** rata-rata kecerahan (μ), simpangan baku kontras (σ), dan varians Laplacian sebagai ketajaman (T).
-- **Gamma LUT:** aktif jika μ < 95 atau μ > 175, dengan nilai γ dibatasi 0,65–1,55.
-- **CLAHE:** aktif jika σ < 45 pada kanal `L*` CIELAB (`clipLimit=2.0`, grid 8x8).
-- **Sharpen:** aktif jika T < 100 dengan unsharp masking `1.3·I − 0.3·Gaussian(I)`.
+- **Denoise:** `Median 3x3`, `Gaussian 3x3`, or no denoise.
+- **Grayscale diagnosis after denoise:** average brightness (μ), contrast standard deviation (σ), and Laplacian variance as sharpness (T).
+- **Gamma LUT:** active if μ < 95 or μ > 175, with γ value limited to 0.65–1.55.
+- **CLAHE:** active if σ < 45 on channel `L*` CIELAB (`clipLimit=2.0`, grid 8x8).
+- **Sharpen:** active if T < 100 with unsharp masking `1.3·I − 0.3·Gaussian(I)`.
 
-### Klasifikasi warna dan keputusan fase
+### Color classification and phase decision
 
-![Flowchart keputusan kematangan](docs/images/alur-keputusan.png)
+![Ripeness decision flow chart](docs/images/alur-keputusan.png)
 
-Untuk setiap buah, piksel di dalam mask hasil erosi disaring dari pantulan cahaya (glare), dikelompokkan ke lima kategori pada masing-masing ruang warna, lalu proporsi tiap kategori menentukan kelas akhir dengan urutan prioritas:
+For each bean, pixels inside the eroded mask are filtered from light reflection (glare), grouped into five categories in each color space, then the proportion of each category determines the final class with priority order:
 
-1. `dry` ≥ 25% menjadi **Kering / Cacat**.
-2. `unripe` ≥ 70% dan `semi_ripe + ripe` < 25% menjadi **Mentah**.
-3. `semi_ripe + ripe` ≥ 25%, `ripe` < 45%, dan `overripe` < 25% menjadi **Setengah Matang**.
-4. `ripe` ≥ 45% dan `ripe` ≥ `overripe` menjadi **Matang**.
-5. `overripe` ≥ 35% atau `ripe + overripe` ≥ 50% menjadi **Lewat Matang**.
-6. Jika tidak ada yang terpenuhi, dipilih rasio terbesar di antara empat kelas non-`dry`.
+1. `dry` ≥ 25% becomes **Dry / Defective**.
+2. `unripe` ≥ 70% and `semi_ripe + ripe` < 25% becomes **Unripe**.
+3. `semi_ripe + ripe` ≥ 25%, `ripe` < 45%, and `overripe` < 25% becomes **Semi Ripe**.
+4. `ripe` ≥ 45% and `ripe` ≥ `overripe` becomes **Ripe**.
+5. `overripe` ≥ 35% or `ripe + overripe` ≥ 50% becomes **Overripe**.
+6. If none is met, the largest ratio among the four non-`dry` classes is chosen.
 
-Pemeriksaan yang sama dijalankan terpisah untuk `RGB`, `HSV`, dan `CIELAB`, sehingga pengguna bisa melihat apakah ketiga ruang warna sepakat atau berbeda. Kondisi fisik ditandai jika poligon menyentuh tepi (≤ 4 piksel dari batas citra), luas mask < 1% luas citra (objek kecil), atau mask berdilasi 9x9 beririsan dengan buah lain (berdekatan). Buah dengan salah satu tanda tersebut, atau salah satu hasil ruang warnanya `dry`, mendapat status **Perlu verifikasi lanjutan oleh pengguna**; selain itu **Objek jelas, siap diproses**.
+The same check is run separately for `RGB`, `HSV`, and `CIELAB`, so users can see whether the three color spaces agree or differ. Physical condition is flagged if the polygon touches the edge (≤ 4 pixels from image boundary), mask area < 1% of image area (small object), or 9x9 dilated mask intersects another bean (nearby). Beans with any of these signs, or with `dry` in any color space result, get status **Needs further user verification**; otherwise **Object clear, ready to process**.
 
-## Hasil pelatihan model
+## Model training results
 
-Model `YOLO26n-seg` dilatih pada dataset publik [Coffee Fruit Maturity Computer Vision Model](https://universe.roboflow.com/ciencia-cafeto/coffee-fruit-maturity-befkg) yang terdiri dari 996 citra: 797 citra train (11.510 instances), 100 citra valid (1.681 instances), dan 99 citra test (1.580 instances). Enam kelas asli dataset disatukan menjadi satu kelas `kopi` untuk tugas segmentasi, sedangkan penentuan kematangan dilakukan setelahnya oleh modul analisis warna. Pelatihan memakai 200 epoch, `imgsz=640`, `batch=8`, AdamW (`lr0=0.001`), dan `patience=40`.
+Model `YOLO26n-seg` trained on public dataset [Coffee Fruit Maturity Computer Vision Model](https://universe.roboflow.com/ciencia-cafeto/coffee-fruit-maturity-befkg) consisting of 996 images: 797 train images (11,510 instances), 100 valid images (1,681 instances), and 99 test images (1,580 instances). Six original dataset classes are merged into one class `kopi` for segmentation, while ripeness determination is done afterward by the color analysis module. Training uses 200 epochs, `imgsz=640`, `batch=8`, AdamW (`lr0=0.001`), and `patience=40`.
 
 | Data | Precision mask | Recall mask | mAP50 mask | mAP50-95 mask |
 |---|---|---|---|---|
-| Validasi | 0,943 | 0,909 | 0,959 | 0,858 |
-| Test | 0,932 | 0,915 | 0,956 | 0,859 |
+| Validation | 0.943 | 0.909 | 0.959 | 0.858 |
+| Test | 0.932 | 0.915 | 0.956 | 0.859 |
 
-Pada data test, kurva precision-recall mencapai mAP50 0,956 dengan puncak F1 0,92 pada confidence threshold 0,626. Confusion matrix mencatat 1.541 objek kopi terdeteksi benar dan 22 objek terlewat.
+On test data, the precision-recall curve reaches mAP50 0.956 with peak F1 0.92 at confidence threshold 0.626. Confusion matrix records 1,541 coffee beans correctly detected and 22 objects missed.
 
-## Hasil uji coba deteksi
+## Detection test results
 
-Pengujian pada laporan memakai satu citra dompolan kopi Arabika dari data test dengan filter `Median 3x3`.
+Testing on the report uses one Arabica coffee bean cluster image from test data with `Median 3x3` filter.
 
-| Citra uji | Label kematangan asli (Roboflow) |
+| Test image | Original ripeness label (Roboflow) |
 |---|---|
-| ![Citra uji dompolan kopi](docs/images/contoh-kopi.jpg) | ![Label Roboflow pada citra uji](docs/images/label-roboflow.png) |
-| Citra uji berisi 13 buah kopi yang saling berdekatan. | Anotasi asli dataset: 5 mentah, 5 setengah matang, dan 3 matang. |
+| ![Coffee bean cluster test image](docs/images/contoh-kopi.jpg) | ![Roboflow label on test image](docs/images/label-roboflow.png) |
+| Test image contains 13 coffee beans close together. | Original dataset annotation: 5 unripe, 5 semi ripe, and 3 ripe. |
 
-<img src="docs/images/hasil-uji-deteksi.png" alt="Hasil deteksi citra uji di website KopiVision ID" width="620">
+<img src="docs/images/hasil-uji-deteksi.png" alt="Detection test result image on KopiVision ID website" width="620">
 
-*Hasil deteksi citra uji di website: seluruh 13 buah terdeteksi dengan confidence 78,3%–96,6%; tampilan memakai ruang warna CIELAB dengan buah #9 dipilih.*
+*Detection result image on website: all 13 beans detected with confidence 78.3%–96.6%; display uses CIELAB color space with fruit #9 selected.*
 
-- **Diagnosis citra:** μ = 104,3; σ = 44,1; T = 87,0. Kecerahan berada di rentang normal 95–175 sehingga Gamma tidak aktif. Kontras (σ < 45) dan ketajaman (T < 100) memicu `CLAHE` dan `Sharpen` (status: *Diperbaiki: Median Filter (3x3), CLAHE, Sharpen*).
-- **Segmentasi:** `YOLO26n-seg` mendeteksi 13 dari 13 buah (kelengkapan 100% terhadap anotasi asli) dengan confidence 78,3%–96,6%.
-- **Klasifikasi tiga ruang warna:** perbandingan hasil per buah dengan label asli dataset dirangkum pada tabel berikut.
+- **Image diagnosis:** μ = 104.3; σ = 44.1; T = 87.0. Brightness is in normal range 95–175 so Gamma is not active. Contrast (σ < 45) and sharpness (T < 100) trigger `CLAHE` and `Sharpen` (status: *Repaired: Median Filter (3x3), CLAHE, Sharpen*).
+- **Segmentation:** `YOLO26n-seg` detects 13 of 13 fruits (100% completeness against original annotation) with confidence 78.3%–96.6%.
+- **Three color space classification:** per-fruit comparison result with original dataset label is summarized in the table below.
 
-| Sumber / ruang warna | Mentah | Setengah Matang | Matang | Lewat Matang | Kering / Cacat |
+| Source / color space | Unripe | Semi Ripe | Ripe | Overripe | Dry / Defective |
 |---|---|---|---|---|---|
-| Label asli (Roboflow) | 5 | 5 | 3 | 0 | 0 |
-| Ruang warna RGB | 0 | 5 | 3 | 0 | 5 |
-| Ruang warna HSV | 0 | 8 | 4 | 0 | 1 |
-| Ruang warna CIELAB | 0 | 7 | 5 | 0 | 1 |
+| Original label (Roboflow) | 5 | 5 | 3 | 0 | 0 |
+| RGB color space | 0 | 5 | 3 | 0 | 5 |
+| HSV color space | 0 | 8 | 4 | 0 | 1 |
+| CIELAB color space | 0 | 7 | 5 | 0 | 1 |
 
-Temuan utama dari pengujian tersebut:
+Main findings from the test:
 
-- **Buah matang dalam bayangan (#4 dan #10):** RGB menganggap keduanya `dry` karena kecerahan dan kanal merahnya turun di bawah ambang; HSV dan CIELAB tetap mengenali keduanya sebagai `ripe` karena memisahkan informasi kromatis dari kecerahan.
-- **Buah fase peralihan (#8):** HSV tepat mengklasifikasikan `semi_ripe`, sedangkan RGB dan CIELAB menggesernya ke `ripe`.
-- **Buah berlabel mentah (#6, #9, #12, #13):** semuanya bergeser ke `semi_ripe` pada HSV dan CIELAB (serta pada RGB untuk #6 dan #9) karena rona hijau kekuningan dan peningkatan kontras CLAHE; #12 dan #13 menjadi `dry` pada RGB akibat bayangan.
-- **Oklusi berat (#11):** ketiga ruang warna menilainya `dry` karena bayangan gelap merata, menunjukkan klasifikasi berbasis aturan warna tetap membutuhkan pencahayaan yang cukup merata pada permukaan buah.
+- **Ripe fruits in shadow (#4 and #10):** RGB considers both `dry` because brightness and red channel drop below threshold; HSV and CIELAB still recognize both as `ripe` because they separate chromatic information from brightness.
+- **Transition phase fruit (#8):** HSV correctly classifies `semi_ripe`, while RGB and CIELAB shift it to `ripe`.
+- **Fruits labeled unripe (#6, #9, #12, #13):** all shift to `semi_ripe` on HSV and CIELAB (and on RGB for #6 and #9) because of green-to-yellow tone and CLAHE contrast increase; #12 and #13 become `dry` on RGB due to shadow.
+- **Heavy occlusion (#11):** all three color spaces judge it `dry` due to uniform dark shadow, showing that color-based classification still requires even lighting on the fruit surface.
 
-## Memakai API langsung
+## Using the API directly
 
 ```powershell
 curl.exe -X POST `
@@ -219,25 +219,25 @@ curl.exe -X POST `
   http://127.0.0.1:8000/api/deteksi-gambar
 ```
 
-Respons JSON memiliki tiga kelompok field di level teratas:
+JSON response has three top-level field groups:
 
-- `diagnosis`: nilai `kecerahan`, `kontras`, `ketajaman`, dan `status` perbaikan citra.
-- `citra_asli`, `citra_grayscale`, dan `citra_perbaikan`: data URL JPEG untuk preview pada frontend.
-- `daftar_objek`: daftar objek terdeteksi. Setiap item memuat `id`, `objek`, `confidence_pct`, `hasil_deteksi`, `keterangan_objek`, `verifikasi_pengguna`, `ukuran_citra`, dan `poligon`.
-- `hasil_deteksi` berada di dalam setiap item `daftar_objek`. Isinya mencakup ruang `RGB`, `HSV`, dan `CIELAB`, dengan `persentase`, `kategori_akhir`, dan `kelas_kode` pada masing-masing ruang.
+- `diagnosis`: values `kecerahan`, `kontras`, `ketajaman`, and `status` per image repair.
+- `citra_asli`, `citra_grayscale`, and `citra_perbaikan`: JPEG data URLs for frontend preview.
+- `daftar_objek`: list of detected objects. Each item contains `id`, `objek`, `confidence_pct`, `hasil_deteksi`, `keterangan_objek`, `verifikasi_pengguna`, `ukuran_citra`, and `poligon`.
+- `hasil_deteksi` is inside each item `daftar_objek`. Content includes spaces `RGB`, `HSV`, and `CIELAB`, with `persentase`, `kategori_akhir`, and `kelas_kode` on each space.
 
-## Kamera dan media
+## Camera and media
 
-Tombol `Buka Kamera` meminta izin kamera browser. Jika kamera tidak tersedia atau izin ditolak, KopiVision ID menampilkan pesan dan membuka jalur pemilihan file sebagai fallback. Foto utama landing dan workspace disimpan lokal di `frontend/public/media/`, dengan sumber dan lisensi dicatat di [`frontend/public/media/ATTRIBUTION.md`](frontend/public/media/ATTRIBUTION.md). Aset yang provenance-nya belum terverifikasi ditandai di file atribusi tersebut.
+The `Buka Kamera` button requests browser camera permission. If the camera is unavailable or permission is denied, KopiVision ID shows a message and opens the file selection fallback. Main landing and workspace photos are stored locally in `frontend/public/media/`, with source and license recorded in [`frontend/public/media/ATTRIBUTION.md`](frontend/public/media/ATTRIBUTION.md). Assets with unverified provenance are marked in the attribution file.
 
-## Konfigurasi backend
+## Backend configuration
 
-| Environment variable | Default | Fungsi |
+| Environment variable | Default | Function |
 |---|---|---|
-| `FRUITSCAN_MODEL_PATH` | `backend/model/yolo26n_seg_kopi.pt` | Path file bobot model `.pt` alternatif. Nama variabel dipertahankan untuk kompatibilitas konfigurasi internal. |
-| `FRUITSCAN_CORS` | `http://127.0.0.1:5173,http://localhost:5173` | Daftar origin CORS dipisah koma. Nama variabel dipertahankan untuk kompatibilitas konfigurasi internal. |
+| `FRUITSCAN_MODEL_PATH` | `backend/model/yolo26n_seg_kopi.pt` | Alternative model `.pt` file path. Variable name kept for internal configuration compatibility. |
+| `FRUITSCAN_CORS` | `http://127.0.0.1:5173,http://localhost:5173` | Comma-separated CORS origin list. Variable name kept for internal configuration compatibility. |
 
-## Pengujian
+## Testing
 
 ```powershell
 $env:PYTHONPATH="backend"; .venv\Scripts\python.exe -m pytest backend/tests -v
@@ -245,60 +245,60 @@ cmd /c npm --prefix frontend test
 cmd /c npm --prefix frontend run build
 ```
 
-## Masalah umum
+## Common issues
 
-| Gejala | Penyebab | Solusi |
+| Symptom | Cause | Solution |
 |---|---|---|
-| `npm.ps1 cannot be loaded` di PowerShell | Kebijakan eksekusi PowerShell memblokir skrip | Jalankan lewat `cmd /c npm ...` |
-| Frontend gagal memanggil API | Backend belum berjalan atau port `8000` terpakai | Jalankan `run_backend.cmd` lalu cek `http://127.0.0.1:8000/kesehatan` |
-| Error `No module named 'app'` | `PYTHONPATH` atau `--app-dir backend` tidak dipasang | Jalankan `uvicorn app.utama:app --app-dir backend` |
-| Kamera ditolak atau tidak tersedia | Browser tidak memberi `getUserMedia` atau izin kamera ditolak | Gunakan pesan fallback lalu pilih `Upload Foto` |
-| Refresh langsung `/deteksi` pada server development | Server statis perlu fallback ke `index.html` | Gunakan `run_frontend.cmd` atau `npm run dev` Vite lokal |
+| `npm.ps1 cannot be loaded` in PowerShell | PowerShell execution policy blocks script | Run via `cmd /c npm ...` |
+| Frontend fails to call API | Backend not running or port `8000` occupied | Run `run_backend.cmd` then check `http://127.0.0.1:8000/kesehatan` |
+| Error `No module named 'app'` | `PYTHONPATH` or `--app-dir backend` not installed | Run `uvicorn app.utama:app --app-dir backend` |
+| Camera denied or unavailable | Browser does not grant `getUserMedia` or camera permission denied | Use fallback message then select `Upload Foto` |
+| Direct refresh `/deteksi` on development server | Static server needs fallback to `index.html` | Use `run_frontend.cmd` or Vite local `npm run dev` |
 
-## Struktur direktori utama
+## Main directory structure
 
 ```text
-app.py                        Pintu masuk Hugging Face Space (Gradio + endpoint /deteksi_kopi)
+app.py                        Hugging Face Space entry point (Gradio + /deteksi_kopi endpoint)
 backend/
   app/
-    utama.py                  Inisialisasi FastAPI dan CORS
-    main.py                   Alias ASGI untuk app.utama
-    konfigurasi.py            Pembacaan konfigurasi dan path model
-    rute/api.py               Endpoint /kesehatan, /api/info-model, /api/deteksi-gambar
+    utama.py                  FastAPI and CORS initialization
+    main.py                   ASGI alias for app.utama
+    konfigurasi.py            Configuration reading and model path
+    rute/api.py               /kesehatan, /api/info-model, /api/deteksi-gambar endpoints
     layanan/
-      perbaikan_citra.py      Pipeline denoising, diagnosis grayscale, Gamma, CLAHE, Sharpen
-      analisis_warna.py       Perhitungan RGB/HSV/CIELAB dan klasifikasi 5 fase
-      layanan_deteksi.py      Inferensi YOLO26n-seg dan ekstraksi poligon
-    skema/deteksi.py          Skema respons Pydantic
-  model/yolo26n_seg_kopi.pt   Bobot model YOLO26n-seg
-  static/                     Build frontend untuk server lokal dan Hugging Face Space
-  tests/                      Unit test dan API test backend
+      perbaikan_citra.py      Denoising, grayscale diagnosis, Gamma, CLAHE, Sharpen pipeline
+      analisis_warna.py       RGB/HSV/CIELAB calculation and 5-phase classification
+      layanan_deteksi.py      YOLO26n-seg inference and polygon extraction
+    skema/deteksi.py          Pydantic response schema
+  model/yolo26n_seg_kopi.pt   YOLO26n-seg model weights
+  static/                     Frontend build for local server and Hugging Face Space
+  tests/                      Backend unit tests and API tests
 frontend/
-  src/animasi/                Hook GSAP dengan cleanup dan dukungan reduced motion
-  src/komponen/               Komponen landing, workspace deteksi, dan overlay polygon
-  src/data/kontenKopivision.ts Konten statis, daftar anggota, dan deskripsi 5 fase
-  src/api.ts                  Klien API deteksi (FastAPI lokal atau Gradio Client HF Space)
-  public/media/               Foto sampel buah kopi dan aset lokal
-docs/images/                  Gambar dokumentasi README
-DESIGN.md                     Spesifikasi sistem visual KopiVision ID
-PRODUCT.md                    Dokumen konteks dan prinsip produk KopiVision ID
+  src/animasi/                GSAP hooks with cleanup and reduced motion support
+  src/komponen/               Landing, detection workspace, and polygon overlay components
+  src/data/kontenKopivision.ts Static content, member list, and 5-phase description
+  src/api.ts                  Detection API client (FastAPI local or Gradio Client HF Space)
+  public/media/               Coffee bean sample photos and local assets
+docs/images/                  README documentation images
+DESIGN.md                     KopiVision ID visual system specification
+PRODUCT.md                    KopiVision ID product context and principles document
 ```
 
-## Tim pengembang
+## Development team
 
-Dokumentasi ini disusun berdasarkan laporan Tugas Proyek **Sistem Deteksi Kematangan Buah Kopi Arabika Berbasis Website Menggunakan YOLO26-Seg dan Deteksi Warna pada Citra**, mata kuliah Pengolahan Citra (PCT106), Politeknik Manufaktur Negeri Bangka Belitung, tahun 2026/2027.
+This documentation was prepared based on the **Project Report: Website-Based Arabica Coffee Bean Ripeness Detection System Using YOLO26-Seg and Color Detection on Images**, course Image Processing (PCT106), Negeri Polytechnic of Manufacturing Bangka Belitung, academic year 2026/2027.
 
-| Nama | NIM |
+| Name | NIM |
 |---|---|
 | Candra Prayoga | 1062309 |
 | Giovani Siburian | 1062315 |
 | Igus Wiyandi | 1062211 |
 | Monika | 1062320 |
 
-Tautan terkait:
+Related links:
 
 - Dataset: [Coffee Fruit Maturity Computer Vision Model](https://universe.roboflow.com/ciencia-cafeto/coffee-fruit-maturity-befkg) (Roboflow)
-- Pelatihan model dan notebook: [Monikahung/coffee_fruit_ripeness](https://github.com/Monikahung/coffee_fruit_ripeness.git)
-- Hasil pelatihan: [Google Drive](https://drive.google.com/drive/folders/1Q8U-Bjp3447-ojAFzmCtnfVHUbmc5sri?usp=drive_link)
-- Repositori: [Candra261105/KopiVision_ID](https://github.com/Candra261105/KopiVision_ID)
-- Demo: [KopiVision ID di Hugging Face Space](https://monikahung-kopivision-id.hf.space/)
+- Model training and notebook: [Monikahung/coffee_fruit_ripeness](https://github.com/Monikahung/coffee_fruit_ripeness.git)
+- Training results: [Google Drive](https://drive.google.com/drive/folders/1Q8U-Bjp3447-ojAFzmCtnfVHUbmc5sri?usp=drive_link)
+- Repository: [Candra261105/KopiVision_ID](https://github.com/Candra261105/KopiVision_ID)
+- Demo: [KopiVision ID on Hugging Face Space](https://monikahung-kopivision-id.hf.space/)
